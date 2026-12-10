@@ -359,8 +359,40 @@ function drawRoundRect(ctx,x,y,w,h,r){
   ctx.closePath();
 }
 
+function wrapCanvasText(ctx,text,maxWidth){
+  const parts=String(text||'').split(/(\s+|(?=[+\-*/x×÷]))/);
+  const lines=[];
+  let cur='';
+  for(const part of parts){
+    if(!part)continue;
+    const test=cur+part;
+    if(ctx.measureText(test).width>maxWidth&&cur.trim()){
+      lines.push(cur.trim());
+      cur=part.trimStart();
+    }else{
+      cur=test;
+    }
+  }
+  if(cur.trim())lines.push(cur.trim());
+  return lines.length?lines:['-'];
+}
+
 function buildReceiptCanvas(exprText,curAns,noteTxt){
-  const scale=2,W=680,H=420;
+  const scale=2,W=680;
+  const probe=document.createElement('canvas').getContext('2d');
+  if(!probe)return null;
+
+  probe.font='18px Arial, sans-serif';
+  const exprLines=wrapCanvasText(probe,exprText,W-128);
+  const exprLineH=26;
+  const exprBoxH=Math.max(74,exprLines.length*exprLineH+34);
+
+  probe.font='13px Arial, sans-serif';
+  const noteLines=noteTxt?wrapCanvasText(probe,noteTxt,W-112):[];
+  const noteLineH=19;
+  const noteBlockH=noteLines.length?(noteLines.length*noteLineH+10):0;
+
+  const H=336+exprBoxH+noteBlockH;
   const canvas=document.createElement('canvas');
   canvas.width=W*scale;
   canvas.height=H*scale;
@@ -405,7 +437,7 @@ function buildReceiptCanvas(exprText,curAns,noteTxt){
   ctx.textAlign='left';
   ctx.fillText('RINCIAN HITUNGAN',48,122);
 
-  drawRoundRect(ctx,48,136,W-96,74,12);
+  drawRoundRect(ctx,48,136,W-96,exprBoxH,12);
   ctx.fillStyle='#110e08';
   ctx.fill();
   ctx.lineWidth=1;
@@ -414,37 +446,43 @@ function buildReceiptCanvas(exprText,curAns,noteTxt){
 
   ctx.fillStyle='#f6f0df';
   ctx.font='18px Arial, sans-serif';
-  const shortExpr=exprText.length>56?exprText.slice(0,53)+'...':exprText;
-  ctx.fillText(shortExpr,64,180);
+  const startY=136+(exprBoxH-(exprLines.length-1)*exprLineH)/2+6;
+  exprLines.forEach((line,idx)=>{
+    ctx.fillText(line,64,startY+idx*exprLineH);
+  });
 
+  const totalLabelY=136+exprBoxH+36;
   ctx.fillStyle='#b8ae96';
   ctx.font='bold 12px Arial, sans-serif';
-  ctx.fillText('TOTAL AKHIR',48,246);
+  ctx.fillText('TOTAL AKHIR',48,totalLabelY);
 
+  const totalValY=totalLabelY+59;
   ctx.fillStyle='#ffd778';
   ctx.font='bold 48px Arial, sans-serif';
   ctx.textAlign='center';
-  ctx.fillText(curAns,W/2,305);
+  ctx.fillText(curAns,W/2,totalValY);
 
-  if(noteTxt){
+  if(noteLines.length){
     ctx.fillStyle='#c9c0aa';
     ctx.font='13px Arial, sans-serif';
-    const shortNote=noteTxt.length>72?noteTxt.slice(0,69)+'...':noteTxt;
-    ctx.fillText(shortNote,W/2,336);
+    noteLines.forEach((line,idx)=>{
+      ctx.fillText(line,W/2,totalValY+31+idx*noteLineH);
+    });
   }
 
+  const footLineY=H-62;
   ctx.strokeStyle='rgba(215,180,94,0.3)';
   ctx.setLineDash([6,6]);
   ctx.beginPath();
-  ctx.moveTo(48,358);
-  ctx.lineTo(W-48,358);
+  ctx.moveTo(48,footLineY);
+  ctx.lineTo(W-48,footLineY);
   ctx.stroke();
   ctx.setLineDash([]);
 
   ctx.fillStyle='#8f8670';
   ctx.font='12px Arial, sans-serif';
   ctx.textAlign='center';
-  ctx.fillText('Nota Hitung • saweria.co/gilda98',W/2,383);
+  ctx.fillText('Nota Hitung • saweria.co/gilda98',W/2,H-37);
 
   return canvas;
 }
