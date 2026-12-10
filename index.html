@@ -909,6 +909,17 @@ function evalLeftToRight(expr){
 function evaluate(expr){
   const s=normalizeExpression(expr);
   if(!s||!/^[0-9.+\-*/()%]+$/.test(s))throw new Error('Format belum dikenali. Contoh: 59400 + 61200 x 60%');
+  const firstPlus=s.search(/[+-]/);
+  const firstMul=s.search(/[*/]/);
+  if(!s.includes('(')&&firstMul!==-1&&(firstPlus===-1||firstMul<firstPlus)){
+    const tail=s.match(/^(.+?)([*/]\d+(?:\.\d+)?%)$/);
+    if(tail&&/[+-]/.test(tail[1])){
+      const conv='('+tail[1]+')'+tail[2].replace(/(\d+(?:\.\d+)?)%/g,'($1/100)');
+      const value=Function('"use strict";return ('+conv+')')();
+      if(!Number.isFinite(value))throw new Error('Perhitungan tidak valid.');
+      return{value,normalized:s};
+    }
+  }
   const value=evalLeftToRight(s);
   return{value,normalized:s};
 }
@@ -962,3 +973,4 @@ renderTopSupporters();
 </script>
 </body>
 </html>
+
