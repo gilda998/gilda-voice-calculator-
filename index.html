@@ -151,7 +151,7 @@ small{display:block;text-align:center;color:#aaa;margin-top:14px;padding-bottom:
 <div id="detail"></div>
 <div class="result-share-row">
 <button type="button" class="share-mini-btn" onclick="openShareCard()">🔗 Link &amp; Kartu Bukti</button>
-<button type="button" class="share-mini-btn" onclick="downloadReceiptImage()">🖼️ Simpan Gambar Nota</button>
+<button type="button" class="share-mini-btn" onclick="shareReceiptImage()">📤 Bagikan Nota</button>
 </div>
 </div>
 
@@ -323,19 +323,13 @@ function drawRoundRect(ctx,x,y,w,h,r){
   ctx.closePath();
 }
 
-function downloadReceiptImage(){
-  const curAns=answer.textContent.trim();
-  const exprText=lastRawExpr||input.value.trim();
-  if(!exprText||!curAns||curAns==='Hasil muncul di sini'||curAns==='Belum bisa dihitung'){
-    showNotice('Hitung dulu sebelum menyimpan gambar nota.');
-    return;
-  }
+function buildReceiptCanvas(exprText,curAns,noteTxt){
   const scale=2,W=680,H=420;
   const canvas=document.createElement('canvas');
   canvas.width=W*scale;
   canvas.height=H*scale;
   const ctx=canvas.getContext('2d');
-  if(!ctx){showNotice('Gagal membuat gambar nota.',3000);return;}
+  if(!ctx)return null;
   ctx.scale(scale,scale);
 
   const bg=ctx.createLinearGradient(0,0,0,H);
@@ -396,7 +390,6 @@ function downloadReceiptImage(){
   ctx.textAlign='center';
   ctx.fillText(curAns,W/2,305);
 
-  const noteTxt=(detail.textContent||'').trim();
   if(noteTxt){
     ctx.fillStyle='#c9c0aa';
     ctx.font='13px Arial, sans-serif';
@@ -417,16 +410,53 @@ function downloadReceiptImage(){
   ctx.textAlign='center';
   ctx.fillText('Nota Hitung • saweria.co/gilda98',W/2,383);
 
+  return canvas;
+}
+
+function triggerCanvasDownload(canvas,fileName){
+  const a=document.createElement('a');
+  a.download=fileName;
+  a.href=canvas.toDataURL('image/png');
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+}
+
+async function shareReceiptImage(){
+  const curAns=answer.textContent.trim();
+  const exprText=lastRawExpr||input.value.trim();
+  if(!exprText||!curAns||curAns==='Hasil muncul di sini'||curAns==='Belum bisa dihitung'){
+    showNotice('Hitung dulu sebelum membagikan nota.');
+    return;
+  }
+  const noteTxt=(detail.textContent||'').trim();
+  const canvas=buildReceiptCanvas(exprText,curAns,noteTxt);
+  if(!canvas){showNotice('Gagal menyiapkan gambar nota.',3000);return;}
+  const fileName='nota-gilda-calculator-'+Date.now()+'.png';
+  const shareText='Nota Hitung: '+exprText+' = '+curAns;
+
   try{
-    const a=document.createElement('a');
-    a.download='nota-gilda-calculator-'+Date.now()+'.png';
-    a.href=canvas.toDataURL('image/png');
-    document.body.appendChild(a);
-    a.click();
-    document.body.removeChild(a);
-    showNotice('Gambar nota PNG berhasil diunduh.');
+    const blob=await new Promise(resolve=>canvas.toBlob(resolve,'image/png'));
+    if(blob&&navigator.share){
+      const file=new File([blob],fileName,{type:'image/png'});
+      if(navigator.canShare&&navigator.canShare({files:[file]})){
+        await navigator.share({files:[file],title:'Nota Hitung',text:shareText});
+        showNotice('Nota berhasil dibagikan.');
+        return;
+      }
+      await navigator.share({title:'Nota Hitung',text:shareText});
+      showNotice('Rincian nota dibagikan.');
+      return;
+    }
   }catch(e){
-    showNotice('Gagal mengunduh gambar nota.',3000);
+    if(e&&e.name==='AbortError')return;
+  }
+
+  try{
+    triggerCanvasDownload(canvas,fileName);
+    showNotice('Perangkat tidak mendukung bagikan langsung; nota PNG diunduh.');
+  }catch(e){
+    showNotice('Gagal membagikan nota.',3000);
   }
 }
 
