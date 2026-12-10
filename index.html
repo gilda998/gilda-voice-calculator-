@@ -21,15 +21,29 @@ button{border:0;border-radius:10px;padding:10px 6px;font-size:12.5px;font-weight
 .actions button.secondary{background:#333;color:#f5e7c2;border:1px solid #76602e}
 .actions button.ghost{background:#242424;color:#d8cfb8;border:1px solid #4c4128}
 
-#result{margin-top:12px;padding:14px 12px;background:#13100a;border:1.5px solid #c6a14c;border-radius:14px;text-align:center}
-.result-top{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px;flex-wrap:wrap}
+/* Kotak Hasil Gaya Nota Kasir Mini */
+#result{position:relative;overflow:hidden;margin-top:12px;padding:13px 14px;background:#13100a;border:1.5px solid #c6a14c;border-radius:14px;text-align:center}
+.receipt-head{position:relative;z-index:3;display:flex;justify-content:space-between;align-items:center;gap:8px;padding-bottom:7px;margin-bottom:8px;border-bottom:1px solid #3c3016;font-size:10.5px;letter-spacing:.5px;color:#e3bd68;font-weight:bold}
+.receipt-tag{color:#9e9379;font-weight:normal}
+.result-top{position:relative;z-index:3;display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px;flex-wrap:wrap}
 #exprPreview{flex:1;min-width:140px;font-size:12px;color:#d9cca9;background:#18150d;border:1px solid #4d3f1e;border-radius:8px;padding:6px 10px;text-align:left;overflow-wrap:anywhere}
 .round-btn{padding:6px 10px;font-size:11.5px;border-radius:8px;background:#241e10;color:#ffd778;border:1px solid #7d6124}
 .round-btn.active{background:#d7b45e;color:#17130a}
-#answer{font-size:34px;font-weight:bold;color:#ffd778;letter-spacing:.4px;line-height:1.15;overflow-wrap:anywhere}
-#detail{font-size:12px;color:#bfb59c;margin-top:6px;min-height:16px;overflow-wrap:anywhere}
-.result-share-row{display:flex;justify-content:center;gap:7px;margin-top:10px;flex-wrap:wrap}
+.receipt-divider{position:relative;z-index:3;border-top:1px dashed #6a5628;margin:6px 0 9px}
+.receipt-total-label{position:relative;z-index:3;font-size:10.5px;text-transform:uppercase;letter-spacing:.8px;color:#b8ae96;margin-bottom:2px}
+#answer{position:relative;z-index:3;font-size:34px;font-weight:bold;color:#ffd778;letter-spacing:.4px;line-height:1.15;overflow-wrap:anywhere}
+#detail{position:relative;z-index:3;font-size:12px;color:#bfb59c;margin-top:6px;min-height:16px;overflow-wrap:anywhere}
+.result-share-row{position:relative;z-index:3;display:flex;justify-content:center;gap:7px;margin-top:10px;flex-wrap:wrap}
 .share-mini-btn{padding:6px 11px;font-size:11.5px;border-radius:8px;background:#241e10;color:#ffd778;border:1px solid #7d6124}
+
+/* Efek Taburan Kilau Saat Hasil Tampil */
+.sparkle-burst{position:absolute;inset:0;pointer-events:none;z-index:2}
+.sparkle-dot{position:absolute;width:6px;height:6px;border-radius:50%;background:#ffd778;box-shadow:0 0 8px #ffd778;opacity:0;animation:sparklePop .85s ease-out forwards}
+@keyframes sparklePop{
+  0%{transform:translate(0,0) scale(.3);opacity:0}
+  25%{opacity:1}
+  100%{transform:translate(var(--dx),var(--dy)) scale(0);opacity:0}
+}
 
 /* Kartu Bukti & Generator Link */
 .share-card-box{display:none;margin-top:12px;padding:14px;background:linear-gradient(160deg,#1a150b 0%,#12100c 100%);border:1.5px solid #d7b45e;border-radius:14px}
@@ -123,14 +137,21 @@ small{display:block;text-align:center;color:#aaa;margin-top:14px;padding-bottom:
 </div>
 
 <div id="result">
+<div class="receipt-head">
+<span>🧾 NOTA KASIR MINI</span>
+<span class="receipt-tag">AUTO-SALIN AKTIF</span>
+</div>
 <div class="result-top">
 <div id="exprPreview">Ekspresi: belum ada input</div>
 <button id="roundToggle" class="round-btn" type="button" onclick="cycleRound()">Bulat: Off</button>
 </div>
+<div class="receipt-divider"></div>
+<div class="receipt-total-label">Total Akhir</div>
 <div id="answer">Hasil muncul di sini</div>
 <div id="detail"></div>
 <div class="result-share-row">
 <button type="button" class="share-mini-btn" onclick="openShareCard()">🔗 Link &amp; Kartu Bukti</button>
+<button type="button" class="share-mini-btn" onclick="downloadReceiptImage()">🖼️ Simpan Gambar Nota</button>
 </div>
 </div>
 
@@ -232,7 +253,6 @@ GILDA VOICE CALCULATOR • Gratis Digunakan
 <script>
 /* DAFTAR TOP PENDUKUNG — Cukup tambah/ubah nama, nominal, & pesan di sini */
 const TOP_SUPPORTERS = [
-  // const TOP_SUPPORTERS = [
   { name: "chelin", amount: "Rp1.000" }
 ];
 
@@ -262,6 +282,152 @@ function renderTopSupporters(){
     row.append(left,amt);
     box.appendChild(row);
   });
+}
+
+function triggerResultSparkle(){
+  const box=document.getElementById('result');
+  if(!box)return;
+  const layer=document.createElement('div');
+  layer.className='sparkle-burst';
+  const spots=[
+    {x:'18%',y:'28%',dx:'-18px',dy:'-22px',d:'0s'},
+    {x:'82%',y:'26%',dx:'20px',dy:'-20px',d:'.05s'},
+    {x:'28%',y:'68%',dx:'-16px',dy:'18px',d:'.08s'},
+    {x:'74%',y:'70%',dx:'18px',dy:'18px',d:'.1s'},
+    {x:'50%',y:'20%',dx:'0px',dy:'-26px',d:'.04s'},
+    {x:'12%',y:'52%',dx:'-22px',dy:'0px',d:'.12s'},
+    {x:'88%',y:'50%',dx:'22px',dy:'0px',d:'.12s'},
+    {x:'52%',y:'78%',dx:'4px',dy:'20px',d:'.14s'}
+  ];
+  spots.forEach(s=>{
+    const dot=document.createElement('span');
+    dot.className='sparkle-dot';
+    dot.style.left=s.x;
+    dot.style.top=s.y;
+    dot.style.setProperty('--dx',s.dx);
+    dot.style.setProperty('--dy',s.dy);
+    dot.style.animationDelay=s.d;
+    layer.appendChild(dot);
+  });
+  box.appendChild(layer);
+  setTimeout(()=>layer.remove(),1000);
+}
+
+function drawRoundRect(ctx,x,y,w,h,r){
+  ctx.beginPath();
+  ctx.moveTo(x+r,y);
+  ctx.arcTo(x+w,y,x+w,y+h,r);
+  ctx.arcTo(x+w,y+h,x,y+h,r);
+  ctx.arcTo(x,y+h,x,y,r);
+  ctx.arcTo(x,y,x+w,y,r);
+  ctx.closePath();
+}
+
+function downloadReceiptImage(){
+  const curAns=answer.textContent.trim();
+  const exprText=lastRawExpr||input.value.trim();
+  if(!exprText||!curAns||curAns==='Hasil muncul di sini'||curAns==='Belum bisa dihitung'){
+    showNotice('Hitung dulu sebelum menyimpan gambar nota.');
+    return;
+  }
+  const scale=2,W=680,H=420;
+  const canvas=document.createElement('canvas');
+  canvas.width=W*scale;
+  canvas.height=H*scale;
+  const ctx=canvas.getContext('2d');
+  if(!ctx){showNotice('Gagal membuat gambar nota.',3000);return;}
+  ctx.scale(scale,scale);
+
+  const bg=ctx.createLinearGradient(0,0,0,H);
+  bg.addColorStop(0,'#17130b');
+  bg.addColorStop(1,'#0e0c07');
+  ctx.fillStyle=bg;
+  ctx.fillRect(0,0,W,H);
+
+  drawRoundRect(ctx,24,24,W-48,H-48,22);
+  ctx.fillStyle='#1b170e';
+  ctx.fill();
+  ctx.lineWidth=2;
+  ctx.strokeStyle='#c6a14c';
+  ctx.stroke();
+
+  ctx.fillStyle='#e3bd68';
+  ctx.font='bold 18px Arial, sans-serif';
+  ctx.textAlign='left';
+  ctx.fillText('GILDA VOICE CALCULATOR',48,66);
+
+  const nowStr=new Date().toLocaleDateString('id-ID',{day:'2-digit',month:'short',year:'numeric'})+' • '+new Date().toLocaleTimeString('id-ID',{hour:'2-digit',minute:'2-digit'});
+  ctx.fillStyle='#b8ae96';
+  ctx.font='13px Arial, sans-serif';
+  ctx.textAlign='right';
+  ctx.fillText(nowStr,W-48,65);
+
+  ctx.strokeStyle='rgba(215,180,94,0.35)';
+  ctx.setLineDash([7,6]);
+  ctx.beginPath();
+  ctx.moveTo(48,90);
+  ctx.lineTo(W-48,90);
+  ctx.stroke();
+  ctx.setLineDash([]);
+
+  ctx.fillStyle='#b8ae96';
+  ctx.font='bold 12px Arial, sans-serif';
+  ctx.textAlign='left';
+  ctx.fillText('RINCIAN HITUNGAN',48,122);
+
+  drawRoundRect(ctx,48,136,W-96,74,12);
+  ctx.fillStyle='#110e08';
+  ctx.fill();
+  ctx.lineWidth=1;
+  ctx.strokeStyle='#4d3f1e';
+  ctx.stroke();
+
+  ctx.fillStyle='#f6f0df';
+  ctx.font='18px Arial, sans-serif';
+  const shortExpr=exprText.length>56?exprText.slice(0,53)+'...':exprText;
+  ctx.fillText(shortExpr,64,180);
+
+  ctx.fillStyle='#b8ae96';
+  ctx.font='bold 12px Arial, sans-serif';
+  ctx.fillText('TOTAL AKHIR',48,246);
+
+  ctx.fillStyle='#ffd778';
+  ctx.font='bold 48px Arial, sans-serif';
+  ctx.textAlign='center';
+  ctx.fillText(curAns,W/2,305);
+
+  const noteTxt=(detail.textContent||'').trim();
+  if(noteTxt){
+    ctx.fillStyle='#c9c0aa';
+    ctx.font='13px Arial, sans-serif';
+    const shortNote=noteTxt.length>72?noteTxt.slice(0,69)+'...':noteTxt;
+    ctx.fillText(shortNote,W/2,336);
+  }
+
+  ctx.strokeStyle='rgba(215,180,94,0.3)';
+  ctx.setLineDash([6,6]);
+  ctx.beginPath();
+  ctx.moveTo(48,358);
+  ctx.lineTo(W-48,358);
+  ctx.stroke();
+  ctx.setLineDash([]);
+
+  ctx.fillStyle='#8f8670';
+  ctx.font='12px Arial, sans-serif';
+  ctx.textAlign='center';
+  ctx.fillText('Nota Hitung • saweria.co/gilda98',W/2,383);
+
+  try{
+    const a=document.createElement('a');
+    a.download='nota-gilda-calculator-'+Date.now()+'.png';
+    a.href=canvas.toDataURL('image/png');
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    showNotice('Gambar nota PNG berhasil diunduh.');
+  }catch(e){
+    showNotice('Gagal mengunduh gambar nota.',3000);
+  }
 }
 
 const $ = id => document.getElementById(id);
@@ -617,7 +783,9 @@ function calculate(rec=true){
     const f=format(rounded);
     const plain=formatPlain(rounded);
     const step=ROUND_STEPS[roundIndex];
-    answer.textContent=f;detail.textContent=note+(step?' • Bulat ↑ '+step.toLocaleString('id-ID'):'');
+    answer.textContent=f;
+    triggerResultSparkle();
+    detail.textContent=note+(step?' • Bulat ↑ '+step.toLocaleString('id-ID'):'');
     syncLastResultButton(f);
     placeInputAtStartLeft(plain);
     if(rec)addHistory(raw,value,f);
