@@ -82,18 +82,26 @@ button{border:0;border-radius:10px;padding:10px 6px;font-size:12.5px;font-weight
 .history-item-btns{display:flex;gap:5px;align-items:center}
 .history-copy-btn{padding:6px 9px;font-size:11px;border-radius:7px;background:#332b19;color:#f2cf79;border:1px solid #8c7138}
 
-/* Kotak Dukungan Saweria & Top Pendukung */
-.support-box{margin-top:14px;padding:12px;background:#14120c;border:1px solid #4d3f1e;border-radius:14px;text-align:center}
+/* Kotak Dukungan Saweria & Top Pendukung di Web */
+.support-box{margin-top:14px;padding:13px 12px;background:#14120c;border:1px solid #4d3f1e;border-radius:14px;text-align:center}
 .support-title{font-size:12.5px;font-weight:bold;color:#e3bd68;margin-bottom:4px}
-.support-desc{font-size:11px;color:#bfb59c;margin-bottom:9px;line-height:1.45}
-.support-btn{display:inline-block;padding:8px 15px;border-radius:9px;background:#d7b45e;color:#17130a;font-size:12px;font-weight:bold;text-decoration:none}
+.support-desc{font-size:11px;color:#bfb59c;margin-bottom:10px;line-height:1.45}
+.support-btn{display:inline-block;padding:8px 16px;border-radius:9px;background:#d7b45e;color:#17130a;font-size:12px;font-weight:bold;text-decoration:none}
 .support-btn:active{transform:scale(.98)}
-.support-leader{margin-top:10px;text-align:left}
-.support-leader summary{cursor:pointer;font-size:11.5px;color:#ffd778;font-weight:bold;list-style:none;text-align:center;padding:5px 8px;background:#1c170d;border:1px solid #594823;border-radius:8px}
-.support-leader summary::-webkit-details-marker{display:none}
-.support-frame-wrap{margin-top:8px;border-radius:10px;overflow:hidden;border:1px solid #3d3420;background:#0e0e0e}
-.support-frame{width:100%;height:230px;border:0;display:block;background:#0e0e0e}
-.support-note{font-size:10px;color:#8f8670;text-align:center;padding:6px 8px;border-top:1px solid #2b2415}
+
+.supporters-card{margin-top:12px;padding:10px;background:#0f0d09;border:1px solid #473a1e;border-radius:11px;text-align:left}
+.supporters-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:7px;padding-bottom:5px;border-bottom:1px solid #2b2415}
+.supporters-head-title{font-size:11.5px;font-weight:bold;color:#ffd778}
+.supporters-head-sub{font-size:10px;color:#8f8670}
+.supporters-list{display:flex;flex-direction:column;gap:5px}
+.supporter-row{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:6px 8px;background:#16130d;border:1px solid #382e18;border-radius:8px}
+.supporter-left{display:flex;align-items:center;gap:7px;min-width:0}
+.supporter-rank{font-size:13px;flex-shrink:0}
+.supporter-info{min-width:0}
+.supporter-name{font-size:12px;font-weight:bold;color:#f6f0df;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.supporter-msg{font-size:10.5px;color:#a89e84;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.supporter-amount{font-size:11.5px;font-weight:bold;color:#e3bd68;flex-shrink:0}
+.supporters-empty{font-size:11px;color:#a89e84;text-align:center;padding:8px 6px;line-height:1.4}
 
 small{display:block;text-align:center;color:#aaa;margin-top:14px;padding-bottom:25px;line-height:1.7;font-size:11px}
 </style>
@@ -201,18 +209,19 @@ small{display:block;text-align:center;color:#aaa;margin-top:14px;padding-bottom:
 <div id="historyList" class="history-list"></div>
 </section>
 
-<!-- Kotak Dukungan Saweria & Top Pendukung -->
+<!-- Kotak Dukungan Saweria & Papan Top Pendukung -->
 <section class="support-box" aria-label="Dukungan Saweria">
 <div class="support-title">☕ Dukung Pengembangan Kalkulator</div>
 <div class="support-desc">Semua fitur tetap gratis. Traktiran kopi sukarela sangat berarti untuk pembaruan fitur!</div>
-<a class="support-btn" href="https://saweria.co/gilda98" target="_blank" rel="noopener">Traktir via Saweria</a>
-<details class="support-leader">
-<summary>🏆 Lihat Top Pendukung (Otomatis) ▾</summary>
-<div class="support-frame-wrap">
-<iframe id="saweriaLeaderboardFrame" class="support-frame" src="PASTE_URL_WIDGET_LEADERBOARD_SAWERIA_DI_SINI" title="Top Pendukung Saweria" loading="lazy"></iframe>
-<div class="support-note">Peringkat diperbarui otomatis dari saweria.co/gilda98</div>
+<a class="support-btn" href="https://saweria.co/gilda98" target="_blank" rel="noopener">☕ Traktir via Saweria</a>
+
+<div class="supporters-card">
+<div class="supporters-head">
+<span class="supporters-head-title">🏆 Top Pendukung</span>
+<span class="supporters-head-sub">saweria.co/gilda98</span>
 </div>
-</details>
+<div id="supportersList" class="supporters-list"></div>
+</div>
 </section>
 
 <small>
@@ -221,6 +230,40 @@ GILDA VOICE CALCULATOR • Gratis Digunakan
 </main>
 
 <script>
+/* DAFTAR TOP PENDUKUNG — Cukup tambah/ubah nama, nominal, & pesan di sini */
+const TOP_SUPPORTERS = [
+  // const TOP_SUPPORTERS = [
+  { name: "chelin", amount: "Rp1.000" }
+];
+
+function renderTopSupporters(){
+  const box=document.getElementById('supportersList');
+  if(!box)return;
+  if(!TOP_SUPPORTERS.length){
+    box.innerHTML='<div class="supporters-empty">Belum ada traktiran masuk.<br>Jadilah pendukung pertama lewat tombol di atas! ✨</div>';
+    return;
+  }
+  const medals=['🥇','🥈','🥉'];
+  box.innerHTML='';
+  TOP_SUPPORTERS.forEach((s,idx)=>{
+    const row=document.createElement('div');row.className='supporter-row';
+    const left=document.createElement('div');left.className='supporter-left';
+    const rank=document.createElement('span');rank.className='supporter-rank';
+    rank.textContent=medals[idx]||('#'+(idx+1));
+    const info=document.createElement('div');info.className='supporter-info';
+    const nm=document.createElement('div');nm.className='supporter-name';nm.textContent=s.name||'Anonim';
+    info.appendChild(nm);
+    if(s.msg){
+      const ms=document.createElement('div');ms.className='supporter-msg';ms.textContent=s.msg;
+      info.appendChild(ms);
+    }
+    left.append(rank,info);
+    const amt=document.createElement('div');amt.className='supporter-amount';amt.textContent=s.amount||'';
+    row.append(left,amt);
+    box.appendChild(row);
+  });
+}
+
 const $ = id => document.getElementById(id);
 const input=$('input'),exprPreview=$('exprPreview'),answer=$('answer'),detail=$('detail');
 const historyList=$('historyList'),roundToggle=$('roundToggle');
@@ -605,6 +648,7 @@ const badge=$('jsBadge');if(badge){badge.textContent='JS Aktif';badge.classList.
 updateRoundButton();
 loadHistory();
 checkUrlQueryOnLoad();
+renderTopSupporters();
 </script>
 </body>
 </html>
