@@ -38,7 +38,14 @@ button{border:0;border-radius:10px;padding:10px 6px;font-size:12.5px;font-weight
 .receipt-total-label{position:relative;z-index:3;font-size:10.5px;text-transform:uppercase;letter-spacing:.8px;color:#b8ae96;margin-bottom:2px}
 #answer{position:relative;z-index:3;font-size:34px;font-weight:bold;color:#ffd778;letter-spacing:.4px;line-height:1.15;overflow-wrap:anywhere}
 #detail{position:relative;z-index:3;font-size:12px;color:#bfb59c;margin-top:6px;min-height:16px;overflow-wrap:anywhere}
-.result-share-row{position:relative;z-index:3;display:flex;justify-content:center;gap:7px;margin-top:10px;flex-wrap:wrap}
+
+/* Input Edit Nama Header Nota */
+.nota-name-row{position:relative;z-index:3;display:flex;align-items:center;gap:6px;margin-top:10px}
+.nota-name-input{flex:1;min-width:0;background:#0e0e0e;color:#f6f0df;border:1px solid #5c4922;border-radius:8px;padding:7px 10px;font-size:12px}
+.nota-name-input::placeholder{color:#8a8068}
+.nota-name-clear{padding:6px 9px;font-size:11px;border-radius:8px;background:#241e10;color:#c9c0aa;border:1px solid #5c4922}
+
+.result-share-row{position:relative;z-index:3;display:flex;justify-content:center;gap:7px;margin-top:8px;flex-wrap:wrap}
 .share-mini-btn{padding:6px 11px;font-size:11.5px;border-radius:8px;background:#241e10;color:#ffd778;border:1px solid #7d6124}
 
 /* Efek Taburan Kilau Saat Hasil Tampil */
@@ -159,6 +166,12 @@ small{display:block;text-align:center;color:#aaa;margin-top:14px;padding-bottom:
 <div class="receipt-total-label">Total Akhir</div>
 <div id="answer">Hasil muncul di sini</div>
 <div id="detail"></div>
+
+<div class="nota-name-row">
+<input id="notaNameInput" class="nota-name-input" type="text" maxlength="48" oninput="onNotaNameInput()" placeholder="🏷️ Nama nota (misal: Nabilla Voice Calculator)">
+<button type="button" class="nota-name-clear" onclick="resetNotaName()" title="Kembalikan ke GILDA VOICE CALCULATOR">Default</button>
+</div>
+
 <div class="result-share-row">
 <button type="button" class="share-mini-btn" onclick="openShareCard()">🔗 Link &amp; Kartu Bukti</button>
 <button type="button" class="share-mini-btn" onclick="shareReceiptImage()">📤 Bagikan Nota</button>
@@ -168,7 +181,7 @@ small{display:block;text-align:center;color:#aaa;margin-top:14px;padding-bottom:
 <!-- Kartu Bukti & Generator Link -->
 <section id="shareCardBox" class="share-card-box" aria-label="Kartu Bukti dan Link Hasil">
 <div class="share-card-head">
-<span class="share-card-brand">GILDA VOICE CALCULATOR • BUKTI HITUNG</span>
+<span id="shareCardBrand" class="share-card-brand">GILDA VOICE CALCULATOR • BUKTI HITUNG</span>
 <span id="shareCardTime" class="share-card-time"></span>
 </div>
 <div class="share-card-body">
@@ -377,6 +390,48 @@ function wrapCanvasText(ctx,text,maxWidth){
   return lines.length?lines:['-'];
 }
 
+function getNotaTitle(){
+  const custom=notaNameInput?notaNameInput.value.trim():'';
+  return custom?custom.toUpperCase():'GILDA VOICE CALCULATOR';
+}
+function getNotaDisplayName(){
+  const custom=notaNameInput?notaNameInput.value.trim():'';
+  return custom||'GILDA VOICE CALCULATOR';
+}
+function getNotaSlug(){
+  const custom=notaNameInput?notaNameInput.value.trim().toLowerCase():'';
+  const slug=custom.replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'');
+  return slug||'gilda-calculator';
+}
+function syncNotaTitle(){
+  const title=getNotaTitle();
+  if(shareCardBrand)shareCardBrand.textContent=title+' • BUKTI HITUNG';
+  if(shareCardBox&&shareCardBox.classList.contains('open')&&lastRawExpr){
+    shareLinkInput.value=buildShareUrl(lastRawExpr,roundIndex,Date.now());
+  }
+}
+function onNotaNameInput(){
+  try{
+    const val=notaNameInput?notaNameInput.value.trim():'';
+    if(val)localStorage.setItem(NOTA_NAME_KEY,val);
+    else localStorage.removeItem(NOTA_NAME_KEY);
+  }catch(e){}
+  syncNotaTitle();
+}
+function resetNotaName(){
+  if(notaNameInput)notaNameInput.value='';
+  try{localStorage.removeItem(NOTA_NAME_KEY);}catch(e){}
+  syncNotaTitle();
+  showNotice('Nama nota dikembalikan ke default.');
+}
+function loadSavedNotaName(){
+  try{
+    const saved=localStorage.getItem(NOTA_NAME_KEY);
+    if(saved&&notaNameInput)notaNameInput.value=saved;
+  }catch(e){}
+  syncNotaTitle();
+}
+
 function buildReceiptCanvas(exprText,curAns,noteTxt){
   const scale=2,W=680;
   const probe=document.createElement('canvas').getContext('2d');
@@ -416,7 +471,7 @@ function buildReceiptCanvas(exprText,curAns,noteTxt){
   ctx.fillStyle='#e3bd68';
   ctx.font='bold 18px Arial, sans-serif';
   ctx.textAlign='left';
-  ctx.fillText('GILDA VOICE CALCULATOR',48,66);
+  ctx.fillText(getNotaTitle(),48,66,W-255);
 
   const nowStr=new Date().toLocaleDateString('id-ID',{day:'2-digit',month:'short',year:'numeric'})+' • '+new Date().toLocaleTimeString('id-ID',{hour:'2-digit',minute:'2-digit'});
   ctx.fillStyle='#b8ae96';
@@ -506,19 +561,21 @@ async function shareReceiptImage(){
   const noteTxt=(detail.textContent||'').trim();
   const canvas=buildReceiptCanvas(exprText,curAns,noteTxt);
   if(!canvas){showNotice('Gagal menyiapkan gambar nota.',3000);return;}
-  const fileName='nota-gilda-calculator-'+Date.now()+'.png';
-  const shareText='*Nota Hitung*\n'+exprText+' = *'+curAns+'*';
+  const customNota=notaNameInput?notaNameInput.value.trim():'';
+  const fileName='nota-'+getNotaSlug()+'-'+Date.now()+'.png';
+  const shareTitle=customNota?('Nota '+customNota):'Nota Hitung';
+  const shareText='*'+shareTitle+'*\n'+exprText+' = *'+curAns+'*';
 
   try{
     const blob=await new Promise(resolve=>canvas.toBlob(resolve,'image/png'));
     if(blob&&navigator.share){
       const file=new File([blob],fileName,{type:'image/png'});
       if(navigator.canShare&&navigator.canShare({files:[file]})){
-        await navigator.share({files:[file],title:'Nota Hitung',text:shareText});
+        await navigator.share({files:[file],title:shareTitle,text:shareText});
         showNotice('Nota berhasil dibagikan.');
         return;
       }
-      await navigator.share({title:'Nota Hitung',text:shareText});
+      await navigator.share({title:shareTitle,text:shareText});
       showNotice('Rincian nota dibagikan.');
       return;
     }
@@ -534,11 +591,13 @@ async function shareReceiptImage(){
 
 const $ = id => document.getElementById(id);
 const input=$('input'),exprPreview=$('exprPreview'),answer=$('answer'),detail=$('detail');
+const notaNameInput=$('notaNameInput'),shareCardBrand=$('shareCardBrand');
 const historyList=$('historyList'),roundToggle=$('roundToggle');
 const keypadToggle=$('keypadToggle'),keypadGrid=$('keypadGrid'),lastAnsBtn=$('lastAnsBtn');
 const shareCardBox=$('shareCardBox'),shareCardTime=$('shareCardTime'),shareCardExpr=$('shareCardExpr');
 const shareCardTotal=$('shareCardTotal'),shareCardNote=$('shareCardNote'),shareLinkInput=$('shareLinkInput');
 const STORAGE_KEY='gilda_voice_calc_history_v3';
+const NOTA_NAME_KEY='gilda_voice_calc_nota_name_v1';
 const MAX_HISTORY=60,ROUND_STEPS=[0,100,500,1000];
 let roundIndex=0,lastRawValue=null,lastBaseNote='',lastRawExpr='',historyItems=[],noticeTimer=null,lastResultValue='';
 
@@ -638,18 +697,21 @@ async function autoCopyResult(text,prefix){
 
 /* Generator Link & Kartu Bukti Hitungan */
 function buildShareUrl(expr,roundIdx,ts){
+  const customNota=notaNameInput?notaNameInput.value.trim():'';
   try{
     const url=new URL(window.location.href.split('?')[0].split('#')[0]);
     url.searchParams.set('expr',expr);
+    if(customNota)url.searchParams.set('nota',customNota);
     if(roundIdx>0)url.searchParams.set('round',String(roundIdx));
     if(ts)url.searchParams.set('t',String(ts));
     return url.toString();
   }catch(e){
-    return '?expr='+encodeURIComponent(expr)+(roundIdx>0?'&round='+roundIdx:'');
+    return '?expr='+encodeURIComponent(expr)+(customNota?'&nota='+encodeURIComponent(customNota):'')+(roundIdx>0?'&round='+roundIdx:'');
   }
 }
 function populateShareCard(expr,valText,noteText,ts){
   const stamp=ts?new Date(ts):new Date();
+  syncNotaTitle();
   shareCardTime.textContent=stamp.toLocaleDateString('id-ID',{day:'2-digit',month:'short',year:'numeric'})+' • '+stamp.toLocaleTimeString('id-ID',{hour:'2-digit',minute:'2-digit'});
   shareCardExpr.textContent=expr;
   shareCardTotal.textContent=valText;
@@ -682,7 +744,9 @@ async function copyShareLink(){
   catch(e){shareLinkInput.select();showNotice('Salin manual dari kotak link.',3000);}
 }
 async function copyShareSummary(){
-  const txt='*Rincian Perhitungan*\n'+shareCardExpr.textContent+' = *'+shareCardTotal.textContent+'*\nLink bukti: '+shareLinkInput.value;
+  const customNota=notaNameInput?notaNameInput.value.trim():'';
+  const heading=customNota?('Nota '+customNota):'Rincian Perhitungan';
+  const txt='*'+heading+'*\n'+shareCardExpr.textContent+' = *'+shareCardTotal.textContent+'*\nLink bukti: '+shareLinkInput.value;
   try{await copyText(txt);showNotice('Rincian & link siap ditempel ke chat.');}
   catch(e){showNotice('Gagal menyalin rincian.',3000);}
 }
@@ -691,6 +755,8 @@ function checkUrlQueryOnLoad(){
     const params=new URLSearchParams(window.location.search);
     const expr=params.get('expr');
     if(!expr)return;
+    const nota=params.get('nota');
+    if(nota&&notaNameInput)notaNameInput.value=nota;
     const r=Number(params.get('round'));
     if(Number.isInteger(r)&&r>=0&&r<ROUND_STEPS.length){roundIndex=r;updateRoundButton();}
     const t=Number(params.get('t'));
@@ -829,7 +895,7 @@ async function exportHistoryText(){
     groups[k].push(it);
   });
   const sections=order.map(k=>buildLogTextForItems(groups[k],'📅 '+formatDateLabel(k)));
-  const txt='REKAP LOG HARIAN GILDA VOICE CALCULATOR\n\n'+sections.join('\n\n');
+  const txt='REKAP LOG HARIAN '+getNotaTitle()+'\n\n'+sections.join('\n\n');
   try{await copyText(txt);showNotice('Semua log ('+historyItems.length+' item) disalin.');}
   catch(e){showNotice('Gagal menyalin rekap.',3000);}
 }
@@ -967,10 +1033,10 @@ function startVoice(){
 input.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();doCalc();}});
 const badge=$('jsBadge');if(badge){badge.textContent='JS Aktif';badge.classList.add('ok');}
 updateRoundButton();
+loadSavedNotaName();
 loadHistory();
 checkUrlQueryOnLoad();
 renderTopSupporters();
 </script>
 </body>
 </html>
-
