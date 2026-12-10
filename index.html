@@ -1,0 +1,365 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GILDA VOICE CALCULATOR</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#101010;color:#f6f0df;font-family:Arial,sans-serif;padding:14px}
+main{max-width:520px;margin:8px auto;background:#1b1b1b;border:1px solid #b99545;border-radius:18px;padding:16px}
+h1{font-size:21px;text-align:center;color:#e3bd68;margin:2px 0 4px}
+p{color:#c9c0aa;text-align:center;font-size:12px;margin:0 0 12px;line-height:1.4}
+
+.input-wrap{position:relative}
+.js-badge{position:absolute;top:8px;right:10px;font-size:10px;padding:2px 7px;border-radius:6px;background:#3a1d1d;color:#f5a3a3;border:1px solid #7a3838}
+.js-badge.ok{background:#1b3320;color:#8ee6a1;border-color:#357a44}
+textarea{width:100%;min-height:84px;background:#0e0e0e;color:#fff;border:1px solid #8c7138;border-radius:12px;padding:12px;font-size:16px;line-height:1.45;resize:vertical;text-align:left}
+button{border:0;border-radius:10px;padding:10px 6px;font-size:12.5px;font-weight:bold;cursor:pointer;white-space:nowrap;touch-action:manipulation}
+.actions{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin-top:8px}
+.actions button{width:100%;background:#d7b45e;color:#17130a}
+.actions button.secondary{background:#333;color:#f5e7c2;border:1px solid #76602e}
+.actions button.ghost{background:#242424;color:#d8cfb8;border:1px solid #4c4128}
+
+#result{margin-top:12px;padding:14px 12px;background:#13100a;border:1.5px solid #c6a14c;border-radius:14px;text-align:center}
+.result-top{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px;flex-wrap:wrap}
+#exprPreview{flex:1;min-width:140px;font-size:12px;color:#d9cca9;background:#18150d;border:1px solid #4d3f1e;border-radius:8px;padding:6px 10px;text-align:left;overflow-wrap:anywhere}
+.round-btn{padding:6px 10px;font-size:11.5px;border-radius:8px;background:#241e10;color:#ffd778;border:1px solid #7d6124}
+.round-btn.active{background:#d7b45e;color:#17130a}
+#answer{font-size:34px;font-weight:bold;color:#ffd778;letter-spacing:.4px;line-height:1.15;overflow-wrap:anywhere}
+#detail{font-size:12px;color:#bfb59c;margin-top:6px;min-height:16px;overflow-wrap:anywhere}
+
+.keypad-box{margin-top:12px;padding:10px;background:#14120c;border:1px solid #4d3f1e;border-radius:14px}
+.keypad-head{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px;flex-wrap:wrap}
+.keypad-title{font-size:12.5px;font-weight:bold;color:#d9cca9}
+.keypad-toggle{padding:5px 10px;font-size:11px;border-radius:7px;background:#241e10;color:#ffd778;border:1px solid #7d6124}
+.last-ans-bar{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px;padding:7px 9px;background:#1a160d;border:1px solid #5c4922;border-radius:10px;flex-wrap:wrap}
+.last-ans-label{font-size:11.5px;color:#c9c0aa}
+.last-ans-btn{padding:6px 11px;font-size:12px;border-radius:8px;background:#2a2212;color:#ffd778;border:1px solid #8c7138;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.last-ans-btn:disabled{opacity:.45;cursor:default}
+.keypad-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.keypad-grid.hidden{display:none}
+.kp-btn{min-height:44px;padding:10px 4px;font-size:15.5px;border-radius:10px;background:#222;color:#f6f0df;border:1px solid #3d3420;display:flex;align-items:center;justify-content:center}
+.kp-btn:active{transform:scale(.97);background:#332b19}
+.kp-btn.clr{background:#2a2314;color:#ffd778;border:1px solid #7d6124}
+.kp-btn.op{background:#24331b;color:#a8e688;border:1px solid #44692d;font-size:17px}
+.kp-btn.del{background:#331d1d;color:#f5b8b8;border:1px solid #6e3535;font-size:16px}
+.kp-btn.pkg{min-height:36px;padding:7px 4px;font-size:11.5px;background:#1e1c16;color:#e3bd68;border:1px solid #6b5626;border-radius:8px}
+.kp-btn.eq{background:#29467a;color:#dceaff;border:1px solid #4872bd;font-size:17px}
+
+.history-box{margin-top:14px;padding-top:12px;border-top:1px solid #382e18}
+.history-header{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px;flex-wrap:wrap}
+.history-title{font-size:13.5px;font-weight:bold;color:#e3bd68}
+.history-actions{display:flex;gap:6px;align-items:center}
+.mini-btn{padding:6px 9px;font-size:11.5px;border-radius:8px;background:#262626;color:#d9ceb4;border:1px solid #594823}
+.mini-btn.gold{background:#332b19;color:#ffd778;border:1px solid #8c7138}
+.history-list{display:flex;flex-direction:column;gap:6px;max-height:190px;overflow-y:auto}
+.history-empty{font-size:12px;color:#8f8670;text-align:center;padding:10px;background:#111;border:1px dashed #3d321b;border-radius:9px}
+.history-item{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 10px;background:#121212;border:1px solid #473a1e;border-radius:9px}
+.history-text{min-width:0;flex:1}
+.history-expr{font-size:11.5px;color:#b8ae96;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.history-val{font-size:15px;font-weight:bold;color:#f2cf79;margin-top:1px}
+.history-copy-btn{padding:6px 10px;font-size:11.5px;border-radius:7px;background:#332b19;color:#f2cf79;border:1px solid #8c7138}
+small{display:block;text-align:center;color:#aaa;margin-top:14px;padding-bottom:25px;line-height:1.7;font-size:11px}
+</style>
+</head>
+<body>
+<main>
+<h1>GILDA VOICE CALCULATOR</h1>
+<p>Ketik, gunakan keypad cepat, atau ucapkan perhitungan harga item.</p>
+
+<div class="input-wrap">
+<span id="jsBadge" class="js-badge">JS Mati</span>
+<textarea id="input" oninput="updateExprPreview(this.value)" placeholder="Contoh: 59400 + 61200 x 60%"></textarea>
+</div>
+<div class="actions">
+<button type="button" onclick="doCalc()">HITUNG</button>
+<button type="button" class="secondary" onclick="startVoice()">🎤 SUARA</button>
+<button type="button" class="ghost" onclick="copyAnswer()">SALIN</button>
+<button type="button" class="ghost" onclick="clearAll()">HAPUS</button>
+</div>
+
+<div id="result">
+<div class="result-top">
+<div id="exprPreview">Ekspresi: belum ada input</div>
+<button id="roundToggle" class="round-btn" type="button" onclick="cycleRound()">Bulat: Off</button>
+</div>
+<div id="answer">Hasil muncul di sini</div>
+<div id="detail"></div>
+</div>
+
+<section class="keypad-box">
+<div class="keypad-head">
+<span class="keypad-title">Keypad Cepat</span>
+<button id="keypadToggle" class="keypad-toggle" type="button" onclick="toggleKeypad()">Sembunyikan</button>
+</div>
+<div class="last-ans-bar">
+<span class="last-ans-label">Hasil terakhir:</span>
+<button id="lastAnsBtn" class="last-ans-btn" type="button" onclick="insertLastResult()" disabled>-</button>
+</div>
+<div id="keypadGrid" class="keypad-grid">
+<button type="button" class="kp-btn clr" onclick="clearAll()">C</button>
+<button type="button" class="kp-btn del" onclick="kpBack()">⌫</button>
+<button type="button" class="kp-btn op" onclick="kpIns('%')">%</button>
+<button type="button" class="kp-btn op" onclick="kpOp('/')">÷</button>
+
+<button type="button" class="kp-btn" onclick="kpIns('7')">7</button>
+<button type="button" class="kp-btn" onclick="kpIns('8')">8</button>
+<button type="button" class="kp-btn" onclick="kpIns('9')">9</button>
+<button type="button" class="kp-btn op" onclick="kpOp('x')">×</button>
+
+<button type="button" class="kp-btn" onclick="kpIns('4')">4</button>
+<button type="button" class="kp-btn" onclick="kpIns('5')">5</button>
+<button type="button" class="kp-btn" onclick="kpIns('6')">6</button>
+<button type="button" class="kp-btn op" onclick="kpOp('-')">-</button>
+
+<button type="button" class="kp-btn" onclick="kpIns('1')">1</button>
+<button type="button" class="kp-btn" onclick="kpIns('2')">2</button>
+<button type="button" class="kp-btn" onclick="kpIns('3')">3</button>
+<button type="button" class="kp-btn op" onclick="kpOp('+')">+</button>
+
+<button type="button" class="kp-btn" onclick="kpIns('000')">000</button>
+<button type="button" class="kp-btn" onclick="kpIns('0')">0</button>
+<button type="button" class="kp-btn" onclick="kpIns(',')">,</button>
+<button type="button" class="kp-btn eq" onclick="doCalc()">=</button>
+
+<button type="button" class="kp-btn pkg" onclick="kpPkg('permanen ')">Permanen</button>
+<button type="button" class="kp-btn pkg" onclick="kpPkg('30day ')">30day</button>
+<button type="button" class="kp-btn pkg" onclick="kpPkg('7day ')">7day</button>
+<button type="button" class="kp-btn pkg" onclick="kpIns('00')">00</button>
+</div>
+</section>
+
+<section class="history-box">
+<div class="history-header">
+<span class="history-title">Riwayat Perhitungan</span>
+<div class="history-actions">
+<button class="mini-btn gold" type="button" onclick="exportHistoryText()">Salin Rekap</button>
+<button class="mini-btn" type="button" onclick="clearHistoryItems()">Hapus Riwayat</button>
+</div>
+</div>
+<div id="historyList" class="history-list"></div>
+</section>
+<small>
+GILDA VOICE CALCULATOR • Gratis Digunakan
+</small>
+</main>
+
+<script>
+const $ = id => document.getElementById(id);
+const input=$('input'),exprPreview=$('exprPreview'),answer=$('answer'),detail=$('detail');
+const historyList=$('historyList'),roundToggle=$('roundToggle');
+const keypadToggle=$('keypadToggle'),keypadGrid=$('keypadGrid'),lastAnsBtn=$('lastAnsBtn');
+const STORAGE_KEY='gilda_voice_calc_history_v2';
+const MAX_HISTORY=25,ROUND_STEPS=[0,100,500,1000];
+let roundIndex=0,lastRawValue=null,lastBaseNote='',historyItems=[],noticeTimer=null,lastResultValue='';
+
+function showNotice(msg,ms=2200){
+  detail.textContent=msg;
+  if(noticeTimer)clearTimeout(noticeTimer);
+  if(ms>0)noticeTimer=setTimeout(()=>{if(detail.textContent===msg)detail.textContent='';},ms);
+}
+function updateExprPreview(t){const s=String(t||'').trim();exprPreview.textContent=s?'Ekspresi: '+s:'Ekspresi: belum ada input';}
+function format(n){return new Intl.NumberFormat('id-ID',{maximumFractionDigits:8}).format(n);}
+function formatPlain(n){
+  if(!Number.isFinite(n))return '';
+  return String(Math.round(n*1e8)/1e8).replace('.',',');
+}
+function placeInputAtStartLeft(text){
+  input.value=text;
+  input.scrollLeft=0;
+  try{input.setSelectionRange(text.length,text.length);}catch(e){}
+  updateExprPreview(text);
+}
+function applyRounding(v){const step=ROUND_STEPS[roundIndex];return !step||!Number.isFinite(v)?v:Math.ceil(v/step)*step;}
+function updateRoundButton(){
+  const step=ROUND_STEPS[roundIndex];
+  roundToggle.textContent=step?'Bulat: '+step.toLocaleString('id-ID'):'Bulat: Off';
+  roundToggle.classList.toggle('active',!!step);
+}
+function syncLastResultButton(val){
+  const clean=String(val||'').trim();
+  if(!clean||clean==='Hasil muncul di sini'||clean==='Belum bisa dihitung'){
+    if(!lastResultValue){
+      lastAnsBtn.textContent='-';
+      lastAnsBtn.disabled=true;
+    }
+    return;
+  }
+  lastResultValue=clean;
+  lastAnsBtn.textContent='+ '+clean;
+  lastAnsBtn.disabled=false;
+}
+function insertLastResult(){
+  if(!lastResultValue)return;
+  const cur=input.value;
+  const needSpace=cur.length>0&&!/[\s([+\-*/x×÷−–—]$/.test(cur);
+  placeInputAtStartLeft(cur+(needSpace?' ':'')+lastResultValue);
+  showNotice('Disisipkan: '+lastResultValue);
+}
+function renderCurrentValue(){
+  if(lastRawValue===null||!Number.isFinite(lastRawValue))return;
+  const step=ROUND_STEPS[roundIndex],v=applyRounding(lastRawValue);
+  const f=format(v);
+  answer.textContent=f;
+  detail.textContent=lastBaseNote+(step?' • Bulat ↑ '+step.toLocaleString('id-ID'):'');
+  syncLastResultButton(f);
+}
+async function copyText(text){
+  let copied=false;
+  if(navigator.clipboard&&window.isSecureContext){try{await navigator.clipboard.writeText(text);copied=true;}catch(e){}}
+  if(!copied){
+    const tmp=document.createElement('textarea');
+    tmp.value=text;tmp.setAttribute('readonly','');
+    tmp.style.cssText='position:fixed;top:0;left:0;opacity:.01';
+    document.body.appendChild(tmp);tmp.focus();tmp.select();tmp.setSelectionRange(0,99999);
+    try{copied=document.execCommand('copy');}catch(e){}
+    document.body.removeChild(tmp);
+  }
+  if(!copied)throw new Error('Copy blocked');
+}
+async function autoCopyResult(text,prefix){
+  if(!text||text==='Hasil muncul di sini'||text==='Belum bisa dihitung')return;
+  try{await copyText(text);showNotice((prefix?prefix+' • ':'')+'Tersalin: '+text,3500);}
+  catch(e){showNotice((prefix?prefix+' • ':'')+'Hasil siap (ketuk SALIN).',3500);}
+}
+
+function toggleKeypad(){
+  const hidden=keypadGrid.classList.toggle('hidden');
+  keypadToggle.textContent=hidden?'Tampilkan':'Sembunyikan';
+}
+function kpIns(val){
+  input.value+=val;
+  updateExprPreview(input.value);
+}
+function kpOp(sym){
+  let cur=input.value.replace(/\s+$/,'');
+  cur=cur.replace(/\s*(?:\+|x|\*|\/|\-|×|÷|−|–|—)\s*$/i,'');
+  input.value=cur+(cur?' ':'')+sym+' ';
+  updateExprPreview(input.value);
+}
+function kpBack(){
+  let cur=input.value;
+  if(/\s*(?:\+|x|\*|\/|\-|×|÷|−|–|—)\s*$/i.test(cur)){
+    cur=cur.replace(/\s*(?:\+|x|\*|\/|\-|×|÷|−|–|—)\s*$/i,'');
+  }else{
+    cur=cur.slice(0,-1);
+  }
+  input.value=cur;
+  updateExprPreview(input.value);
+}
+function kpPkg(prefix){
+  const cur=input.value.trim();
+  if(!cur)input.value=prefix;
+  else if(/^(permanen|30\s*day|7\s*day)\s*/i.test(cur))input.value=cur.replace(/^(permanen|30\s*day|7\s*day)\s*/i,prefix);
+  else input.value=prefix+cur;
+  updateExprPreview(input.value);
+}
+
+function loadHistory(){try{const p=JSON.parse(localStorage.getItem(STORAGE_KEY)||'[]');historyItems=Array.isArray(p)?p:[];}catch(e){historyItems=[];}if(historyItems.length)syncLastResultButton(getItemDisplayValue(historyItems[0]));renderHistory();}
+function saveHistory(){try{localStorage.setItem(STORAGE_KEY,JSON.stringify(historyItems));}catch(e){}}
+function getItemDisplayValue(it){return typeof it.rawValue==='number'&&Number.isFinite(it.rawValue)?format(applyRounding(it.rawValue)):it.result;}
+function addHistory(expr,value,result){historyItems.unshift({expr,rawValue:value,result});historyItems=historyItems.slice(0,MAX_HISTORY);saveHistory();renderHistory();}
+function renderHistory(){
+  historyList.innerHTML='';
+  if(!historyItems.length){historyList.innerHTML='<div class="history-empty">Belum ada riwayat perhitungan.</div>';return;}
+  historyItems.forEach(it=>{
+    const row=document.createElement('div');row.className='history-item';
+    const wrap=document.createElement('div');wrap.className='history-text';
+    const e1=document.createElement('div');e1.className='history-expr';e1.textContent=it.expr;
+    const e2=document.createElement('div');e2.className='history-val';e2.textContent=getItemDisplayValue(it);
+    const btn=document.createElement('button');btn.type='button';btn.className='history-copy-btn';btn.textContent='SALIN';
+    btn.onclick=async()=>{try{await copyText(getItemDisplayValue(it));showNotice('Hasil riwayat disalin.');}catch(e){showNotice('Gagal menyalin otomatis.',3000);}};
+    wrap.append(e1,e2);row.append(wrap,btn);historyList.appendChild(row);
+  });
+}
+function wordsToNumber(text){
+  const u={nol:0,satu:1,se:1,dua:2,tiga:3,empat:4,lima:5,enam:6,tujuh:7,delapan:8,sembilan:9,sepuluh:10,sebelas:11,zero:0,one:1,two:2,three:3,four:4,five:5,six:6,seven:7,eight:8,nine:9,ten:10,eleven:11,twelve:12,thirteen:13,fourteen:14,fifteen:15,sixteen:16,seventeen:17,eighteen:18,nineteen:19};
+  const t={twenty:20,thirty:30,forty:40,fifty:50,sixty:60,seventy:70,eighty:80,ninety:90};
+  const sc={ribu:1000,juta:1000000,miliar:1000000000,thousand:1000,million:1000000,billion:1000000000};
+  let out=String(text).toLowerCase().replace(/[−–—]/g,'-').replace(/\bseratus\b/g,'100').replace(/\bseribu\b/g,'1000').replace(/\bsejuta\b/g,'1000000').replace(/\ba\s+hundred\b/g,'100').replace(/\ba\s+thousand\b/g,'1000').replace(/\ba\s+million\b/g,'1000000');
+  out=out.replace(/\b(dua|tiga|empat|lima|enam|tujuh|delapan|sembilan)\s+belas\b/g,(_,d)=>String(10+u[d]));
+  out=out.replace(/\b(dua|tiga|empat|lima|enam|tujuh|delapan|sembilan)\s+puluh(?:\s+(satu|dua|tiga|empat|lima|enam|tujuh|delapan|sembilan))?\b/g,(_,p,s)=>String(u[p]*10+(s?u[s]:0)));
+  const tk=Object.keys(t).join('|'),uk=Object.keys(u).sort((a,b)=>b.length-a.length).join('|');
+  out=out.replace(new RegExp('\\b('+tk+')(?:\\s+('+uk+'))?\\b','g'),(_,a,b)=>String(t[a]+(b?u[b]:0)));
+  out=out.replace(new RegExp('\\b('+uk+')\\b','g'),m=>String(u[m]));
+  out=out.replace(/\b(\d+(?:\.\d+)?)\s+ratus(?:\s+(\d+))?\b/g,(_,n,r)=>String(Number(n)*100+(r?Number(r):0)));
+  out=out.replace(/\b(\d+(?:\.\d+)?)\s+hundred(?:\s+and)?(?:\s+(\d+))?\b/g,(_,n,r)=>String(Number(n)*100+(r?Number(r):0)));
+  out=out.replace(/\b(\d+(?:\.\d+)?)\s+(ribu|juta|miliar|thousand|million|billion)(?:\s+(\d+))?\b/g,(_,n,s,r)=>String(Number(n)*sc[s]+(r?Number(r):0)));
+  return out;
+}
+function normalizeExpression(raw){
+  let s=String(raw).toLowerCase().trim().replace(/=+\s*$/g,'').replace(/[−–—]/g,'-');
+  s=s.replace(/buka\s+kurung|open\s+parenthes[ei]s/g,'(').replace(/tutup\s+kurung|close\s+parenthes[ei]s/g,')').replace(/rp\.?\s*|idr\s*|\brupiah\b/gi,'');
+  s=wordsToNumber(s);
+  s=s.replace(/\bmultiplied\s+by\b|\btimes\b|\bkali\b|×|\*|x/g,'*').replace(/\badded\s+to\b|\bplus\b|\badd\b|\btambah\b/g,'+').replace(/\bsubtract(?:ed\s+from)?\b|\bminus\b|\bkurang\b/g,'-').replace(/\bdivided\s+by\b|\bover\b|\bbagi\b|÷/g,'/');
+  s=s.replace(/\bpercent\b|\bpersen\b/g,'%').replace(/\bkoma\b|\bpoint\b/g,',');
+  s=s.replace(/\b(\d{1,3})(?:\s+(\d{3}))+\b/g,m=>m.replace(/\s+/g,'')).replace(/\d{1,3}(?:\.\d{3})+(?:,\d+)?/g,t=>{const p=t.split(',');return p[0].replace(/\./g,'')+(p.length>1?'.'+p[1]:'');});
+  return s.replace(/(\d),(\d)/g,'$1.$2').replace(/\s*%/g,'%').replace(/\s+/g,'');
+}
+function evaluate(expr){
+  const s=normalizeExpression(expr);
+  if(!s||!/^[0-9.+\-*/()%]+$/.test(s))throw new Error('Format belum dikenali. Contoh: 59400 + 61200 x 60%');
+  let w=s,pctOp=null,pctVal=null;
+  const pe=w.match(/^(.+?)([+-])(\d+(?:\.\d+)?)%$/);
+  if(pe){w=pe[1];pctOp=pe[2];pctVal=pe[3];}
+  if(!w.includes('(')&&/[+-]/.test(w)&&/[*/]/.test(w)){const i=w.search(/[*/]/),l=w.slice(0,i),r=w.slice(i);if(/[+-]/.test(l)&&!/[+-]/.test(r))w='('+l+')'+r;}
+  let fe=pctOp&&pctVal!==null?'('+w+')'+pctOp+'(('+w+')*('+pctVal+'/100))':w;
+  const conv=fe.replace(/(\d+(?:\.\d+)?)%/g,'($1/100)');
+  if(!/^[0-9.+\-*/()]+$/.test(conv))throw new Error('Format angka tidak valid.');
+  const value=Function('"use strict";return ('+conv+')')();
+  if(!Number.isFinite(value))throw new Error('Perhitungan tidak valid.');
+  return{value,normalized:conv};
+}
+function calculate(rec=true){
+  try{
+    const raw=input.value.trim();updateExprPreview(raw);
+    if(!raw)throw new Error('Masukkan perhitungan dulu.');
+    const pkg=raw.match(/^\s*(permanen|30\s*day|7\s*day)\s*(.+)$/i);
+    let value,note;
+    if(pkg){const t=pkg[1].toLowerCase(),m=t==='permanen'?6:t.startsWith('30')?2:1,res=evaluate(pkg[2]);value=res.value*m;note='Rumus paket (×'+m+') • '+res.normalized;}
+    else{const res=evaluate(raw);value=res.value;note='Terbaca: '+res.normalized;}
+    lastRawValue=value;lastBaseNote=note;
+    const rounded=applyRounding(value);
+    const f=format(rounded);
+    const plain=formatPlain(rounded);
+    const step=ROUND_STEPS[roundIndex];
+    answer.textContent=f;detail.textContent=note+(step?' • Bulat ↑ '+step.toLocaleString('id-ID'):'');
+    syncLastResultButton(f);
+    placeInputAtStartLeft(plain);
+    if(rec)addHistory(raw,value,f);
+    return f;
+  }catch(e){lastRawValue=null;answer.textContent='Belum bisa dihitung';detail.textContent=e.message;return null;}
+}
+async function doCalc(){
+  const f=calculate(true);if(f)await autoCopyResult(f);
+}
+async function copyAnswer(){
+  const t=answer.textContent.trim();
+  if(!t||t==='Hasil muncul di sini'||t==='Belum bisa dihitung'){showNotice('Belum ada hasil valid untuk disalin.');return;}
+  try{await copyText(t);showNotice('Hasil "'+t+'" berhasil disalin.');}catch(e){showNotice('Gagal menyalin otomatis.',3000);}
+}
+function clearAll(){input.value='';lastRawValue=null;lastBaseNote='';updateExprPreview('');answer.textContent='Hasil muncul di sini';detail.textContent='';}
+function cycleRound(){roundIndex=(roundIndex+1)%ROUND_STEPS.length;updateRoundButton();if(lastRawValue!==null)renderCurrentValue();renderHistory();}
+async function exportHistoryText(){
+  if(!historyItems.length){showNotice('Belum ada riwayat.');return;}
+  const step=ROUND_STEPS[roundIndex],hd=step?'Rekap Perhitungan (Bulat ↑ '+step.toLocaleString('id-ID')+')':'Rekap Perhitungan';
+  const txt=hd+'\n'+historyItems.slice().reverse().map((it,i)=>(i+1)+'. '+it.expr+' = '+getItemDisplayValue(it)).join('\n');
+  try{await copyText(txt);showNotice('Rekap '+historyItems.length+' riwayat disalin.');}catch(e){showNotice('Gagal menyalin rekap.',3000);}
+}
+function clearHistoryItems(){historyItems=[];saveHistory();renderHistory();showNotice('Riwayat dihapus.');}
+function startVoice(){
+  const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+  if(!SR){showNotice('Browser belum mendukung suara. Coba Chrome.',3500);return;}
+  const r=new SR();r.lang='id-ID';
+  r.onstart=()=>showNotice('Mendengarkan... silakan ucapkan perhitungan.',0);
+  r.onresult=async e=>{const t=e.results[0][0].transcript.trim();input.value=t;updateExprPreview(t);const f=calculate(true);if(f)await autoCopyResult(f,'Suara: "'+t+'"');};
+  r.onerror=e=>showNotice('Error suara: '+e.error,3500);r.start();
+}
+input.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();doCalc();}});
+const badge=$('jsBadge');if(badge){badge.textContent='JS Aktif';badge.classList.add('ok');}
+updateRoundButton();
+loadHistory();
+</script>
+</body>
+</html>
