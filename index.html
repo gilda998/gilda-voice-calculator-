@@ -820,27 +820,59 @@ function normalizeExpression(raw){
   s=s.replace(/\b(\d{1,3})(?:\s+(\d{3}))+\b/g,m=>m.replace(/\s+/g,'')).replace(/\d{1,3}(?:\.\d{3})+(?:,\d+)?/g,t=>{const p=t.split(',');return p[0].replace(/\./g,'')+(p.length>1?'.'+p[1]:'');});
   return s.replace(/(\d),(\d)/g,'$1.$2').replace(/\s*%/g,'%').replace(/\s+/g,'');
 }
+function evalLeftToRight(expr){
+  const tokens=expr.match(/(\d+(?:\.\d+)?%?|[+\-*/()])/g);
+  if(!tokens||tokens.join('')!==expr)throw new Error('Format angka tidak valid.');
+  let pos=0;
+  function parseOperand(){
+    let sign=1;
+    while(pos<tokens.length&&(tokens[pos]==='+'||tokens[pos]==='-')){
+      if(tokens[pos]==='-')sign*=-1;
+      pos++;
+    }
+    if(pos>=tokens.length)throw new Error('Ekspresi belum lengkap.');
+    const tk=tokens[pos++];
+    if(tk==='('){
+      const val=parseSeq();
+      if(tokens[pos]!==')')throw new Error('Tanda kurung tutup kurang.');
+      pos++;
+      return{val:sign*val,isPct:false};
+    }
+    if(/^\d+(?:\.\d+)?%$/.test(tk)){
+      return{val:sign*parseFloat(tk.slice(0,-1)),isPct:true};
+    }
+    if(/^\d+(?:\.\d+)?$/.test(tk)){
+      return{val:sign*parseFloat(tk),isPct:false};
+    }
+    throw new Error('Format angka tidak valid.');
+  }
+  function parseSeq(){
+    const first=parseOperand();
+    let acc=first.isPct?(first.val/100):first.val;
+    while(pos<tokens.length&&tokens[pos]!==')'){
+      const op=tokens[pos++];
+      if(!/^[+\-*/]$/.test(op))throw new Error('Operator tidak valid.');
+      const next=parseOperand();
+      if(op==='+')acc=next.isPct?(acc+acc*(next.val/100)):(acc+next.val);
+      else if(op==='-')acc=next.isPct?(acc-acc*(next.val/100)):(acc-next.val);
+      else if(op==='*')acc=next.isPct?(acc*(next.val/100)):(acc*next.val);
+      else if(op==='/'){
+        const d=next.isPct?(next.val/100):next.val;
+        if(d===0)throw new Error('Tidak bisa membagi dengan nol.');
+        acc=acc/d;
+      }
+    }
+    return acc;
+  }
+  const value=parseSeq();
+  if(pos!==tokens.length||!Number.isFinite(value))throw new Error('Perhitungan tidak valid.');
+  return value;
+}
 function evaluate(expr){
   const s=normalizeExpression(expr);
   if(!s||!/^[0-9.+\-*/()%]+$/.test(s))throw new Error('Format belum dikenali. Contoh: 59400 + 61200 x 60%');
-  let w=s,pctOp=null,pctVal=null;
-  const pe=w.match(/^(.+?)([+-])(\d+(?:\.\d+)?)%$/);
-  if(pe){w=pe[1];pctOp=pe[2];pctVal=pe[3];}
-  if(!w.includes('(')&&/[+-]/.test(w)&&/[*/]/.test(w)){
-    const i=w.search(/[*/]/),l=w.slice(0,i),r=w.slice(i);
-    if(/[+-]/.test(l)){
-      w='('+l+')'+r;
-    }else{
-      const tail=w.match(/^(.+?)([*/]\d+(?:\.\d+)?%)$/);
-      if(tail)w='('+tail[1]+')'+tail[2];
-    }
-  }
-  let fe=pctOp&&pctVal!==null?'('+w+')'+pctOp+'(('+w+')*('+pctVal+'/100))':w;
-  const conv=fe.replace(/(\d+(?:\.\d+)?)%/g,'($1/100)');
-  if(!/^[0-9.+\-*/()]+$/.test(conv))throw new Error('Format angka tidak valid.');
-  const value=Function('"use strict";return ('+conv+')')();
-  if(!Number.isFinite(value))throw new Error('Perhitungan tidak valid.');
-  return{value,normalized:conv};
+  const value=evalLeftToRight(s);
+  return{value,normalized:s};
 }
 function calculate(rec=true){
   try{
