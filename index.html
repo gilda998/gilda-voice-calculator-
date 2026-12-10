@@ -826,7 +826,15 @@ function evaluate(expr){
   let w=s,pctOp=null,pctVal=null;
   const pe=w.match(/^(.+?)([+-])(\d+(?:\.\d+)?)%$/);
   if(pe){w=pe[1];pctOp=pe[2];pctVal=pe[3];}
-  if(!w.includes('(')&&/[+-]/.test(w)&&/[*/]/.test(w)){const i=w.search(/[*/]/),l=w.slice(0,i),r=w.slice(i);if(/[+-]/.test(l)&&!/[+-]/.test(r))w='('+l+')'+r;}
+  if(!w.includes('(')&&/[+-]/.test(w)&&/[*/]/.test(w)){
+    const i=w.search(/[*/]/),l=w.slice(0,i),r=w.slice(i);
+    if(/[+-]/.test(l)){
+      w='('+l+')'+r;
+    }else{
+      const tail=w.match(/^(.+?)([*/]\d+(?:\.\d+)?%)$/);
+      if(tail)w='('+tail[1]+')'+tail[2];
+    }
+  }
   let fe=pctOp&&pctVal!==null?'('+w+')'+pctOp+'(('+w+')*('+pctVal+'/100))':w;
   const conv=fe.replace(/(\d+(?:\.\d+)?)%/g,'($1/100)');
   if(!/^[0-9.+\-*/()]+$/.test(conv))throw new Error('Format angka tidak valid.');
