@@ -54,20 +54,34 @@ button{border:0;border-radius:9px;padding:9px 6px;font-size:12px;font-weight:bol
   50%{box-shadow:0 0 0 6px rgba(217,83,79,0)}
 }
 
-/* Kotak Hasil Gaya Nota Kasir Mini */
-#result{position:relative;overflow:hidden;margin-top:10px;padding:11px 12px;background:var(--nota-bg);color:var(--nota-text);border:1.5px solid rgba(var(--accent-rgb),0.85);border-radius:13px;text-align:center;transition:background-color .2s,border-color .2s,color .2s}
-.receipt-head{position:relative;z-index:3;display:flex;justify-content:space-between;align-items:center;gap:8px;padding-bottom:6px;margin-bottom:7px;border-bottom:1px solid rgba(var(--accent-rgb),0.28);font-size:10px;letter-spacing:.5px;color:var(--accent-color);font-weight:bold}
+/* Kotak Hasil Gaya Luxury Invoice + Stempel Interaktif */
+#result{position:relative;overflow:hidden;margin-top:10px;padding:12px 13px;background:var(--nota-bg);color:var(--nota-text);border:1.5px solid rgba(var(--accent-rgb),0.85);border-radius:13px;text-align:center;transition:background-color .2s,border-color .2s,color .2s}
+.receipt-head{position:relative;z-index:3;display:flex;justify-content:space-between;align-items:center;gap:8px;padding-bottom:6px;margin-bottom:7px;border-bottom:1px solid rgba(var(--accent-rgb),0.28);font-size:10px;letter-spacing:.6px;color:var(--accent-color);font-weight:bold}
 .receipt-brand-inline{display:flex;align-items:center;gap:7px;min-width:0}
 .nota-logo-preview{width:24px;height:24px;border-radius:6px;object-fit:cover;border:1px solid rgba(var(--accent-rgb),0.8);display:none;flex-shrink:0}
 .nota-logo-preview.show{display:block}
 .receipt-tag{color:var(--nota-muted);font-weight:normal;flex-shrink:0}
 .result-top{position:relative;z-index:3;display:flex;justify-content:space-between;align-items:center;gap:7px;margin-bottom:7px;flex-wrap:wrap}
-#exprPreview{flex:1;min-width:130px;font-size:11.5px;color:var(--nota-text);background:var(--nota-surface);border:1px solid rgba(var(--accent-rgb),0.4);border-radius:8px;padding:5px 9px;text-align:left;overflow-wrap:anywhere}
+#exprPreview{flex:1;min-width:130px;font-size:11px;color:var(--nota-muted);background:var(--nota-surface);border:1px solid rgba(var(--accent-rgb),0.35);border-radius:8px;padding:5px 9px;text-align:left;overflow-wrap:anywhere}
 .round-btn{padding:5px 9px;font-size:11px;border-radius:8px;background:var(--nota-surface);color:var(--accent-bright);border:1px solid rgba(var(--accent-rgb),0.65)}
 .round-btn.active{background:var(--accent-color);color:#17130a}
 
-/* Kotak Sorotan Total Akhir Agar Sangat Menonjol */
-.total-hero-box{position:relative;z-index:3;margin:4px 0 6px;padding:11px 10px;background:radial-gradient(circle at top, rgba(var(--accent-rgb),0.22), rgba(var(--accent-rgb),0.06) 70%);border:1.5px solid rgba(var(--accent-rgb),0.75);border-radius:11px;box-shadow:inset 0 0 18px rgba(var(--accent-rgb),0.12), 0 3px 12px rgba(0,0,0,0.35);transition:transform .2s,box-shadow .2s}
+/* Daftar Rincian Berbaris (Itemized Invoice) */
+.invoice-box{position:relative;z-index:3;margin:5px 0 7px;padding:8px 10px;background:var(--nota-surface);border:1px solid rgba(var(--accent-rgb),0.42);border-radius:10px;text-align:left}
+.invoice-box-head{display:flex;justify-content:space-between;align-items:center;font-size:9.5px;font-weight:bold;letter-spacing:.9px;color:var(--accent-color);text-transform:uppercase;padding-bottom:5px;margin-bottom:5px;border-bottom:1px dashed rgba(var(--accent-rgb),0.32)}
+.invoice-lines{display:flex;flex-direction:column;gap:4px}
+.inv-row{display:flex;align-items:baseline;gap:6px;font-size:12px;line-height:1.35}
+.inv-row.sub{padding-top:4px;margin-top:2px;border-top:1px dashed rgba(var(--accent-rgb),0.32);font-weight:bold;color:var(--accent-color)}
+.inv-row.mod{color:var(--accent-bright);font-weight:bold}
+.inv-label{color:var(--nota-muted);white-space:nowrap;flex-shrink:0}
+.inv-row.sub .inv-label,.inv-row.mod .inv-label{color:inherit}
+.inv-dots{flex:1;min-width:14px;border-bottom:1px dotted rgba(var(--accent-rgb),0.38);transform:translateY(-3px)}
+.inv-val{font-weight:bold;color:var(--nota-text);white-space:nowrap;flex-shrink:0;font-variant-numeric:tabular-nums}
+.inv-row.sub .inv-val,.inv-row.mod .inv-val{color:inherit}
+.inv-empty{font-size:11px;color:var(--nota-muted);text-align:center;padding:3px 0}
+
+/* Kotak Sorotan Grand Total + Stempel Interaktif */
+.total-hero-box{position:relative;z-index:3;margin:4px 0 6px;padding:12px 10px 14px;background:radial-gradient(circle at top, rgba(var(--accent-rgb),0.22), rgba(var(--accent-rgb),0.06) 70%);border:1.5px solid rgba(var(--accent-rgb),0.75);border-radius:11px;box-shadow:inset 0 0 18px rgba(var(--accent-rgb),0.12), 0 3px 12px rgba(0,0,0,0.35);transition:transform .2s,box-shadow .2s}
 .total-hero-box.flash{animation:totalHighlight .55s ease-out}
 @keyframes totalHighlight{
   0%{transform:scale(.97);box-shadow:0 0 0 0 rgba(var(--accent-rgb),0.75)}
@@ -76,6 +90,33 @@ button{border:0;border-radius:9px;padding:9px 6px;font-size:12px;font-weight:bol
 }
 .receipt-total-label{font-size:10.5px;font-weight:bold;text-transform:uppercase;letter-spacing:1.2px;color:var(--accent-color);margin-bottom:3px}
 #answer{font-size:clamp(30px,8.5vw,42px);font-weight:900;color:var(--accent-bright);letter-spacing:.4px;line-height:1.12;text-shadow:0 2px 12px rgba(var(--accent-rgb),0.32);overflow-wrap:anywhere}
+
+/* Stempel Status Interaktif di Sudut Grand Total */
+.invoice-stamp{
+  position:absolute;
+  right:10px;
+  bottom:7px;
+  transform:rotate(-8deg);
+  padding:3px 9px;
+  border:1.5px double var(--accent-color);
+  border-radius:5px;
+  background:rgba(var(--accent-rgb),0.12);
+  color:var(--accent-bright);
+  font-size:9.5px;
+  font-weight:900;
+  letter-spacing:1.1px;
+  text-transform:uppercase;
+  cursor:pointer;
+  user-select:none;
+  box-shadow:0 2px 6px rgba(0,0,0,0.28);
+  transition:transform .15s,background-color .15s;
+}
+.invoice-stamp:active{transform:rotate(-8deg) scale(.94)}
+.invoice-stamp.hidden{display:none}
+.invoice-stamp.stamp-paid{border-color:#58d68d;color:#7dcea0;background:rgba(46,204,113,0.14)}
+.invoice-stamp.stamp-confirmed{border-color:#5dade2;color:#85c1e9;background:rgba(52,152,219,0.14)}
+.invoice-stamp.stamp-thankyou{border-color:#f1948a;color:#f5b7b1;background:rgba(231,76,60,0.14)}
+
 #detail{position:relative;z-index:3;font-size:11.5px;color:var(--nota-muted);margin-top:5px;min-height:15px;overflow-wrap:anywhere}
 
 /* Input Edit Nama Nota Sebelum Dibagikan */
@@ -91,12 +132,13 @@ button{border:0;border-radius:9px;padding:9px 6px;font-size:12px;font-weight:bol
 .share-mini-btn{padding:7px 8px;font-size:11px;border-radius:8px;background:var(--nota-surface);color:var(--accent-bright);border:1px solid rgba(var(--accent-rgb),0.65);text-align:center}
 .share-mini-btn.active{background:var(--accent-color);color:#17130a}
 
-/* Panel Kustom Tema, Warna RGB/CMYK & Logo */
+/* Panel Kustom Stempel, Tema, Warna RGB/CMYK & Logo */
 .nota-custom-panel{display:none;position:relative;z-index:3;margin-top:8px;padding:8px 9px;background:var(--nota-surface);border:1px solid rgba(var(--accent-rgb),0.45);border-radius:9px;text-align:left}
 .nota-custom-panel.open{display:block}
+.custom-sec-label{font-size:10px;color:var(--nota-muted);margin-bottom:4px;font-weight:bold}
 .theme-pills{display:flex;gap:5px;flex-wrap:wrap;margin-bottom:7px}
-.theme-pill{padding:4px 8px;font-size:10.5px;border-radius:999px;background:#120f09;color:#d9cca9;border:1px solid rgba(var(--accent-rgb),0.45)}
-.theme-pill.active{background:var(--accent-color);color:#17130a}
+.theme-pill,.stamp-pill{padding:4px 8px;font-size:10.5px;border-radius:999px;background:#120f09;color:#d9cca9;border:1px solid rgba(var(--accent-rgb),0.45)}
+.theme-pill.active,.stamp-pill.active{background:var(--accent-color);color:#17130a}
 .color-mode-row{display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:6px;flex-wrap:wrap}
 .mode-switch{display:flex;gap:4px}
 .mode-btn{padding:4px 8px;font-size:10.5px;border-radius:6px;background:#120f09;color:#d9cca9;border:1px solid rgba(var(--accent-rgb),0.4)}
@@ -214,7 +256,7 @@ small.footer-note{display:block;text-align:center;color:#aaa;margin-top:12px;pad
 <ol class="guide-list">
 <li><b>Ketik / Keypad:</b> Masukkan angka &amp; diskon (misal <code>50000 + 25000 x 60%</code>), lalu tekan <b>HITUNG</b>. Hasil otomatis tersalin ke clipboard.</li>
 <li><b>🎤 Suara:</b> Ketuk <b>SUARA</b>, lalu ucapkan hitungan alami seperti <i>"lima puluh ribu tambah sepuluh ribu kali enam puluh persen"</i> atau istilah <i>"goceng tambah cepek"</i>.</li>
-<li><b>Nota &amp; Tema:</b> Ubah nama toko/nota, atur warna tema (RGB/CMYK) atau logo lewat tombol <b>🎨 Tema</b>, lalu kirim gambar struk via <b>📤 Bagikan Nota</b>.</li>
+<li><b>Invoice Berbaris &amp; Stempel:</b> Rincian otomatis disusun per baris rapi. Ketuk stempel di kotak <b>Grand Total</b> (atau buka <b>🎨 Tema</b>) untuk mengganti status stempel (<i>PAID • LUNAS</i>, <i>CONFIRMED</i>, <i>VIP ORDER</i>, <i>THANK YOU</i>).</li>
 </ol>
 </div>
 
@@ -246,18 +288,30 @@ small.footer-note{display:block;text-align:center;color:#aaa;margin-top:12px;pad
 <div class="receipt-head">
 <span class="receipt-brand-inline">
 <img id="notaLogoImg" class="nota-logo-preview" alt="Logo Profil">
-<span>🧾 NOTA KASIR MINI</span>
+<span>🧾 INVOICE &amp; NOTA</span>
 </span>
 <span class="receipt-tag">AUTO-SALIN AKTIF</span>
 </div>
 <div class="result-top">
-<div id="exprPreview">Ekspresi: belum ada input</div>
+<div id="exprPreview">Input: belum ada hitungan</div>
 <button id="roundToggle" class="round-btn" type="button" onclick="cycleRound()" title="Bulatkan hasil ke atas (Off / 100 / 500 / 1.000)">Bulat: Off</button>
 </div>
 
+<!-- Rincian Berbaris Otomatis (Itemized Invoice) -->
+<div class="invoice-box">
+<div class="invoice-box-head">
+<span>Rincian Transaksi</span>
+<span>Nominal</span>
+</div>
+<div id="invoiceLines" class="invoice-lines">
+<div class="inv-empty">Rincian per baris akan muncul di sini</div>
+</div>
+</div>
+
 <div id="totalHeroBox" class="total-hero-box">
-<div class="receipt-total-label">★ TOTAL AKHIR ★</div>
+<div class="receipt-total-label">★ GRAND TOTAL ★</div>
 <div id="answer">Hasil muncul di sini</div>
+<button type="button" id="invoiceStampBtn" class="invoice-stamp stamp-paid" onclick="cycleNotaStamp()" title="Ketuk untuk mengganti stempel status nota">PAID • LUNAS</button>
 </div>
 <div id="detail"></div>
 
@@ -272,13 +326,23 @@ small.footer-note{display:block;text-align:center;color:#aaa;margin-top:12px;pad
 <div class="result-share-row">
 <button type="button" class="share-mini-btn" onclick="openShareCard()" title="Buat link web & kartu bukti perhitungan">🔗 Link &amp; Bukti</button>
 <button type="button" class="share-mini-btn" onclick="shareReceiptImage()" title="Kirim atau unduh gambar nota PNG">📤 Bagikan Nota</button>
-<button type="button" id="notaCustomToggle" class="share-mini-btn" onclick="toggleNotaCustomPanel()" title="Ganti warna tema nota (RGB/CMYK) & pasang logo">🎨 Tema</button>
+<button type="button" id="notaCustomToggle" class="share-mini-btn" onclick="toggleNotaCustomPanel()" title="Pilih stempel status, warna tema nota (RGB/CMYK) & pasang logo">🎨 Tema</button>
 </div>
 
 <div id="notaCustomPanel" class="nota-custom-panel">
+<div class="custom-sec-label">🔖 Stempel Status Nota (bisa juga diketuk langsung di kotak Grand Total):</div>
+<div class="theme-pills" id="stampPills">
+<button type="button" class="stamp-pill active" data-stamp="paid" onclick="applyNotaStamp('paid')">PAID • LUNAS</button>
+<button type="button" class="stamp-pill" data-stamp="confirmed" onclick="applyNotaStamp('confirmed')">CONFIRMED ✓</button>
+<button type="button" class="stamp-pill" data-stamp="vip" onclick="applyNotaStamp('vip')">VIP ORDER ★</button>
+<button type="button" class="stamp-pill" data-stamp="thankyou" onclick="applyNotaStamp('thankyou')">THANK YOU ♥</button>
+<button type="button" class="stamp-pill" data-stamp="none" onclick="applyNotaStamp('none')">Tanpa Stempel</button>
+</div>
+
+<div class="custom-sec-label">🎨 Warna Tema Nota:</div>
 <div class="theme-pills" id="themePills">
 <button type="button" class="theme-pill active" data-theme="gold_dark" onclick="applyNotaThemePreset('gold_dark')">Emas Gelap</button>
-<button type="button" class="theme-pill" data-theme="cream_soft" onclick="applyNotaThemePreset('cream_soft')">Krem Lembut</button>
+<button type="button" class="theme-pill" data-theme="cream_soft" onclick="applyNotaThemePreset('cream_soft')">Krem Butik</button>
 <button type="button" class="theme-pill" data-theme="mint_dark" onclick="applyNotaThemePreset('mint_dark')">Mint Gelap</button>
 <button type="button" class="theme-pill" data-theme="sky_dark" onclick="applyNotaThemePreset('sky_dark')">Biru Tenang</button>
 <button type="button" class="theme-pill" data-theme="custom" onclick="applyNotaThemePreset('custom')">Custom</button>
@@ -443,7 +507,7 @@ GILDA VOICE CALCULATOR • Gratis Digunakan
 /* Referensi Elemen & Konstanta Utama */
 const $ = id => document.getElementById(id);
 const input=$('input'),exprPreview=$('exprPreview'),answer=$('answer'),detail=$('detail');
-const totalHeroBox=$('totalHeroBox'),voiceBtn=$('voiceBtn');
+const totalHeroBox=$('totalHeroBox'),voiceBtn=$('voiceBtn'),invoiceLinesEl=$('invoiceLines');
 const notaNameInput=$('notaNameInput'),shareCardBrand=$('shareCardBrand');
 const historyList=$('historyList'),roundToggle=$('roundToggle');
 const keypadToggle=$('keypadToggle'),keypadGrid=$('keypadGrid'),lastAnsBtn=$('lastAnsBtn');
@@ -454,18 +518,28 @@ const NOTA_NAME_KEY='gilda_voice_calc_nota_name_v1';
 const NOTA_STYLE_KEY='gilda_voice_calc_nota_style_v1';
 const NOTA_LOGO_KEY='gilda_voice_calc_nota_logo_v1';
 const MAX_HISTORY=60,ROUND_STEPS=[0,100,500,1000];
-let roundIndex=0,lastRawValue=null,lastBaseNote='',lastRawExpr='',historyItems=[],noticeTimer=null,lastResultValue='';
+let roundIndex=0,lastRawValue=null,lastBaseNote='',lastRawExpr='',lastInvoiceRows=[],historyItems=[],noticeTimer=null,lastResultValue='';
 let activeRecognition=null;
+
+const STAMP_OPTIONS={
+  paid:{label:'PAID • LUNAS',color:'#69d992',bg:'rgba(46,204,113,0.16)'},
+  confirmed:{label:'CONFIRMED ✓',color:'#6cb8ed',bg:'rgba(52,152,219,0.16)'},
+  vip:{label:'VIP ORDER ★',color:null,bg:null},
+  thankyou:{label:'THANK YOU ♥',color:'#f29b91',bg:'rgba(231,76,60,0.16)'},
+  none:{label:'',color:null,bg:null}
+};
+const STAMP_ORDER=['paid','confirmed','vip','thankyou','none'];
 
 const NOTA_PRESETS={
   gold_dark:{rgb:[215,180,94],bg:'#13100a',surface:'#18140c',text:'#f6f0df',muted:'#bfb59c'},
-  cream_soft:{rgb:[180,126,64],bg:'#f6efe2',surface:'#ebe0cc',text:'#241b11',muted:'#665642'},
+  cream_soft:{rgb:[168,118,56],bg:'#f7f1e6',surface:'#ede3d1',text:'#241b11',muted:'#665642'},
   mint_dark:{rgb:[86,204,166],bg:'#0c1714',surface:'#12221d',text:'#e7f7f1',muted:'#9ec7b8'},
   sky_dark:{rgb:[104,174,235],bg:'#0d141d',surface:'#141f2c',text:'#eaf2fb',muted:'#9fb5ce'}
 };
 
 let notaStyle={
   theme:'gold_dark',
+  stamp:'paid',
   mode:'rgb',
   rgb:[215,180,94],
   bg:'#13100a',
@@ -517,6 +591,109 @@ function renderTopSupporters(){
   });
 }
 
+/* Pecah Ekspresi Menjadi Baris-Baris Invoice Rapi */
+function buildItemizedLines(rawExpr){
+  const raw=String(rawExpr||'').trim();
+  if(!raw)return[];
+  const pkg=raw.match(/^\s*(permanen|30\s*day|7\s*day)\s*(.+)$/i);
+  const pkgType=pkg?pkg[1].toLowerCase():null;
+  const pkgMult=pkgType?(pkgType==='permanen'?6:pkgType.startsWith('30')?2:1):1;
+  const bodyRaw=pkg?pkg[2]:raw;
+
+  const norm=normalizeExpression(bodyRaw);
+  const tokens=norm.match(/(\d+(?:\.\d+)?%?|[+\-*/()])/g);
+  if(!tokens)return[{label:'Perhitungan',val:raw,kind:'item'}];
+
+  /* Jika ekspresi terlalu kompleks (kurung bersarang), tampilkan ringkas 1 baris */
+  if(tokens.includes('(')||tokens.includes(')')){
+    const rows=[{label:'Rincian Hitungan',val:raw,kind:'item'}];
+    if(pkgType)rows.push({label:'Paket '+pkgType.toUpperCase(),val:'× '+pkgMult,kind:'mod'});
+    return rows;
+  }
+
+  /* Kelompokkan berdasarkan tanda + atau - di level utama */
+  const groups=[];
+  let curOp='+';
+  let curTokens=[];
+  for(let i=0;i<tokens.length;i++){
+    const tk=tokens[i];
+    if((tk==='+'||tk==='-')&&curTokens.length>0){
+      groups.push({op:curOp,tokens:curTokens});
+      curOp=tk;
+      curTokens=[];
+    }else{
+      curTokens.push(tk);
+    }
+  }
+  if(curTokens.length)groups.push({op:curOp,tokens:curTokens});
+
+  const rows=[];
+  let runningSum=0;
+  let itemIdx=1;
+
+  for(let gIdx=0;gIdx<groups.length;gIdx++){
+    const grp=groups[gIdx];
+    const isLast=gIdx===groups.length-1;
+    const tks=grp.tokens;
+
+    /* Deteksi pola pengali/persen di bagian akhir, misal: + 61200 x 60% */
+    const lastTk=tks[tks.length-1];
+    const prevOp=tks.length>=2?tks[tks.length-2]:null;
+    const hasTrailingModifier=isLast&&groups.length>1&&tks.length>=3&&(prevOp==='*'||prevOp==='/')&&/^\d+(?:\.\d+)?%?$/.test(lastTk);
+
+    if(hasTrailingModifier){
+      const baseTks=tks.slice(0,-2);
+      const baseVal=evaluate(baseTks.join('')).value;
+      const signPrefix=grp.op==='-'?'- ':'';
+      rows.push({label:'Item '+itemIdx++,val:signPrefix+format(baseVal),kind:'item'});
+      runningSum=(grp.op==='+')?(runningSum+baseVal):(runningSum-baseVal);
+
+      if(rows.length>1){
+        rows.push({label:'Subtotal',val:format(runningSum),kind:'sub'});
+      }
+      const opSym=prevOp==='*'?'×':'÷';
+      rows.push({label:lastTk.endsWith('%')?'Rate / Diskon':'Pengali',val:opSym+' '+lastTk.replace('.',','),kind:'mod'});
+    }else{
+      try{
+        const val=evaluate(tks.join('')).value;
+        const signPrefix=grp.op==='-'?'- ':'';
+        const prettyExpr=tks.length>1?' ('+tks.join(' ').replace(/\*/g,'×').replace(/\//g,'÷')+')':'';
+        rows.push({label:'Item '+itemIdx++ +prettyExpr,val:signPrefix+format(val),kind:'item'});
+        runningSum=(grp.op==='+')?(runningSum+val):(runningSum-val);
+      }catch(e){
+        rows.push({label:'Item '+itemIdx++,val:tks.join(' '),kind:'item'});
+      }
+    }
+  }
+
+  if(pkgType){
+    if(rows.length>1&&rows[rows.length-1].kind==='item'){
+      rows.push({label:'Subtotal',val:format(runningSum),kind:'sub'});
+    }
+    rows.push({label:'Paket '+pkgType.toUpperCase(),val:'× '+pkgMult,kind:'mod'});
+  }
+  return rows;
+}
+
+function renderInvoiceLinesDom(rows){
+  lastInvoiceRows=Array.isArray(rows)?rows:[];
+  if(!invoiceLinesEl)return;
+  if(!lastInvoiceRows.length){
+    invoiceLinesEl.innerHTML='<div class="inv-empty">Rincian per baris akan muncul di sini</div>';
+    return;
+  }
+  invoiceLinesEl.innerHTML='';
+  lastInvoiceRows.forEach(r=>{
+    const row=document.createElement('div');
+    row.className='inv-row'+(r.kind==='sub'?' sub':(r.kind==='mod'?' mod':''));
+    const lbl=document.createElement('span');lbl.className='inv-label';lbl.textContent=r.label;
+    const dots=document.createElement('span');dots.className='inv-dots';
+    const val=document.createElement('span');val.className='inv-val';val.textContent=r.val;
+    row.append(lbl,dots,val);
+    invoiceLinesEl.appendChild(row);
+  });
+}
+
 function clampByte(n){return Math.max(0,Math.min(255,Math.round(Number(n)||0)));}
 function clampPct(n){return Math.max(0,Math.min(100,Math.round(Number(n)||0)));}
 
@@ -560,6 +737,26 @@ function syncColorInputsFromRgb(){
   }
 }
 
+function syncStampDom(){
+  const stKey=notaStyle.stamp||'paid';
+  const st=STAMP_OPTIONS[stKey]||STAMP_OPTIONS.paid;
+  const btn=$('invoiceStampBtn');
+  if(btn){
+    btn.classList.remove('hidden','stamp-paid','stamp-confirmed','stamp-thankyou');
+    if(stKey==='none'||!st.label){
+      btn.classList.add('hidden');
+    }else{
+      btn.textContent=st.label;
+      if(stKey==='paid')btn.classList.add('stamp-paid');
+      else if(stKey==='confirmed')btn.classList.add('stamp-confirmed');
+      else if(stKey==='thankyou')btn.classList.add('stamp-thankyou');
+    }
+  }
+  document.querySelectorAll('.stamp-pill').forEach(p=>{
+    p.classList.toggle('active',p.dataset.stamp===stKey);
+  });
+}
+
 function applyNotaStyleToDom(){
   const [r,g,b]=notaStyle.rgb;
   const [br,bg,bb]=brightenRgb(notaStyle.rgb,38);
@@ -581,11 +778,26 @@ function applyNotaStyleToDom(){
   document.querySelectorAll('.theme-pill').forEach(btn=>{
     btn.classList.toggle('active',btn.dataset.theme===notaStyle.theme);
   });
+  syncStampDom();
   syncColorInputsFromRgb();
 }
 
 function saveNotaStyle(){
   try{localStorage.setItem(NOTA_STYLE_KEY,JSON.stringify(notaStyle));}catch(e){}
+}
+
+function applyNotaStamp(stampKey){
+  notaStyle.stamp=STAMP_OPTIONS[stampKey]?stampKey:'paid';
+  syncStampDom();
+  saveNotaStyle();
+}
+
+function cycleNotaStamp(){
+  const cur=notaStyle.stamp||'paid';
+  const next=STAMP_ORDER[(STAMP_ORDER.indexOf(cur)+1)%STAMP_ORDER.length];
+  applyNotaStamp(next);
+  const lbl=STAMP_OPTIONS[next]?.label||'Tanpa Stempel';
+  showNotice('Stempel nota: '+lbl,1800);
 }
 
 function applyNotaThemePreset(presetKey){
@@ -707,6 +919,7 @@ function loadSavedNotaStyleAndLogo(){
         notaStyle={
           ...notaStyle,
           ...parsed,
+          stamp:parsed.stamp||'paid',
           rgb:parsed.rgb.map(clampByte)
         };
       }
@@ -821,22 +1034,22 @@ function loadSavedNotaName(){
   syncNotaTitle();
 }
 
+/* Render Gambar PNG Nota Berbaris (Itemized Luxury Invoice + Stempel Status) */
 function buildReceiptCanvas(exprText,curAns,noteTxt){
   const scale=2,W=680;
   const probe=document.createElement('canvas').getContext('2d');
   if(!probe)return null;
 
-  probe.font='18px Arial, sans-serif';
-  const exprLines=wrapCanvasText(probe,exprText,W-128);
-  const exprLineH=26;
-  const exprBoxH=Math.max(74,exprLines.length*exprLineH+34);
+  const invRows=lastInvoiceRows.length?lastInvoiceRows:buildItemizedLines(exprText);
+  const rowH=28;
+  const invBoxH=Math.max(82,invRows.length*rowH+44);
 
   probe.font='13px Arial, sans-serif';
-  const noteLines=noteTxt?wrapCanvasText(probe,noteTxt,W-112):[];
+  const noteLines=noteTxt?wrapCanvasText(probe,noteTxt,W-120):[];
   const noteLineH=19;
-  const noteBlockH=noteLines.length?(noteLines.length*noteLineH+10):0;
+  const noteBlockH=noteLines.length?(noteLines.length*noteLineH+12):0;
 
-  const H=336+exprBoxH+noteBlockH;
+  const H=346+invBoxH+noteBlockH;
   const canvas=document.createElement('canvas');
   canvas.width=W*scale;
   canvas.height=H*scale;
@@ -895,45 +1108,126 @@ function buildReceiptCanvas(exprText,curAns,noteTxt){
   ctx.stroke();
   ctx.setLineDash([]);
 
-  ctx.fillStyle=notaStyle.muted;
-  ctx.font='bold 12px Arial, sans-serif';
-  ctx.textAlign='left';
-  ctx.fillText('RINCIAN HITUNGAN',48,122);
-
-  drawRoundRect(ctx,48,136,W-96,exprBoxH,12);
+  /* Kotak Rincian Invoice Berbaris */
+  drawRoundRect(ctx,48,108,W-96,invBoxH,12);
   ctx.fillStyle=notaStyle.surface;
   ctx.fill();
   ctx.lineWidth=1;
   ctx.strokeStyle=`rgba(${r}, ${g}, ${b}, 0.45)`;
   ctx.stroke();
 
-  ctx.fillStyle=notaStyle.text;
-  ctx.font='18px Arial, sans-serif';
-  const startY=136+(exprBoxH-(exprLines.length-1)*exprLineH)/2+6;
-  exprLines.forEach((line,idx)=>{
-    ctx.fillText(line,64,startY+idx*exprLineH);
+  ctx.fillStyle=accentStr;
+  ctx.font='bold 11px Arial, sans-serif';
+  ctx.textAlign='left';
+  ctx.fillText('RINCIAN TRANSAKSI',66,131);
+  ctx.textAlign='right';
+  ctx.fillText('NOMINAL',W-66,131);
+
+  ctx.strokeStyle=`rgba(${r}, ${g}, ${b}, 0.28)`;
+  ctx.setLineDash([4,4]);
+  ctx.beginPath();
+  ctx.moveTo(66,141);
+  ctx.lineTo(W-66,141);
+  ctx.stroke();
+  ctx.setLineDash([]);
+
+  invRows.forEach((row,idx)=>{
+    const y=164+idx*rowH;
+    const isSub=row.kind==='sub';
+    const isMod=row.kind==='mod';
+
+    if(isSub){
+      ctx.strokeStyle=`rgba(${r}, ${g}, ${b}, 0.3)`;
+      ctx.setLineDash([4,4]);
+      ctx.beginPath();
+      ctx.moveTo(66,y-17);
+      ctx.lineTo(W-66,y-17);
+      ctx.stroke();
+      ctx.setLineDash([]);
+    }
+
+    ctx.font=(isSub||isMod)?'bold 15px Arial, sans-serif':'15px Arial, sans-serif';
+    ctx.fillStyle=isSub?accentStr:(isMod?brightStr:notaStyle.muted);
+    ctx.textAlign='left';
+    ctx.fillText(row.label,66,y);
+    const lblW=ctx.measureText(row.label).width;
+
+    ctx.font='bold 15px Arial, sans-serif';
+    ctx.fillStyle=isSub?accentStr:(isMod?brightStr:notaStyle.text);
+    ctx.textAlign='right';
+    ctx.fillText(row.val,W-66,y);
+    const valW=ctx.measureText(row.val).width;
+
+    /* Garis Titik-Titik Penghubung (Dot Leader) */
+    const dotStart=66+lblW+10;
+    const dotEnd=W-66-valW-10;
+    if(dotEnd>dotStart+12){
+      ctx.save();
+      ctx.strokeStyle=`rgba(${r}, ${g}, ${b}, 0.35)`;
+      ctx.setLineDash([2,5]);
+      ctx.beginPath();
+      ctx.moveTo(dotStart,y-4);
+      ctx.lineTo(dotEnd,y-4);
+      ctx.stroke();
+      ctx.restore();
+    }
   });
 
-  const totalLabelY=136+exprBoxH+36;
-  ctx.fillStyle=notaStyle.muted;
-  ctx.font='bold 12px Arial, sans-serif';
-  ctx.fillText('TOTAL AKHIR',48,totalLabelY);
+  /* Kotak Grand Total + Stempel Status */
+  const totalBoxY=108+invBoxH+18;
+  const totalBoxH=112;
+  drawRoundRect(ctx,48,totalBoxY,W-96,totalBoxH,14);
+  const totGrad=ctx.createLinearGradient(48,totalBoxY,48,totalBoxY+totalBoxH);
+  totGrad.addColorStop(0,`rgba(${r}, ${g}, ${b}, 0.2)`);
+  totGrad.addColorStop(1,`rgba(${r}, ${g}, ${b}, 0.06)`);
+  ctx.fillStyle=totGrad;
+  ctx.fill();
+  ctx.lineWidth=1.5;
+  ctx.strokeStyle=`rgba(${r}, ${g}, ${b}, 0.72)`;
+  ctx.stroke();
 
-  const totalValY=totalLabelY+59;
-  ctx.fillStyle=brightStr;
-  ctx.font='bold 52px Arial, sans-serif';
+  ctx.fillStyle=accentStr;
+  ctx.font='bold 12px Arial, sans-serif';
   ctx.textAlign='center';
-  ctx.fillText(curAns,W/2,totalValY);
+  ctx.fillText('★ GRAND TOTAL ★',W/2,totalBoxY+26);
+
+  ctx.fillStyle=brightStr;
+  ctx.font='bold 48px Arial, sans-serif';
+  ctx.fillText(curAns,W/2,totalBoxY+82);
+
+  /* Gambar Stempel Status di Sudut Kanan Bawah Grand Total */
+  const stKey=notaStyle.stamp||'paid';
+  const st=STAMP_OPTIONS[stKey];
+  if(stKey!=='none'&&st&&st.label){
+    ctx.save();
+    ctx.translate(W-132,totalBoxY+totalBoxH-22);
+    ctx.rotate(-0.13);
+    ctx.font='bold 11px Arial, sans-serif';
+    const tw=ctx.measureText(st.label).width;
+    const sw=tw+22,sh=24;
+    drawRoundRect(ctx,-sw/2,-sh/2,sw,sh,5);
+    ctx.fillStyle=st.bg||`rgba(${r}, ${g}, ${b}, 0.16)`;
+    ctx.fill();
+    ctx.lineWidth=1.8;
+    ctx.strokeStyle=st.color||accentStr;
+    ctx.stroke();
+    ctx.fillStyle=st.color||brightStr;
+    ctx.textAlign='center';
+    ctx.textBaseline='middle';
+    ctx.fillText(st.label,0,1);
+    ctx.restore();
+  }
 
   if(noteLines.length){
     ctx.fillStyle=notaStyle.muted;
     ctx.font='13px Arial, sans-serif';
+    ctx.textAlign='center';
     noteLines.forEach((line,idx)=>{
-      ctx.fillText(line,W/2,totalValY+31+idx*noteLineH);
+      ctx.fillText(line,W/2,totalBoxY+totalBoxH+24+idx*noteLineH);
     });
   }
 
-  const footLineY=H-62;
+  const footLineY=H-60;
   ctx.strokeStyle=`rgba(${r}, ${g}, ${b}, 0.32)`;
   ctx.setLineDash([6,6]);
   ctx.beginPath();
@@ -945,7 +1239,7 @@ function buildReceiptCanvas(exprText,curAns,noteTxt){
   ctx.fillStyle=notaStyle.muted;
   ctx.font='12px Arial, sans-serif';
   ctx.textAlign='center';
-  ctx.fillText('Nota Hitung • 100% Akurat',W/2,H-37);
+  ctx.fillText('Nota Hitung • 100% Akurat',W/2,H-36);
 
   return canvas;
 }
@@ -1025,7 +1319,7 @@ function showNotice(msg,ms=2400){
   if(noticeTimer)clearTimeout(noticeTimer);
   if(ms>0)noticeTimer=setTimeout(()=>{if(detail.textContent===msg)detail.textContent='';},ms);
 }
-function updateExprPreview(t){const s=String(t||'').trim();exprPreview.textContent=s?'Ekspresi: '+s:'Ekspresi: belum ada input';}
+function updateExprPreview(t){const s=String(t||'').trim();exprPreview.textContent=s?'Input: '+s:'Input: belum ada hitungan';}
 function format(n){return new Intl.NumberFormat('id-ID',{maximumFractionDigits:8}).format(n);}
 function formatPlain(n){
   if(!Number.isFinite(n))return '';
@@ -1473,6 +1767,7 @@ function calculate(rec=true){
     if(pkg){const t=pkg[1].toLowerCase(),m=t==='permanen'?6:t.startsWith('30')?2:1,res=evaluate(pkg[2]);value=res.value*m;note='Rumus paket (×'+m+') • '+res.normalized;}
     else{const res=evaluate(raw);value=res.value;note='Terbaca: '+res.normalized;}
     lastRawValue=value;lastBaseNote=note;lastRawExpr=raw;
+    renderInvoiceLinesDom(buildItemizedLines(raw));
     const rounded=applyRounding(value);
     const f=format(rounded);
     const plain=formatPlain(rounded);
@@ -1484,7 +1779,7 @@ function calculate(rec=true){
     placeInputAtStartLeft(plain);
     if(rec)addHistory(raw,value,f);
     return f;
-  }catch(e){lastRawValue=null;answer.textContent='Belum bisa dihitung';detail.textContent=e.message;return null;}
+  }catch(e){lastRawValue=null;renderInvoiceLinesDom([]);answer.textContent='Belum bisa dihitung';detail.textContent=e.message;return null;}
 }
 async function doCalc(){
   const f=calculate(true);if(f)await autoCopyResult(f);
@@ -1494,7 +1789,7 @@ async function copyAnswer(){
   if(!t||t==='Hasil muncul di sini'||t==='Belum bisa dihitung'){showNotice('Belum ada hasil valid untuk disalin.');return;}
   try{await copyText(t);showNotice('Hasil "'+t+'" berhasil disalin.');}catch(e){showNotice('Gagal menyalin otomatis.',3000);}
 }
-function clearAll(){input.value='';lastRawValue=null;lastBaseNote='';lastRawExpr='';updateExprPreview('');answer.textContent='Hasil muncul di sini';detail.textContent='';closeShareCard();}
+function clearAll(){input.value='';lastRawValue=null;lastBaseNote='';lastRawExpr='';renderInvoiceLinesDom([]);updateExprPreview('');answer.textContent='Hasil muncul di sini';detail.textContent='';closeShareCard();}
 function cycleRound(){roundIndex=(roundIndex+1)%ROUND_STEPS.length;updateRoundButton();if(lastRawValue!==null)renderCurrentValue();renderHistory();}
 function clearHistoryItems(){historyItems=[];saveHistory();renderHistory();showNotice('Riwayat dihapus.');}
 
