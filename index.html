@@ -258,7 +258,7 @@ small{display:block;text-align:center;color:#aaa;margin-top:14px;padding-bottom:
 <div id="historyList" class="history-list"></div>
 </section>
 
-<!-- Kotak Dukungan Saweria & Papan Top Pendukung -->
+<!-- Kotak Dukungan Saweria & Top Pendukung di Web -->
 <section class="support-box" aria-label="Dukungan Saweria">
 <div class="support-title">☕ Dukung Pengembangan Kalkulator</div>
 <div class="support-desc">Semua fitur tetap gratis. Traktiran kopi sukarela sangat berarti untuk pembaruan fitur!</div>
@@ -992,9 +992,9 @@ function evaluate(expr){
     const last=terms[terms.length-1].term;
     const pctCount=terms.filter(it=>it.term.isTrailingPct).length;
     const allEarlierPlain=terms.slice(0,-1).every(it=>!it.term.isTrailingPct);
-    const hasEarlierCompoundMul=terms.slice(0,-1).some(it=>!it.term.isTrailingPct&&it.term.mulCount>1);
+    const allEarlierAreSingleNums=terms.slice(0,-1).every(it=>!it.term.isTrailingPct&&it.term.mulCount===0&&!it.term.hasNonMul);
 
-    if(terms.length>1&&pctCount===1&&last.isTrailingPct&&(last.pctOp==='*'||last.pctOp==='/')&&allEarlierPlain&&!last.hasNonMul&&last.mulCount===1&&!hasEarlierCompoundMul){
+    if(terms.length>1&&pctCount===1&&last.isTrailingPct&&(last.pctOp==='*'||last.pctOp==='/')&&allEarlierAreSingleNums&&!last.hasNonMul&&last.mulCount===1){
       let subtotal=0;
       for(let i=0;i<terms.length-1;i++){
         subtotal=(terms[i].op==='+')?(subtotal+terms[i].term.val):(subtotal-terms[i].term.val);
@@ -1012,7 +1012,7 @@ function evaluate(expr){
       &&(last.pctOp==='*'||last.pctOp==='/')
       &&allEarlierPlain
       &&!last.hasNonMul
-      &&(!hasEarlierCompoundMul||last.mulCount<=1);
+      &&last.mulCount<=1;
 
     if(shouldGroupAllToLastPct){
       let subtotal=0;
