@@ -928,11 +928,14 @@ function normalizeExpression(raw){
   s=s.replace(/\b(\d{1,3})(?:\s+(\d{3}))+\b/g,m=>m.replace(/\s+/g,'')).replace(/\d{1,3}(?:\.\d{3})+(?:,\d+)?/g,t=>{const p=t.split(',');return p[0].replace(/\./g,'')+(p.length>1?'.'+p[1]:'');});
   return s.replace(/(\d),(\d)/g,'$1.$2').replace(/\s*%/g,'%').replace(/\s+/g,'');
 }
-function evalLeftToRight(expr){
-  const tokens=expr.match(/(\d+(?:\.\d+)?%?|[+\-*/()])/g);
-  if(!tokens||tokens.join('')!==expr)throw new Error('Format angka tidak valid.');
+function evaluate(expr){
+  const s=normalizeExpression(expr);
+  if(!s||!/^[0-9.+\-*/()%]+$/.test(s))throw new Error('Format belum dikenali. Contoh: 59400 + 61200 x 60%');
+  const tokens=s.match(/(\d+(?:\.\d+)?%?|[+\-*/()])/g);
+  if(!tokens||tokens.join('')!==s)throw new Error('Format angka tidak valid.');
   let pos=0;
-  function parseOperand(){
+
+  function parseAtom(){
     let sign=1;
     while(pos<tokens.length&&(tokens[pos]==='+'||tokens[pos]==='-')){
       if(tokens[pos]==='-')sign*=-1;
@@ -941,7 +944,7 @@ function evalLeftToRight(expr){
     if(pos>=tokens.length)throw new Error('Ekspresi belum lengkap.');
     const tk=tokens[pos++];
     if(tk==='('){
-      const val=parseSeq();
+      const val=parseExpr();
       if(tokens[pos]!==')')throw new Error('Tanda kurung tutup kurang.');
       pos++;
       return{val:sign*val,isPct:false};
@@ -954,43 +957,79 @@ function evalLeftToRight(expr){
     }
     throw new Error('Format angka tidak valid.');
   }
-  function parseSeq(){
-    const first=parseOperand();
-    let acc=first.isPct?(first.val/100):first.val;
-    while(pos<tokens.length&&tokens[pos]!==')'){
+
+  function parseProduct(){
+    const first=parseAtom();
+    if(first.isPct)return{val:first.val/100,isTrailingPct:true,hasPreMul:false};
+    let acc=first.val;
+    let mulCount=0;
+    while(pos<tokens.length&&(tokens[pos]==='*'||tokens[pos]==='/')){
       const op=tokens[pos++];
-      if(!/^[+\-*/]$/.test(op))throw new Error('Operator tidak valid.');
-      const next=parseOperand();
-      if(op==='+')acc=next.isPct?(acc+acc*(next.val/100)):(acc+next.val);
-      else if(op==='-')acc=next.isPct?(acc-acc*(next.val/100)):(acc-next.val);
-      else if(op==='*')acc=next.isPct?(acc*(next.val/100)):(acc*next.val);
-      else if(op==='/'){
-        const d=next.isPct?(next.val/100):next.val;
-        if(d===0)throw new Error('Tidak bisa membagi dengan nol.');
-        acc=acc/d;
+      const next=parseAtom();
+      if(next.isPct){
+        return{val:next.val/100,isTrailingPct:true,pctOp:op,preVal:acc,hasPreMul:mulCount>0};
+      }
+      mulCount++;
+      if(op==='*')acc*=next.val;
+      else{
+        if(next.val===0)throw new Error('Tidak bisa membagi dengan nol.');
+        acc/=next.val;
       }
     }
-    return acc;
+    return{val:acc,isTrailingPct:false,hasPreMul:mulCount>0};
   }
-  const value=parseSeq();
-  if(pos!==tokens.length||!Number.isFinite(value))throw new Error('Perhitungan tidak valid.');
-  return value;
-}
-function evaluate(expr){
-  const s=normalizeExpression(expr);
-  if(!s||!/^[0-9.+\-*/()%]+$/.test(s))throw new Error('Format belum dikenali. Contoh: 59400 + 61200 x 60%');
-  const firstPlus=s.search(/[+-]/);
-  const firstMul=s.search(/[*/]/);
-  if(!s.includes('(')&&firstMul!==-1&&(firstPlus===-1||firstMul<firstPlus)){
-    const tail=s.match(/^(.+?)([*/]\d+(?:\.\d+)?%)$/);
-    if(tail&&/[+-]/.test(tail[1])){
-      const conv='('+tail[1]+')'+tail[2].replace(/(\d+(?:\.\d+)?)%/g,'($1/100)');
-      const value=Function('"use strict";return ('+conv+')')();
-      if(!Number.isFinite(value))throw new Error('Perhitungan tidak valid.');
-      return{value,normalized:s};
+
+  function parseExpr(){
+    const terms=[];
+    terms.push({op:'+',term:parseProduct()});
+    while(pos<tokens.length&&(tokens[pos]==='+'||tokens[pos]==='-')){
+      const op=tokens[pos++];
+      terms.push({op,term:parseProduct()});
     }
+
+    const last=terms[terms.length-1].term;
+    const pctCount=terms.filter(it=>it.term.isTrailingPct).length;
+    const allEarlierPlain=terms.slice(0,-1).every(it=>!it.term.isTrailingPct);
+    const shouldGroupAllToLastPct=terms.length>1
+      &&pctCount===1
+      &&last.isTrailingPct
+      &&(last.pctOp==='*'||last.pctOp==='/')
+      &&allEarlierPlain;
+
+    if(shouldGroupAllToLastPct){
+      let subtotal=0;
+      for(let i=0;i<terms.length-1;i++){
+        subtotal=(terms[i].op==='+')?(subtotal+terms[i].term.val):(subtotal-terms[i].term.val);
+      }
+      subtotal=(terms[terms.length-1].op==='+')?(subtotal+last.preVal):(subtotal-last.preVal);
+      if(last.pctOp==='*')return subtotal*last.val;
+      if(last.val===0)throw new Error('Tidak bisa membagi dengan nol.');
+      return subtotal/last.val;
+    }
+
+    let total=0;
+    for(const item of terms){
+      const t=item.term;
+      let val;
+      if(t.isTrailingPct){
+        if(t.pctOp==='*')val=t.preVal*t.val;
+        else if(t.pctOp==='/'){
+          if(t.val===0)throw new Error('Tidak bisa membagi dengan nol.');
+          val=t.preVal/t.val;
+        }else{
+          total=(item.op==='+')?(total+total*t.val):(total-total*t.val);
+          continue;
+        }
+      }else{
+        val=t.val;
+      }
+      total=(item.op==='+')?(total+val):(total-val);
+    }
+    return total;
   }
-  const value=evalLeftToRight(s);
+
+  const value=parseExpr();
+  if(pos!==tokens.length||!Number.isFinite(value))throw new Error('Perhitungan tidak valid.');
   return{value,normalized:s};
 }
 function calculate(rec=true){
