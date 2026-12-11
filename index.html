@@ -2,7 +2,15 @@
 <html lang="id">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#101010">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Gilda Calc">
+<link id="pwaManifestLink" rel="manifest">
+<link id="appleTouchIcon" rel="apple-touch-icon">
+<link id="faviconLink" rel="icon" type="image/png">
 <title>GILDA VOICE CALCULATOR</title>
 <style>
 :root{
@@ -15,7 +23,7 @@
   --nota-muted: #bfb59c;
 }
 *{box-sizing:border-box}
-body{margin:0;background:#101010;color:#f6f0df;font-family:Arial,sans-serif;padding:10px}
+body{margin:0;background:#101010;color:#f6f0df;font-family:Arial,sans-serif;padding:max(10px,env(safe-area-inset-top)) 10px max(14px,env(safe-area-inset-bottom))}
 main{max-width:520px;margin:4px auto;background:#1b1b1b;border:1px solid rgba(var(--accent-rgb),0.72);border-radius:16px;padding:13px}
 h1{font-size:19px;text-align:center;color:var(--accent-color);margin:2px 0 3px}
 .subtitle{color:#c9c0aa;text-align:center;font-size:11.5px;margin:0 0 8px;line-height:1.35}
@@ -25,9 +33,15 @@ h1{font-size:19px;text-align:center;color:var(--accent-color);margin:2px 0 3px}
 .fb-banner.show{display:flex}
 .fb-open-btn{padding:6px 10px;font-size:11px;border-radius:8px;background:var(--accent-color);color:#17130a;font-weight:bold;text-decoration:none;flex-shrink:0}
 
-/* Panduan Singkat Pengguna Baru */
-.guide-bar{display:flex;justify-content:center;margin-bottom:8px}
+/* Bar Tombol Panduan & Pasang ke Layar Depan (PWA) */
+.guide-bar{display:flex;justify-content:center;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:8px}
 .guide-toggle-btn{padding:5px 11px;font-size:11px;border-radius:999px;background:#241e12;color:var(--accent-bright);border:1px solid rgba(var(--accent-rgb),0.55)}
+.install-app-btn{display:none;padding:5px 12px;font-size:11px;border-radius:999px;background:var(--accent-color);color:#17130a;border:1px solid var(--accent-bright);font-weight:bold;box-shadow:0 2px 10px rgba(var(--accent-rgb),0.3)}
+.install-app-btn.show{display:inline-flex;align-items:center;gap:4px}
+.install-guide-box{display:none;margin-bottom:9px;padding:10px 12px;background:#1b160c;border:1.5px solid var(--accent-color);border-radius:11px;font-size:11.5px;color:#f6f0df;line-height:1.45}
+.install-guide-box.open{display:block}
+.install-guide-head{display:flex;justify-content:space-between;align-items:center;font-weight:bold;color:var(--accent-bright);margin-bottom:5px}
+
 .guide-panel{display:none;margin-bottom:9px;padding:9px 11px;background:#14110b;border:1px solid rgba(var(--accent-rgb),0.45);border-radius:11px;font-size:11px;color:#e8dec4;line-height:1.45}
 .guide-panel.open{display:block}
 .guide-panel-title{font-weight:bold;color:var(--accent-color);margin-bottom:5px;font-size:11.5px}
@@ -284,11 +298,22 @@ small.footer-note{display:block;text-align:center;color:#aaa;margin-top:12px;pad
 <p class="subtitle">Hitung cepat lewat ketikan, keypad, atau suara.</p>
 
 <div class="guide-bar">
-<button type="button" id="guideToggleBtn" class="guide-toggle-btn" onclick="toggleGuidePanel()">📖 Panduan Singkat Pengguna Baru</button>
+<button type="button" id="installAppBtn" class="install-app-btn" onclick="triggerInstallApp()">📲 Pasang ke Layar Depan</button>
+<button type="button" id="guideToggleBtn" class="guide-toggle-btn" onclick="toggleGuidePanel()">📖 Panduan Singkat</button>
 </div>
+
+<div id="installGuideBox" class="install-guide-box">
+<div class="install-guide-head">
+<span>📲 Cara Pasang Aplikasi ke Layar Depan</span>
+<button type="button" class="mini-btn" style="padding:2px 7px" onclick="$('installGuideBox').classList.remove('open')">✕</button>
+</div>
+<div id="installGuideSteps"></div>
+</div>
+
 <div id="guidePanel" class="guide-panel">
 <div class="guide-panel-title">Cara Cepat Menggunakan Kalkulator:</div>
 <ol class="guide-list">
+<li><b>Pasang ke Layar HP / PC:</b> Ketuk tombol <b>📲 Pasang ke Layar Depan</b> agar tampil penuh seperti aplikasi native dan tetap bisa dibuka dari browser kapan saja.</li>
 <li><b>Ketik / Keypad:</b> Masukkan angka &amp; diskon (misal <code>50000 + 25000 x 60%</code>), lalu tekan <b>HITUNG</b>. Hasil otomatis tersalin ke clipboard.</li>
 <li><b>🎤 Suara:</b> Ketuk <b>SUARA</b>, lalu ucapkan hitungan alami seperti <i>"lima puluh ribu tambah sepuluh ribu kali enam puluh persen"</i> atau istilah <i>"goceng tambah cepek"</i>.</li>
 <li><b>Kartu Unpaid, Rekening &amp; QRIS:</b> Ketuk <b>⏳ Kartu Unpaid</b> lalu simpan nomor rekening / e-wallet &amp; upload gambar QRIS sekali saja—otomatis tersimpan permanen dan tercetak besar di gambar tagihan!</li>
@@ -564,12 +589,133 @@ small.footer-note{display:block;text-align:center;color:#aaa;margin-top:12px;pad
 </section>
 
 <small class="footer-note">
-GILDA VOICE CALCULATOR • Gratis Digunakan
+GILDA VOICE CALCULATOR • Gratis Digunakan • Bisa di Browser &amp; Layar Depan
 </small>
 </main>
 
 <script>
-/* Deteksi Browser Facebook / Instagram WebView & Arahkan ke Chrome */
+/* PWA Non-Blocking: Pasang ke Layar Depan + Tetap Normal di Browser */
+let deferredInstallPrompt=null;
+(function setupNonBlockingPWA(){
+  const isHttp=/^https?:$/.test(window.location.protocol);
+  const isStandalone=window.matchMedia('(display-mode: standalone)').matches||window.navigator.standalone===true;
+
+  function makeAppIcon(size){
+    try{
+      const c=document.createElement('canvas');
+      c.width=size;c.height=size;
+      const ctx=c.getContext('2d');
+      if(!ctx)return '';
+      const r=Math.round(size*0.22);
+      ctx.fillStyle='#13100a';
+      ctx.beginPath();
+      ctx.moveTo(r,0);ctx.arcTo(size,0,size,size,r);ctx.arcTo(size,size,0,size,r);
+      ctx.arcTo(0,size,0,0,r);ctx.arcTo(0,0,size,0,r);ctx.closePath();
+      ctx.fill();
+      ctx.lineWidth=Math.max(4,Math.round(size*0.035));
+      ctx.strokeStyle='#d7b45e';
+      ctx.stroke();
+      ctx.fillStyle='#ffd778';
+      ctx.font='bold '+Math.round(size*0.44)+'px Arial, sans-serif';
+      ctx.textAlign='center';
+      ctx.textBaseline='middle';
+      ctx.fillText('G',size/2,size*0.47);
+      ctx.fillStyle='#d7b45e';
+      ctx.font='bold '+Math.round(size*0.13)+'px Arial, sans-serif';
+      ctx.fillText('CALC',size/2,size*0.77);
+      return c.toDataURL('image/png');
+    }catch(e){return '';}
+  }
+
+  function showInstallBtnIfNeeded(){
+    const btn=document.getElementById('installAppBtn');
+    if(btn&&!isStandalone&&isHttp)btn.classList.add('show');
+  }
+
+  window.addEventListener('DOMContentLoaded',()=>{
+    showInstallBtnIfNeeded();
+    if(!isHttp)return;
+    const icon192=makeAppIcon(192);
+    const icon512=makeAppIcon(512);
+    const appleIcon=document.getElementById('appleTouchIcon');
+    const favIcon=document.getElementById('faviconLink');
+    if(appleIcon&&icon192)appleIcon.href=icon192;
+    if(favIcon&&icon192)favIcon.href=icon192;
+
+    try{
+      const baseUrl=window.location.href.split('#')[0];
+      const manifestObj={
+        name:'GILDA VOICE CALCULATOR',
+        short_name:'Gilda Calc',
+        description:'Kalkulator suara, keypad & nota instan.',
+        start_url:baseUrl,
+        scope:baseUrl.substring(0,baseUrl.lastIndexOf('/')+1)||'./',
+        display:'standalone',
+        orientation:'portrait',
+        background_color:'#101010',
+        theme_color:'#101010',
+        icons:[
+          {src:icon192,sizes:'192x192',type:'image/png',purpose:'any maskable'},
+          {src:icon512,sizes:'512x512',type:'image/png',purpose:'any maskable'}
+        ]
+      };
+      const mBlob=new Blob([JSON.stringify(manifestObj)],{type:'application/manifest+json'});
+      const mLink=document.getElementById('pwaManifestLink');
+      if(mLink)mLink.href=URL.createObjectURL(mBlob);
+    }catch(e){}
+  });
+
+  window.addEventListener('load',()=>{
+    if(!isHttp||!('serviceWorker' in navigator))return;
+    const swCode=[
+      "const CACHE='gilda-calc-v2';",
+      "self.addEventListener('install',e=>{e.waitUntil(caches.open(CACHE).then(c=>c.addAll([self.location.href])).catch(()=>{}));self.skipWaiting();});",
+      "self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==CACHE).map(k=>caches.delete(k)))).catch(()=>{}));self.clients.claim();});",
+      "self.addEventListener('fetch',e=>{if(e.request.method!=='GET'||!e.request.url.startsWith('http'))return;e.respondWith(fetch(e.request).then(res=>{if(res&&res.ok){const cp=res.clone();caches.open(CACHE).then(c=>c.put(e.request,cp)).catch(()=>{});}return res;}).catch(()=>caches.match(e.request)));});"
+    ].join('\n');
+    try{
+      const swBlob=new Blob([swCode],{type:'application/javascript'});
+      navigator.serviceWorker.register(URL.createObjectURL(swBlob)).catch(()=>{});
+    }catch(e){}
+  });
+
+  window.addEventListener('beforeinstallprompt',e=>{
+    e.preventDefault();
+    deferredInstallPrompt=e;
+    showInstallBtnIfNeeded();
+  });
+  window.addEventListener('appinstalled',()=>{
+    deferredInstallPrompt=null;
+    const btn=document.getElementById('installAppBtn');
+    if(btn)btn.classList.remove('show');
+    showNotice('✅ Aplikasi terpasang di layar depan!',3500);
+  });
+})();
+
+async function triggerInstallApp(){
+  if(deferredInstallPrompt){
+    deferredInstallPrompt.prompt();
+    const res=await deferredInstallPrompt.userChoice;
+    if(res&&res.outcome==='accepted')deferredInstallPrompt=null;
+    return;
+  }
+  const ua=navigator.userAgent||'';
+  const isIOS=/iPhone|iPad|iPod/i.test(ua);
+  const isAndroid=/Android/i.test(ua);
+  const box=$('installGuideBox');
+  const steps=$('installGuideSteps');
+  if(!box||!steps)return;
+  if(isIOS){
+    steps.innerHTML='1. Ketuk ikon <b>Bagikan / Share (kotak panah ke atas)</b> di bilah bawah Safari.<br>2. Gulir ke bawah lalu pilih <b>"Tambah ke Layar Utama" (Add to Home Screen)</b>.<br>3. Ketuk <b>Tambah</b>. Ikon aplikasi langsung muncul di layar depan iPhone/iPad!';
+  }else if(isAndroid){
+    steps.innerHTML='1. Ketuk menu <b>titik tiga (⋮)</b> di pojok kanan atas Chrome/browser.<br>2. Pilih <b>"Tambahkan ke layar utama"</b> atau <b>"Instal aplikasi"</b>.<br>3. Ikon <b>Gilda Calc</b> akan tampil di layar depan & tetap bisa dibuka lewat browser!';
+  }else{
+    steps.innerHTML='1. Klik ikon <b>Install</b> di sisi kanan kolom alamat browser (Chrome/Edge), atau buka menu <b>⋮ → Simpan dan bagikan → Instal halaman sebagai aplikasi</b>.<br>2. Aplikasi akan muncul di Desktop / Start Menu PC dan tetap bisa diakses lewat browser!';
+  }
+  box.classList.toggle('open');
+}
+
+/* Deteksi Browser Facebook / Instagram WebView (Tanpa Redirect Otomatis agar Tidak Nyangkut) */
 (function handleFacebookWebView(){
   const ua=navigator.userAgent||navigator.vendor||'';
   const isInApp=/FBAN|FBAV|FB_IAB|Instagram/i.test(ua);
@@ -588,11 +734,6 @@ GILDA VOICE CALCULATOR • Gratis Digunakan
       if(!isAndroid)btn.textContent='⋮ Buka Safari';
     }
   });
-
-  if(isAndroid&&!sessionStorage.getItem('fb_redirect_tried')){
-    sessionStorage.setItem('fb_redirect_tried','1');
-    try{window.location.href=intentUrl;}catch(e){}
-  }
 })();
 
 /* Referensi Elemen & Konstanta Utama */
@@ -669,7 +810,7 @@ function toggleGuidePanel(){
   const b=$('guideToggleBtn');
   if(!p)return;
   const isOpen=p.classList.toggle('open');
-  if(b)b.textContent=isOpen?'📖 Tutup Panduan':'📖 Panduan Singkat Pengguna Baru';
+  if(b)b.textContent=isOpen?'📖 Tutup Panduan':'📖 Panduan Singkat';
 }
 
 function renderTopSupporters(){
@@ -1219,7 +1360,6 @@ function handleQrisUpload(ev){
     const rawUrl=String(reader.result||'');
     const tmpImg=new Image();
     tmpImg.onload=()=>{
-      /* Resolusi tinggi 800px + tanpa blur agar modul QR tetap sangat tajam terbaca scanner */
       const maxDim=800;
       const ratio=Math.min(1,maxDim/Math.max(tmpImg.width||1,tmpImg.height||1));
       const c=document.createElement('canvas');
@@ -1340,7 +1480,6 @@ function buildReceiptCanvas(exprText,curAns,noteTxt,overrideOpts){
   const payInfo=isUnpaidMode?getFormattedPayLines():null;
   const hasQrisOnCanvas=!!(payInfo&&savedQrisImageObj);
 
-  /* Hitung dimensi proporsional QRIS besar di tengah agar mudah di-scan */
   let qrDrawW=0,qrDrawH=0,qrBoxPad=12;
   if(hasQrisOnCanvas){
     const natW=savedQrisImageObj.width||250;
@@ -1432,7 +1571,6 @@ function buildReceiptCanvas(exprText,curAns,noteTxt,overrideOpts){
     ctx.fillText(metaHeader,52,114,W-104);
   }
 
-  /* Kotak Rincian Invoice Berbaris */
   const invTopY=108+metaOffset;
   drawRoundRect(ctx,48,invTopY,W-96,invBoxH,12);
   ctx.fillStyle=surfCol;
@@ -1497,7 +1635,6 @@ function buildReceiptCanvas(exprText,curAns,noteTxt,overrideOpts){
     }
   });
 
-  /* Kotak Grand Total + Stempel Status */
   const totalBoxY=invTopY+invBoxH+18;
   const totalBoxH=112;
   drawRoundRect(ctx,48,totalBoxY,W-96,totalBoxH,14);
@@ -1519,7 +1656,6 @@ function buildReceiptCanvas(exprText,curAns,noteTxt,overrideOpts){
   ctx.font='bold 48px Arial, sans-serif';
   ctx.fillText(curAns,W/2,totalBoxY+82);
 
-  /* Gambar Stempel Status di Sudut Kanan Bawah Grand Total */
   if(isUnpaidMode){
     const uLabel='UNPAID • BELUM BAYAR';
     ctx.save();
@@ -1575,7 +1711,6 @@ function buildReceiptCanvas(exprText,curAns,noteTxt,overrideOpts){
     curY+=noteBlockH;
   }
 
-  /* Kotak Info Rekening / E-Wallet + Gambar QRIS Besar di Tengah pada Kartu Unpaid */
   if(payInfo){
     const pBoxY=curY+payGap;
     drawRoundRect(ctx,48,pBoxY,W-96,payBoxH,12);
