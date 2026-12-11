@@ -960,23 +960,25 @@ function evaluate(expr){
 
   function parseProduct(){
     const first=parseAtom();
-    if(first.isPct)return{val:first.val/100,isTrailingPct:true,hasPreMul:false};
+    if(first.isPct)return{val:first.val/100,isTrailingPct:true,mulCount:0,hasNonMul:false,factors:[]};
     let acc=first.val;
     let mulCount=0;
+    let hasNonMul=false;
+    const factors=[first.val];
     while(pos<tokens.length&&(tokens[pos]==='*'||tokens[pos]==='/')){
       const op=tokens[pos++];
       const next=parseAtom();
       if(next.isPct){
-        return{val:next.val/100,isTrailingPct:true,pctOp:op,preVal:acc,hasPreMul:mulCount>0};
+        return{val:next.val/100,isTrailingPct:true,pctOp:op,preVal:acc,mulCount,hasNonMul,factors};
       }
-      mulCount++;
-      if(op==='*')acc*=next.val;
+      if(op==='*'){mulCount++;acc*=next.val;factors.push(next.val);}
       else{
+        hasNonMul=true;
         if(next.val===0)throw new Error('Tidak bisa membagi dengan nol.');
         acc/=next.val;
       }
     }
-    return{val:acc,isTrailingPct:false,hasPreMul:mulCount>0};
+    return{val:acc,isTrailingPct:false,mulCount,hasNonMul,factors};
   }
 
   function parseExpr(){
@@ -990,11 +992,27 @@ function evaluate(expr){
     const last=terms[terms.length-1].term;
     const pctCount=terms.filter(it=>it.term.isTrailingPct).length;
     const allEarlierPlain=terms.slice(0,-1).every(it=>!it.term.isTrailingPct);
+    const hasEarlierCompoundMul=terms.slice(0,-1).some(it=>!it.term.isTrailingPct&&it.term.mulCount>1);
+
+    if(terms.length>1&&pctCount===1&&last.isTrailingPct&&(last.pctOp==='*'||last.pctOp==='/')&&allEarlierPlain&&!last.hasNonMul&&last.mulCount===1&&!hasEarlierCompoundMul){
+      let subtotal=0;
+      for(let i=0;i<terms.length-1;i++){
+        subtotal=(terms[i].op==='+')?(subtotal+terms[i].term.val):(subtotal-terms[i].term.val);
+      }
+      subtotal=(terms[terms.length-1].op==='+')?(subtotal+last.factors[0]):(subtotal-last.factors[0]);
+      const mult=last.factors[1]!==undefined?last.factors[1]:1;
+      if(last.pctOp==='*')return subtotal*mult*last.val;
+      if(last.val===0)throw new Error('Tidak bisa membagi dengan nol.');
+      return (subtotal*mult)/last.val;
+    }
+
     const shouldGroupAllToLastPct=terms.length>1
       &&pctCount===1
       &&last.isTrailingPct
       &&(last.pctOp==='*'||last.pctOp==='/')
-      &&allEarlierPlain;
+      &&allEarlierPlain
+      &&!last.hasNonMul
+      &&(!hasEarlierCompoundMul||last.mulCount<=1);
 
     if(shouldGroupAllToLastPct){
       let subtotal=0;
