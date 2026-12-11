@@ -114,7 +114,6 @@ button{border:0;border-radius:9px;padding:9px 6px;font-size:12px;font-weight:bol
 .invoice-stamp:active{transform:rotate(-8deg) scale(.94)}
 .invoice-stamp.hidden{display:none}
 .invoice-stamp.stamp-paid{border-color:#58d68d;color:#7dcea0;background:rgba(46,204,113,0.14)}
-.invoice-stamp.stamp-unpaid{border-color:#eb6b5e;color:#f5988e;background:rgba(231,76,60,0.18)}
 .invoice-stamp.stamp-confirmed{border-color:#5dade2;color:#85c1e9;background:rgba(52,152,219,0.14)}
 .invoice-stamp.stamp-thankyou{border-color:#f1948a;color:#f5b7b1;background:rgba(231,76,60,0.14)}
 
@@ -141,7 +140,6 @@ button{border:0;border-radius:9px;padding:9px 6px;font-size:12px;font-weight:bol
 .theme-pills{display:flex;gap:5px;flex-wrap:wrap;margin-bottom:7px}
 .theme-pill,.stamp-pill{padding:4px 8px;font-size:10.5px;border-radius:999px;background:#120f09;color:#d9cca9;border:1px solid rgba(var(--accent-rgb),0.45)}
 .theme-pill.active,.stamp-pill.active{background:var(--accent-color);color:#17130a}
-.stamp-pill[data-stamp="unpaid"].active{background:#d9534f;color:#fff;border-color:#eb6b5e}
 .color-mode-row{display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:6px;flex-wrap:wrap}
 .mode-switch{display:flex;gap:4px}
 .mode-btn{padding:4px 8px;font-size:10.5px;border-radius:6px;background:#120f09;color:#d9cca9;border:1px solid rgba(var(--accent-rgb),0.4)}
@@ -342,7 +340,6 @@ small.footer-note{display:block;text-align:center;color:#aaa;margin-top:12px;pad
 <div class="custom-sec-label">🔖 Stempel Status Nota (bisa juga diketuk langsung di kotak Grand Total):</div>
 <div class="theme-pills" id="stampPills">
 <button type="button" class="stamp-pill active" data-stamp="paid" onclick="applyNotaStamp('paid')">PAID • LUNAS</button>
-<button type="button" class="stamp-pill" data-stamp="unpaid" onclick="applyNotaStamp('unpaid')">UNPAID • BELUM BAYAR</button>
 <button type="button" class="stamp-pill" data-stamp="confirmed" onclick="applyNotaStamp('confirmed')">CONFIRMED ✓</button>
 <button type="button" class="stamp-pill" data-stamp="vip" onclick="applyNotaStamp('vip')">VIP ORDER ★</button>
 <button type="button" class="stamp-pill" data-stamp="thankyou" onclick="applyNotaStamp('thankyou')">THANK YOU ♥</button>
@@ -539,13 +536,12 @@ let activeRecognition=null;
 
 const STAMP_OPTIONS={
   paid:{label:'PAID • LUNAS',color:'#69d992',bg:'rgba(46,204,113,0.16)'},
-  unpaid:{label:'UNPAID • BELUM BAYAR',color:'#eb6b5e',bg:'rgba(231,76,60,0.18)'},
   confirmed:{label:'CONFIRMED ✓',color:'#6cb8ed',bg:'rgba(52,152,219,0.16)'},
   vip:{label:'VIP ORDER ★',color:null,bg:null},
   thankyou:{label:'THANK YOU ♥',color:'#f29b91',bg:'rgba(231,76,60,0.16)'},
   none:{label:'',color:null,bg:null}
 };
-const STAMP_ORDER=['paid','unpaid','confirmed','vip','thankyou','none'];
+const STAMP_ORDER=['paid','confirmed','vip','thankyou','none'];
 
 const NOTA_PRESETS={
   gold_dark:{rgb:[215,180,94],bg:'#13100a',surface:'#18140c',text:'#f6f0df',muted:'#bfb59c'},
@@ -752,17 +748,16 @@ function syncColorInputsFromRgb(){
 }
 
 function syncStampDom(){
-  const stKey=notaStyle.stamp||'paid';
-  const st=STAMP_OPTIONS[stKey]||STAMP_OPTIONS.paid;
+  const stKey=STAMP_OPTIONS[notaStyle.stamp]?notaStyle.stamp:'paid';
+  const st=STAMP_OPTIONS[stKey];
   const btn=$('invoiceStampBtn');
   if(btn){
-    btn.classList.remove('hidden','stamp-paid','stamp-unpaid','stamp-confirmed','stamp-thankyou');
+    btn.classList.remove('hidden','stamp-paid','stamp-confirmed','stamp-thankyou');
     if(stKey==='none'||!st.label){
       btn.classList.add('hidden');
     }else{
       btn.textContent=st.label;
       if(stKey==='paid')btn.classList.add('stamp-paid');
-      else if(stKey==='unpaid')btn.classList.add('stamp-unpaid');
       else if(stKey==='confirmed')btn.classList.add('stamp-confirmed');
       else if(stKey==='thankyou')btn.classList.add('stamp-thankyou');
     }
@@ -808,7 +803,7 @@ function applyNotaStamp(stampKey){
 }
 
 function cycleNotaStamp(){
-  const cur=notaStyle.stamp||'paid';
+  const cur=STAMP_OPTIONS[notaStyle.stamp]?notaStyle.stamp:'paid';
   const next=STAMP_ORDER[(STAMP_ORDER.indexOf(cur)+1)%STAMP_ORDER.length];
   applyNotaStamp(next);
   const lbl=STAMP_OPTIONS[next]?.label||'Tanpa Stempel';
@@ -931,10 +926,11 @@ function loadSavedNotaStyleAndLogo(){
     if(rawStyle){
       const parsed=JSON.parse(rawStyle);
       if(parsed&&Array.isArray(parsed.rgb)&&parsed.rgb.length===3){
+        const validStamp=STAMP_OPTIONS[parsed.stamp]?parsed.stamp:'paid';
         notaStyle={
           ...notaStyle,
           ...parsed,
-          stamp:parsed.stamp||'paid',
+          stamp:validStamp,
           rgb:parsed.rgb.map(clampByte)
         };
       }
@@ -1226,26 +1222,47 @@ function buildReceiptCanvas(exprText,curAns,noteTxt,overrideOpts){
   ctx.fillText(curAns,W/2,totalBoxY+82);
 
   /* Gambar Stempel Status di Sudut Kanan Bawah Grand Total */
-  const stKey=isUnpaidMode?'unpaid':(notaStyle.stamp||'paid');
-  const st=STAMP_OPTIONS[stKey];
-  if(stKey!=='none'&&st&&st.label){
+  if(isUnpaidMode){
+    const uLabel='UNPAID • BELUM BAYAR';
     ctx.save();
     ctx.translate(W-145,totalBoxY+totalBoxH-22);
     ctx.rotate(-0.13);
     ctx.font='bold 10.5px Arial, sans-serif';
-    const tw=ctx.measureText(st.label).width;
+    const tw=ctx.measureText(uLabel).width;
     const sw=tw+20,sh=24;
     drawRoundRect(ctx,-sw/2,-sh/2,sw,sh,5);
-    ctx.fillStyle=st.bg||`rgba(${r}, ${g}, ${b}, 0.16)`;
+    ctx.fillStyle='rgba(231,76,60,0.18)';
     ctx.fill();
     ctx.lineWidth=1.8;
-    ctx.strokeStyle=st.color||accentStr;
+    ctx.strokeStyle='#eb6b5e';
     ctx.stroke();
-    ctx.fillStyle=st.color||brightStr;
+    ctx.fillStyle='#ffaba2';
     ctx.textAlign='center';
     ctx.textBaseline='middle';
-    ctx.fillText(st.label,0,1);
+    ctx.fillText(uLabel,0,1);
     ctx.restore();
+  }else{
+    const stKey=STAMP_OPTIONS[notaStyle.stamp]?notaStyle.stamp:'paid';
+    const st=STAMP_OPTIONS[stKey];
+    if(stKey!=='none'&&st&&st.label){
+      ctx.save();
+      ctx.translate(W-145,totalBoxY+totalBoxH-22);
+      ctx.rotate(-0.13);
+      ctx.font='bold 10.5px Arial, sans-serif';
+      const tw=ctx.measureText(st.label).width;
+      const sw=tw+20,sh=24;
+      drawRoundRect(ctx,-sw/2,-sh/2,sw,sh,5);
+      ctx.fillStyle=st.bg||`rgba(${r}, ${g}, ${b}, 0.16)`;
+      ctx.fill();
+      ctx.lineWidth=1.8;
+      ctx.strokeStyle=st.color||accentStr;
+      ctx.stroke();
+      ctx.fillStyle=st.color||brightStr;
+      ctx.textAlign='center';
+      ctx.textBaseline='middle';
+      ctx.fillText(st.label,0,1);
+      ctx.restore();
+    }
   }
 
   if(noteLines.length){
@@ -1358,7 +1375,6 @@ function openUnpaidCard(customItem){
     showNotice('Hitung dulu sebelum membuat Kartu Unpaid.');
     return;
   }
-  applyNotaStamp('unpaid');
   const note=(detail.textContent||'').trim()||'Status: Belum dibayar';
   activeUnpaidItem={expr,total:curAns,note};
   unpaidCardExpr.textContent=expr;
