@@ -151,20 +151,40 @@ button{border:0;border-radius:9px;padding:9px 6px;font-size:12px;font-weight:bol
   border:1px solid rgba(var(--accent-rgb),0.35);
   border-radius:8px;
 }
-.inv-chip{
-  padding:3px 8px;
-  font-size:11px;
-  font-weight:bold;
+.inv-chip-wrap{
+  display:inline-flex;
+  align-items:center;
   border-radius:999px;
   background:#231c0e;
-  color:var(--accent-bright);
   border:1px solid rgba(var(--accent-rgb),0.55);
-  cursor:pointer;
+  overflow:hidden;
+}
+.inv-chip-pick{
+  padding:3px 6px 3px 8px;
+  font-size:11px;
+  font-weight:bold;
+  background:transparent;
+  color:var(--accent-bright);
+  border-radius:0;
   line-height:1.25;
 }
-.inv-chip:hover,.inv-chip:active{
+.inv-chip-pick:hover,.inv-chip-pick:active{
   background:var(--accent-color);
   color:#17130a;
+}
+.inv-chip-del{
+  padding:3px 6px 3px 4px;
+  font-size:10.5px;
+  font-weight:bold;
+  background:transparent;
+  color:#d99b94;
+  border-radius:0;
+  border-left:1px solid rgba(var(--accent-rgb),0.28);
+  line-height:1.25;
+}
+.inv-chip-del:hover,.inv-chip-del:active{
+  background:#5c1d1d;
+  color:#ffd0cb;
 }
 .inv-chip-empty{
   font-size:10.5px;
@@ -422,7 +442,7 @@ small.footer-note{display:block;text-align:center;color:#aaa;margin-top:12px;pad
 <ol class="guide-list">
 <li><b>Pasang ke Layar HP / PC:</b> Ketuk tombol <b>📲 Pasang ke Layar Depan</b> agar tampil penuh seperti aplikasi native dan tetap bisa dibuka dari browser kapan saja.</li>
 <li><b>Ketik / Keypad:</b> Masukkan angka &amp; diskon (misal <code>50000 + 25000 x 60%</code>), lalu tekan <b>HITUNG</b>. Hasil otomatis tersalin ke clipboard.</li>
-<li><b>✏️ Ganti Nama Item + Chip Saran:</b> Ketuk label <b>Item 1 ✎</b> di kotak Rincian Transaksi, lalu pilih chip nama cepat (misal <i>Svip</i>, <i>Emoticon</i>, <i>Hairstyle</i>) atau ketik huruf awal untuk menyaring.</li>
+<li><b>✏️ Ganti Nama Item + Chip Saran:</b> Ketuk label <b>Item 1 ✎</b> di kotak Rincian Transaksi, pilih chip nama cepat atau ketuk <b>×</b> pada chip untuk menghapus nama yang tidak dipakai.</li>
 <li><b>🎤 Suara:</b> Ketuk <b>SUARA</b>, lalu ucapkan hitungan alami seperti <i>"lima puluh ribu tambah sepuluh ribu kali enam puluh persen"</i> atau istilah <i>"goceng tambah cepek"</i>.</li>
 <li><b>Kartu Unpaid, Rekening &amp; QRIS:</b> Ketuk <b>⏳ Kartu Unpaid</b> lalu simpan nomor rekening / e-wallet &amp; upload gambar QRIS sekali saja—otomatis tersimpan permanen dan tercetak besar di gambar tagihan!</li>
 </ol>
@@ -718,8 +738,8 @@ GILDA VOICE CALCULATOR • Gratis Digunakan • Bisa di Browser &amp; Layar Depa
    ========================================================= */
 const BROADCAST_CONFIG = {
   active: true,
-  version: '2026-12-update-6',
-  message: 'Baru: Ketuk item di Rincian Transaksi untuk pilih chip saran nama cepat (ketik huruf s → Svip, Shoes)!'
+  version: '2026-12-update-7',
+  message: 'Baru: Ketuk tanda × pada chip nama (misal Brownies) untuk menghapus saran nama yang tidak dipakai!'
 };
 
 (function initBroadcastBar(){
@@ -831,7 +851,7 @@ let deferredInstallPrompt=null;
   window.addEventListener('load',()=>{
     if(!isHttp||!('serviceWorker' in navigator))return;
     const swCode=[
-      "const CACHE='gilda-calc-v8';",
+      "const CACHE='gilda-calc-v9';",
       "self.addEventListener('install',e=>{e.waitUntil(caches.open(CACHE).then(c=>c.addAll([self.location.href])).catch(()=>{}));self.skipWaiting();});",
       "self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==CACHE).map(k=>caches.delete(k)))).catch(()=>{}));self.clients.claim();});",
       "self.addEventListener('fetch',e=>{if(e.request.method!=='GET'||!e.request.url.startsWith('http'))return;e.respondWith(fetch(e.request).then(res=>{if(res&&res.ok){const cp=res.clone();caches.open(CACHE).then(c=>c.put(e.request,cp)).catch(()=>{});}return res;}).catch(()=>caches.match(e.request)));});"
@@ -921,9 +941,10 @@ const NOTA_LOGO_KEY='gilda_voice_calc_nota_logo_v1';
 const UNPAID_PAY_KEY='gilda_voice_calc_unpaid_pay_v1';
 const UNPAID_QRIS_KEY='gilda_voice_calc_unpaid_qris_v1';
 const ITEM_PRESETS_KEY='gilda_voice_calc_item_presets_v1';
-const DEFAULT_ITEM_PRESETS=['Svip','Emoticon','Hairstyle','Shoes','Outfit','Brownies','Coffee Bun'];
+const ITEM_HIDDEN_KEY='gilda_voice_calc_item_hidden_v1';
+const DEFAULT_ITEM_PRESETS=['Dj','Svip','Hairstyle','Ava','Emoticon','Shoes','Outfit','Brownies'];
 const MAX_HISTORY=60,ROUND_STEPS=[0,100,500,1000];
-let roundIndex=0,lastRawValue=null,lastBaseNote='',lastRawExpr='',lastInvoiceRows=[],customItemNames={},savedItemPresets=[],historyItems=[],noticeTimer=null,lastResultValue='';
+let roundIndex=0,lastRawValue=null,lastBaseNote='',lastRawExpr='',lastInvoiceRows=[],customItemNames={},savedItemPresets=[],hiddenItemPresets=[],historyItems=[],noticeTimer=null,lastResultValue='';
 let activeUnpaidItem=null;
 let activeRecognition=null;
 
@@ -1006,15 +1027,21 @@ function renderTopSupporters(){
   });
 }
 
-/* Chip Saran Nama Item Otomatis + Riwayat Nama Tersimpan */
+/* Chip Saran Nama Item Otomatis + Hapus Chip Tidak Terpakai */
 function loadSavedItemPresets(){
+  try{
+    const rawHidden=JSON.parse(localStorage.getItem(ITEM_HIDDEN_KEY)||'[]');
+    hiddenItemPresets=Array.isArray(rawHidden)?rawHidden.map(x=>String(x||'').trim().toLowerCase()).filter(Boolean):[];
+  }catch(e){hiddenItemPresets=[];}
+
+  const hiddenSet=new Set(hiddenItemPresets);
   const merged=[];
   const seen=new Set();
   const pushName=n=>{
     const clean=String(n||'').trim();
     if(!clean)return;
     const key=clean.toLowerCase();
-    if(seen.has(key))return;
+    if(hiddenSet.has(key)||seen.has(key))return;
     seen.add(key);
     merged.push(clean);
   };
@@ -1036,9 +1063,25 @@ function loadSavedItemPresets(){
 function recordItemPreset(name){
   const clean=String(name||'').trim();
   if(!clean)return;
-  const filtered=savedItemPresets.filter(x=>x.toLowerCase()!==clean.toLowerCase());
+  const key=clean.toLowerCase();
+  hiddenItemPresets=hiddenItemPresets.filter(x=>x!==key);
+  try{localStorage.setItem(ITEM_HIDDEN_KEY,JSON.stringify(hiddenItemPresets));}catch(e){}
+  const filtered=savedItemPresets.filter(x=>x.toLowerCase()!==key);
   savedItemPresets=[clean,...filtered].slice(0,25);
   try{localStorage.setItem(ITEM_PRESETS_KEY,JSON.stringify(savedItemPresets));}catch(e){}
+}
+
+function deleteItemPreset(name){
+  const clean=String(name||'').trim();
+  if(!clean)return;
+  const key=clean.toLowerCase();
+  savedItemPresets=savedItemPresets.filter(x=>x.toLowerCase()!==key);
+  if(!hiddenItemPresets.includes(key))hiddenItemPresets.push(key);
+  try{
+    localStorage.setItem(ITEM_PRESETS_KEY,JSON.stringify(savedItemPresets));
+    localStorage.setItem(ITEM_HIDDEN_KEY,JSON.stringify(hiddenItemPresets));
+  }catch(e){}
+  showNotice('Chip "'+clean+'" dihapus dari saran.',1800);
 }
 
 function getMatchingItemChips(queryText){
@@ -1167,7 +1210,7 @@ function startInlineItemRename(rowEl,itemKey,defaultLabel){
   inp.className='inv-label-input';
   inp.maxLength=32;
   inp.value=curName;
-  inp.placeholder='Ketik nama / pilih chip (misal: Svip)';
+  inp.placeholder='Ketik nama / pilih chip';
 
   const chipsBar=document.createElement('div');
   chipsBar.className='inv-chips-bar';
@@ -1186,16 +1229,34 @@ function startInlineItemRename(rowEl,itemKey,defaultLabel){
       return;
     }
     matches.forEach(name=>{
-      const chip=document.createElement('button');
-      chip.type='button';
-      chip.className='inv-chip';
-      chip.textContent=name;
-      chip.onmousedown=e=>{
+      const wrap=document.createElement('span');
+      wrap.className='inv-chip-wrap';
+
+      const pickBtn=document.createElement('button');
+      pickBtn.type='button';
+      pickBtn.className='inv-chip-pick';
+      pickBtn.textContent=name;
+      pickBtn.onmousedown=e=>{
         e.preventDefault();
         pickedByChip=true;
         commit(name);
       };
-      chipsBar.appendChild(chip);
+
+      const delBtn=document.createElement('button');
+      delBtn.type='button';
+      delBtn.className='inv-chip-del';
+      delBtn.textContent='×';
+      delBtn.title='Hapus saran '+name;
+      delBtn.onmousedown=e=>{
+        e.preventDefault();
+        e.stopPropagation();
+        deleteItemPreset(name);
+        renderChips();
+        inp.focus();
+      };
+
+      wrap.append(pickBtn,delBtn);
+      chipsBar.appendChild(wrap);
     });
   };
 
