@@ -270,6 +270,7 @@ button{border:0;border-radius:9px;padding:9px 6px;font-size:12px;font-weight:bol
 .history-actions{display:flex;gap:5px;align-items:center;flex-wrap:wrap}
 .mini-btn{padding:6px 9px;font-size:11px;border-radius:7px;background:#262626;color:#d9ceb4;border:1px solid rgba(var(--accent-rgb),0.45)}
 .mini-btn.gold{background:#332b19;color:var(--accent-bright);border:1px solid rgba(var(--accent-rgb),0.65)}
+.mini-btn.danger{background:#2d1616;color:#f7a299;border:1px solid rgba(235,107,94,0.5)}
 .history-list{display:flex;flex-direction:column;gap:6px;max-height:240px;overflow-y:auto}
 .history-day-group{display:flex;flex-direction:column;gap:5px;margin-bottom:6px}
 .history-day-head{display:flex;justify-content:space-between;align-items:center;gap:6px;padding:6px 8px;background:#1f1a10;border:1px solid rgba(var(--accent-rgb),0.45);border-radius:8px;font-size:11px;color:var(--accent-color);font-weight:bold}
@@ -282,6 +283,7 @@ button{border:0;border-radius:9px;padding:9px 6px;font-size:12px;font-weight:bol
 .history-val{font-size:14.5px;font-weight:bold;color:var(--accent-bright);margin-top:1px}
 .history-item-btns{display:flex;gap:5px;align-items:center}
 .history-copy-btn{padding:6px 9px;font-size:11px;border-radius:7px;background:#332b19;color:var(--accent-bright);border:1px solid rgba(var(--accent-rgb),0.65)}
+.history-del-btn{padding:6px 9px;font-size:11px;border-radius:7px;background:#2d1616;color:#f7a299;border:1px solid rgba(235,107,94,0.55)}
 
 /* Kotak Dukungan Saweria & Top Pendukung di Web */
 .support-box{margin-top:12px;padding:11px;background:#14120c;border:1px solid rgba(var(--accent-rgb),0.4);border-radius:13px;text-align:center}
@@ -609,7 +611,7 @@ small.footer-note{display:block;text-align:center;color:#aaa;margin-top:12px;pad
 <div class="history-actions">
 <button class="mini-btn gold" type="button" onclick="exportTodayText()" title="Salin semua hitungan hari ini">Rekap Hari Ini</button>
 <button class="mini-btn" type="button" onclick="exportHistoryText()" title="Salin seluruh riwayat tersimpan">Semua Log</button>
-<button class="mini-btn" type="button" onclick="clearHistoryItems()" title="Hapus seluruh riwayat">Hapus</button>
+<button class="mini-btn danger" type="button" onclick="clearHistoryItems()" title="Hapus seluruh riwayat sekaligus">Hapus Semua</button>
 </div>
 </div>
 <div id="historyList" class="history-list"></div>
@@ -642,8 +644,8 @@ GILDA VOICE CALCULATOR • Gratis Digunakan • Bisa di Browser &amp; Layar Depa
    ========================================================= */
 const BROADCAST_CONFIG = {
   active: true,
-  version: '2026-12-update-3',
-  message: 'Layar ketikan langsung di keypad sudah aktif, silahkan refresh.'
+  version: '2026-12-update-4',
+  message: 'Hapus riwayat satuan (per baris) sudah ditambahkan, silahkan refresh.'
 };
 
 (function initBroadcastBar(){
@@ -755,7 +757,7 @@ let deferredInstallPrompt=null;
   window.addEventListener('load',()=>{
     if(!isHttp||!('serviceWorker' in navigator))return;
     const swCode=[
-      "const CACHE='gilda-calc-v5';",
+      "const CACHE='gilda-calc-v6';",
       "self.addEventListener('install',e=>{e.waitUntil(caches.open(CACHE).then(c=>c.addAll([self.location.href])).catch(()=>{}));self.skipWaiting();});",
       "self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==CACHE).map(k=>caches.delete(k)))).catch(()=>{}));self.clients.claim();});",
       "self.addEventListener('fetch',e=>{if(e.request.method!=='GET'||!e.request.url.startsWith('http'))return;e.respondWith(fetch(e.request).then(res=>{if(res&&res.ok){const cp=res.clone();caches.open(CACHE).then(c=>c.put(e.request,cp)).catch(()=>{});}return res;}).catch(()=>caches.match(e.request)));});"
@@ -2202,15 +2204,29 @@ function addHistory(expr,value,result){
   saveHistory();
   renderHistory();
 }
+function deleteHistoryItem(index){
+  if(index<0||index>=historyItems.length)return;
+  const removed=historyItems.splice(index,1)[0];
+  saveHistory();
+  if(historyItems.length){
+    syncLastResultButton(getItemDisplayValue(historyItems[0]));
+  }else{
+    lastResultValue='';
+    lastAnsBtn.textContent='-';
+    lastAnsBtn.disabled=true;
+  }
+  renderHistory();
+  showNotice('1 riwayat dihapus'+(removed&&removed.expr?': '+removed.expr:''));
+}
 function renderHistory(){
   historyList.innerHTML='';
   if(!historyItems.length){historyList.innerHTML='<div class="history-empty">Belum ada log perhitungan harian.</div>';return;}
   const groups={};
   const order=[];
-  historyItems.forEach(it=>{
+  historyItems.forEach((it,idx)=>{
     const key=it.dateKey||getDateKey(it.ts||Date.now());
     if(!groups[key]){groups[key]=[];order.push(key);}
-    groups[key].push(it);
+    groups[key].push({item:it,index:idx});
   });
   order.forEach(key=>{
     const grp=document.createElement('div');grp.className='history-day-group';
@@ -2220,7 +2236,9 @@ function renderHistory(){
     dayCopy.onclick=()=>exportDateLog(key);
     hd.append(lbl,dayCopy);grp.appendChild(hd);
 
-    groups[key].forEach(it=>{
+    groups[key].forEach(entry=>{
+      const it=entry.item;
+      const itemIdx=entry.index;
       const row=document.createElement('div');row.className='history-item';
       const wrap=document.createElement('div');wrap.className='history-text';
       const e1=document.createElement('div');e1.className='history-expr';e1.textContent=it.expr;
@@ -2231,7 +2249,9 @@ function renderHistory(){
       unpaidBtn.onclick=()=>openUnpaidCard(it);
       const btn=document.createElement('button');btn.type='button';btn.className='history-copy-btn';btn.textContent='SALIN';
       btn.onclick=async()=>{try{await copyText(getItemDisplayValue(it));showNotice('Hasil riwayat disalin.');}catch(e){showNotice('Gagal menyalin otomatis.',3000);}};
-      btns.append(unpaidBtn,btn);
+      const delBtn=document.createElement('button');delBtn.type='button';delBtn.className='history-del-btn';delBtn.textContent='✕';delBtn.title='Hapus riwayat ini saja';
+      delBtn.onclick=()=>deleteHistoryItem(itemIdx);
+      btns.append(unpaidBtn,btn,delBtn);
       wrap.append(e1,e2);if(it.ts)wrap.appendChild(e3);
       row.append(wrap,btns);grp.appendChild(row);
     });
@@ -2510,7 +2530,11 @@ async function copyAnswer(){
 }
 function clearAll(){input.value='';lastRawValue=null;lastBaseNote='';lastRawExpr='';renderInvoiceLinesDom([]);updateExprPreview('');answer.textContent='Hasil muncul di sini';detail.textContent='';closeUnpaidCard();}
 function cycleRound(){roundIndex=(roundIndex+1)%ROUND_STEPS.length;updateRoundButton();if(lastRawValue!==null)renderCurrentValue();renderHistory();}
-function clearHistoryItems(){historyItems=[];saveHistory();renderHistory();showNotice('Riwayat dihapus.');}
+function clearHistoryItems(){
+  if(!historyItems.length){showNotice('Riwayat sudah kosong.');return;}
+  if(!confirm('Hapus SEMUA log riwayat perhitungan? (Untuk hapus satu baris saja, tekan tombol ✕ di barisnya)'))return;
+  historyItems=[];saveHistory();renderHistory();showNotice('Semua riwayat dihapus.');
+}
 
 /* Fitur Suara Cepat & Responsif (dengan Live Interim Transcript) */
 function startVoice(){
