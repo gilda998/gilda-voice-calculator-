@@ -279,6 +279,8 @@ button{border:0;border-radius:9px;padding:9px 6px;font-size:12px;font-weight:bol
 .nota-custom-panel.open{display:block}
 .custom-sec-label{font-size:10px;color:#d8ceb8;margin-bottom:5px;font-weight:bold}
 .theme-pills{display:flex;gap:5px;flex-wrap:wrap;margin-bottom:8px}
+.orient-pill{padding:5px 11px;font-size:11px;border-radius:999px;background:#201b12;color:#e6dac0;border:1px solid rgba(215,180,94,0.45)}
+.orient-pill.active{background:var(--accent-color);color:#17130a;border-color:var(--accent-bright)}
 .touch-effect-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:5px;margin-bottom:9px}
 .touch-effect-grid .touch-pill{width:100%;padding:6px 4px;font-size:10.5px;border-radius:7px;text-align:center;overflow:hidden;text-overflow:ellipsis}
 .theme-pill,.stamp-pill,.touch-pill{padding:5px 9px;font-size:11px;border-radius:999px;background:#201b12;color:#e6dac0;border:1px solid rgba(215,180,94,0.45)}
@@ -686,7 +688,7 @@ small.footer-note{display:block;text-align:center;color:#aaa;margin-top:12px;pad
   <ul class="guide-sub-list">
     <li><b>⬇ .TXT (Rekap Teks):</b> Mengunduh rekap hitungan harian dalam format teks biasa yang rapi. Cocok dibaca langsung atau ditempel (<i>paste</i>) ke catatan maupun chat rekap.</li>
     <li><b>⬇ .CSV (Rekap Tabel / Spreadsheet):</b> Mengunduh rekap transaksi dalam format tabel berkolom (Tanggal, Jam, Status, Nama Item, Ekspresi, Total) lengkap dengan baris Total Akumulasi di bawah. Enak dibuka di Excel atau Google Sheets untuk rekap/sortir lebih lanjut.</li>
-    <li><b>⬇ Backup JSON (Simpan Cadangan Lengkap):</b> Mengunduh satu file cadangan (<code>.json</code>) berisi seluruh riwayat transaksi, chip saran nama item, nama/tema/stempel nota, logo profil, serta info rekening/e-wallet/QRIS. Simpan file ini sebelum pindah HP, ganti browser, atau bersihkan data browser.</li>
+    <li><b>⬇ Backup JSON (Simpan Cadangan Lengkap):</b> Mengunduh satu file cadangan (<code>.json</code>) berisi seluruh riwayat transaksi, chip saran nama item, nama/tema/stempel/orientasi nota, logo profil, serta info rekening/e-wallet/QRIS. Simpan file ini sebelum pindah HP, ganti browser, atau bersihkan data browser.</li>
     <li><b>⬆ Restore JSON (Pulihkan Cadangan):</b> Memilih file cadangan <code>.json</code> yang pernah diunduh untuk mengembalikan semua data dan setelan ke perangkat/browser saat ini tanpa mengetik ulang dari awal.</li>
   </ul>
 </li>
@@ -760,10 +762,16 @@ small.footer-note{display:block;text-align:center;color:#aaa;margin-top:12px;pad
 <div class="result-share-row">
 <button type="button" class="share-mini-btn unpaid-trigger" onclick="openUnpaidCard()" title="Buat & bagikan kartu tagihan belum dibayar (UNPAID)">⏳ Kartu Unpaid</button>
 <button type="button" class="share-mini-btn" onclick="shareReceiptImage()" title="Kirim atau unduh gambar nota PNG">📤 Bagikan Nota</button>
-<button type="button" id="notaCustomToggle" class="share-mini-btn" onclick="toggleNotaCustomPanel()" title="Atur efek keypad, tema kartu nota, stempel & watermark profil">🎨 Tema</button>
+<button type="button" id="notaCustomToggle" class="share-mini-btn" onclick="toggleNotaCustomPanel()" title="Atur orientasi, efek keypad, tema kartu nota, stempel & watermark profil">🎨 Tema</button>
 </div>
 
 <div id="notaCustomPanel" class="nota-custom-panel">
+<div class="custom-sec-label">📐 Orientasi Gambar Nota &amp; Tagihan:</div>
+<div class="theme-pills" id="orientationPills">
+<button type="button" class="orient-pill" data-orient="portrait" onclick="applyNotaOrientation('portrait',false)">📱 Portrait (Vertikal)</button>
+<button type="button" class="orient-pill active" data-orient="landscape" onclick="applyNotaOrientation('landscape',false)">🖼️ Landscape (Melebar)</button>
+</div>
+
 <div class="custom-sec-label">✨ Efek Sentuhan Keypad (Utama: Neon Border):</div>
 <div class="touch-effect-grid" id="touchEffectPills">
 <button type="button" class="touch-pill active" data-touch="neon" onclick="applyKeypadTouchStyle('neon')">Neon Border</button>
@@ -1011,8 +1019,8 @@ GILDA VOICE CALCULATOR • Gratis Digunakan • Bisa di Browser &amp; Layar Depa
 <script>
 const BROADCAST_CONFIG = {
   active: true,
-  version: '2026-12-update-38',
-  message: 'Tombol C sudah diperbaiki agar layar tidak melompat ke atas saat reset, sementara tombol = tetap naik otomatis ke rincian nota.'
+  version: '2026-12-update-39',
+  message: 'Nota kini punya pilihan orientasi Portrait (vertikal) & Landscape (melebar) di menu Tema!'
 };
 
 (function initBroadcastBar(){
@@ -1123,7 +1131,7 @@ let deferredInstallPrompt=null;
   window.addEventListener('load',()=>{
     if(!isHttp||!('serviceWorker' in navigator))return;
     const swCode=[
-      "const CACHE='gilda-calc-v38';",
+      "const CACHE='gilda-calc-v39';",
       "self.addEventListener('install',e=>{e.waitUntil(caches.open(CACHE).then(c=>c.addAll([self.location.href])).catch(()=>{}));self.skipWaiting();});",
       "self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==CACHE).map(k=>caches.delete(k)))).catch(()=>{}));self.clients.claim();});",
       "self.addEventListener('fetch',e=>{if(e.request.method!=='GET'||!e.request.url.startsWith('http'))return;e.respondWith(fetch(e.request).then(res=>{if(res&&res.ok){const cp=res.clone();caches.open(CACHE).then(c=>c.put(e.request,cp)).catch(()=>{});}return res;}).catch(()=>caches.match(e.request)));});"
@@ -1208,6 +1216,7 @@ const unpaidQrisThumb=$('unpaidQrisThumb'),qrisStatusTxt=$('qrisStatusTxt');
 const STORAGE_KEY='gilda_voice_calc_history_v3';
 const NOTA_NAME_KEY='gilda_voice_calc_nota_name_v1';
 const NOTA_STYLE_KEY='gilda_voice_calc_nota_style_v1';
+const NOTA_ORIENT_KEY='gilda_voice_calc_nota_orientation_v1';
 const NOTA_LOGO_KEY='gilda_voice_calc_nota_logo_v1';
 const NOTA_WM_ENABLED_KEY='gilda_voice_calc_nota_wm_enabled_v1';
 const UNPAID_PAY_KEY='gilda_voice_calc_unpaid_pay_v1';
@@ -1221,6 +1230,7 @@ const MAX_HISTORY=60,ROUND_STEPS=[0,100,500,1000];
 let roundIndex=0,lastRawValue=null,lastBaseNote='',lastRawExpr='',lastInvoiceRows=[],customItemNames={},savedItemPresets=[],hiddenItemPresets=[],historyItems=[],noticeTimer=null,lastResultValue='';
 let activeUnpaidItem=null;
 let activeRecognition=null;
+let notaOrientation='landscape';
 
 const PIANO_VIDEO_FREQS = {
   '1': 369.99,
@@ -1539,6 +1549,29 @@ const TOP_SUPPORTERS = [
   { name: "chelin", amount: "Rp1.000" }
 ];
 
+function syncOrientationPills(){
+  document.querySelectorAll('.orient-pill').forEach(btn=>{
+    btn.classList.toggle('active',btn.dataset.orient===notaOrientation);
+  });
+}
+
+function applyNotaOrientation(orient,silent=true){
+  notaOrientation=(orient==='portrait')?'portrait':'landscape';
+  try{localStorage.setItem(NOTA_ORIENT_KEY,notaOrientation);}catch(e){}
+  syncOrientationPills();
+  if(!silent){
+    showNotice(notaOrientation==='portrait'?'Orientasi nota: Portrait (Vertikal)':'Orientasi nota: Landscape (Melebar)',1800);
+  }
+}
+
+function loadNotaOrientation(){
+  try{
+    const saved=localStorage.getItem(NOTA_ORIENT_KEY);
+    if(saved==='portrait'||saved==='landscape')notaOrientation=saved;
+  }catch(e){}
+  syncOrientationPills();
+}
+
 function applyKeypadTouchStyle(styleKey,silent=true){
   const validKey=TOUCH_STYLES[styleKey]?styleKey:'neon';
   keypadTouchStyle=validKey;
@@ -1659,6 +1692,7 @@ function exportBackupJson(){
     roundIndex,
     keypadTouchStyle,
     kpMarimbaEnabled,
+    notaOrientation,
     notaName:notaNameInput?notaNameInput.value.trim():'',
     notaStyle,
     notaLogoDataUrl,
@@ -1702,6 +1736,10 @@ function importBackupJson(ev){
           dateKey:it.dateKey||getDateKey(typeof it.ts==='number'?it.ts:Date.now())
         }));
         saveHistory();
+      }
+
+      if(data.notaOrientation==='portrait'||data.notaOrientation==='landscape'){
+        applyNotaOrientation(data.notaOrientation,true);
       }
 
       if(typeof data.keypadTouchStyle==='string'&&TOUCH_STYLES[data.keypadTouchStyle]){
@@ -2913,7 +2951,9 @@ function loadSavedPayInfo(){
 }
 
 function buildReceiptCanvas(exprText,curAns,noteTxt,overrideOpts){
-  const scale=2,W=680;
+  const isPortrait=notaOrientation==='portrait';
+  const scale=2;
+  const W=isPortrait?480:680;
   const probe=document.createElement('canvas').getContext('2d');
   if(!probe)return null;
 
@@ -2929,7 +2969,7 @@ function buildReceiptCanvas(exprText,curAns,noteTxt,overrideOpts){
   const invBoxH=Math.max(82,invRows.length*rowH+44);
 
   probe.font='13px Arial, sans-serif';
-  const noteLines=noteTxt?wrapCanvasText(probe,noteTxt,W-120):[];
+  const noteLines=noteTxt?wrapCanvasText(probe,noteTxt,W-110):[];
   const noteLineH=19;
   const noteBlockH=noteLines.length?(noteLines.length*noteLineH+12):0;
 
@@ -2940,14 +2980,15 @@ function buildReceiptCanvas(exprText,curAns,noteTxt,overrideOpts){
   if(hasQrisOnCanvas){
     const natW=savedQrisImageObj.width||250;
     const natH=savedQrisImageObj.height||250;
-    const targetW=256;
+    const targetW=isPortrait?210:256;
     const targetH=Math.round((natH/natW)*targetW);
-    if(targetH>340){
-      qrDrawH=340;
-      qrDrawW=Math.round((natW/natH)*340);
+    const maxQrH=isPortrait?270:340;
+    if(targetH>maxQrH){
+      qrDrawH=maxQrH;
+      qrDrawW=Math.round((natW/natH)*maxQrH);
     }else{
       qrDrawW=targetW;
-      qrDrawH=Math.max(180,targetH);
+      qrDrawH=Math.max(160,targetH);
     }
   }
 
@@ -2956,7 +2997,11 @@ function buildReceiptCanvas(exprText,curAns,noteTxt,overrideOpts){
   const payBoxH=payInfo?(textBlockH+qrisSectionH+14):0;
   const payGap=payInfo?14:0;
 
-  const H=346+metaOffset+invBoxH+noteBlockH+payBoxH+payGap;
+  const totalBoxH=isPortrait?118:112;
+  const rawContentH=346+metaOffset+invBoxH+noteBlockH+payBoxH+payGap+(totalBoxH-112);
+  const minPortraitH=Math.round(W*1.25);
+  const H=isPortrait?Math.max(minPortraitH,rawContentH):rawContentH;
+
   const canvas=document.createElement('canvas');
   canvas.width=W*scale;
   canvas.height=H*scale;
@@ -2977,21 +3022,21 @@ function buildReceiptCanvas(exprText,curAns,noteTxt,overrideOpts){
   ctx.fillStyle=isLightTheme?'#d9e2ec':'#101010';
   ctx.fillRect(0,0,W,H);
 
-  drawRoundRect(ctx,24,24,W-48,H-48,22);
+  drawRoundRect(ctx,22,22,W-44,H-44,22);
   ctx.fillStyle=bgCol;
   ctx.fill();
 
   if(!isUnpaidMode&&notaLogoImageObj&&notaWatermarkEnabled){
     ctx.save();
-    drawRoundRect(ctx,24,24,W-48,H-48,22);
+    drawRoundRect(ctx,22,22,W-44,H-44,22);
     ctx.clip();
     ctx.globalAlpha=0.14;
     const iw=notaLogoImageObj.width||1;
     const ih=notaLogoImageObj.height||1;
-    const cardW=W-48,cardH=H-48;
+    const cardW=W-44,cardH=H-44;
     const scaleCover=Math.max(cardW/iw,cardH/ih);
     const dw=iw*scaleCover,dh=ih*scaleCover;
-    const dx=24+(cardW-dw)/2,dy=24+(cardH-dh)/2;
+    const dx=22+(cardW-dw)/2,dy=22+(cardH-dh)/2;
     ctx.drawImage(notaLogoImageObj,dx,dy,dw,dh);
     ctx.restore();
   }
@@ -3002,55 +3047,55 @@ function buildReceiptCanvas(exprText,curAns,noteTxt,overrideOpts){
 
   ctx.lineWidth=2.5;
   ctx.strokeStyle=accentStr;
-  drawRoundRect(ctx,24,24,W-48,H-48,22);
+  drawRoundRect(ctx,22,22,W-44,H-44,22);
   ctx.stroke();
 
   const nowStr=new Date().toLocaleDateString('id-ID',{day:'2-digit',month:'short',year:'numeric'})+' • '+new Date().toLocaleTimeString('id-ID',{hour:'2-digit',minute:'2-digit'});
   ctx.fillStyle=mutedCol;
-  ctx.font='bold 12.5px Arial, sans-serif';
+  ctx.font=isPortrait?'bold 11px Arial, sans-serif':'bold 12.5px Arial, sans-serif';
   ctx.textAlign='right';
   const dateWidth=ctx.measureText(nowStr).width;
-  ctx.fillText(nowStr,W-48,65);
+  ctx.fillText(nowStr,W-44,64);
 
-  let titleX=48;
+  let titleX=44;
   if(notaLogoImageObj){
-    const logoSize=32;
+    const logoSize=30;
     const logoY=46;
     ctx.save();
-    drawRoundRect(ctx,48,logoY,logoSize,logoSize,8);
+    drawRoundRect(ctx,44,logoY,logoSize,logoSize,8);
     ctx.clip();
-    ctx.drawImage(notaLogoImageObj,48,logoY,logoSize,logoSize);
+    ctx.drawImage(notaLogoImageObj,44,logoY,logoSize,logoSize);
     ctx.restore();
     ctx.lineWidth=1.5;
     ctx.strokeStyle=accentStr;
-    drawRoundRect(ctx,48,logoY,logoSize,logoSize,8);
+    drawRoundRect(ctx,44,logoY,logoSize,logoSize,8);
     ctx.stroke();
-    titleX=90;
+    titleX=82;
   }
 
   ctx.fillStyle=accentStr;
-  ctx.font='bold 18px Arial, sans-serif';
+  ctx.font=isPortrait?'bold 14.5px Arial, sans-serif':'bold 18px Arial, sans-serif';
   ctx.textAlign='left';
   const topTitle=isUnpaidMode?(getNotaTitle()+' • TAGIHAN'):getNotaTitle();
-  ctx.fillText(topTitle,titleX,67,Math.max(150,W-48-titleX-dateWidth-16));
+  ctx.fillText(topTitle,titleX,66,Math.max(110,W-44-titleX-dateWidth-12));
 
   ctx.strokeStyle=`rgba(${r}, ${g}, ${b}, 0.4)`;
   ctx.setLineDash([7,6]);
   ctx.beginPath();
-  ctx.moveTo(48,90);
-  ctx.lineTo(W-48,90);
+  ctx.moveTo(44,88);
+  ctx.lineTo(W-44,88);
   ctx.stroke();
   ctx.setLineDash([]);
 
   if(metaHeader){
     ctx.fillStyle=brightStr;
-    ctx.font='bold 13px Arial, sans-serif';
+    ctx.font='bold 12.5px Arial, sans-serif';
     ctx.textAlign='left';
-    ctx.fillText(metaHeader,52,114,W-104);
+    ctx.fillText(metaHeader,46,112,W-92);
   }
 
-  const invTopY=108+metaOffset;
-  drawRoundRect(ctx,48,invTopY,W-96,invBoxH,12);
+  const invTopY=106+metaOffset;
+  drawRoundRect(ctx,44,invTopY,W-88,invBoxH,12);
   ctx.fillStyle=surfCol;
   ctx.fill();
   ctx.lineWidth=1.2;
@@ -3060,18 +3105,19 @@ function buildReceiptCanvas(exprText,curAns,noteTxt,overrideOpts){
   ctx.fillStyle=accentStr;
   ctx.font='bold 11px Arial, sans-serif';
   ctx.textAlign='left';
-  ctx.fillText(isUnpaidMode?'RINCIAN TAGIHAN':'RINCIAN TRANSAKSI',66,invTopY+23);
+  ctx.fillText(isUnpaidMode?'RINCIAN TAGIHAN':'RINCIAN TRANSAKSI',60,invTopY+23);
   ctx.textAlign='right';
-  ctx.fillText('NOMINAL',W-66,invTopY+23);
+  ctx.fillText('NOMINAL',W-60,invTopY+23);
 
   ctx.strokeStyle=`rgba(${r}, ${g}, ${b}, 0.32)`;
   ctx.setLineDash([4,4]);
   ctx.beginPath();
-  ctx.moveTo(66,invTopY+33);
-  ctx.lineTo(W-66,invTopY+33);
+  ctx.moveTo(60,invTopY+33);
+  ctx.lineTo(W-60,invTopY+33);
   ctx.stroke();
   ctx.setLineDash([]);
 
+  const rowFontSize=isPortrait?13.5:15;
   invRows.forEach((row,idx)=>{
     const y=invTopY+56+idx*rowH;
     const isSub=row.kind==='sub';
@@ -3081,28 +3127,28 @@ function buildReceiptCanvas(exprText,curAns,noteTxt,overrideOpts){
       ctx.strokeStyle=`rgba(${r}, ${g}, ${b}, 0.35)`;
       ctx.setLineDash([4,4]);
       ctx.beginPath();
-      ctx.moveTo(66,y-17);
-      ctx.lineTo(W-66,y-17);
+      ctx.moveTo(60,y-17);
+      ctx.lineTo(W-60,y-17);
       ctx.stroke();
       ctx.setLineDash([]);
     }
 
-    ctx.font='bold 15px Arial, sans-serif';
+    ctx.font=`bold ${rowFontSize}px Arial, sans-serif`;
     ctx.fillStyle=isSub?accentStr:(isMod?brightStr:textCol);
     ctx.textAlign='right';
-    ctx.fillText(row.val,W-66,y);
+    ctx.fillText(row.val,W-60,y);
     const valW=ctx.measureText(row.val).width;
 
-    const maxLblW=Math.max(120,W-132-valW-16);
-    ctx.font=(isSub||isMod||row.isCustom)?'bold 15px Arial, sans-serif':'15px Arial, sans-serif';
+    const maxLblW=Math.max(100,W-120-valW-14);
+    ctx.font=(isSub||isMod||row.isCustom)?`bold ${rowFontSize}px Arial, sans-serif`:`${rowFontSize}px Arial, sans-serif`;
     ctx.fillStyle=isSub?accentStr:(isMod?brightStr:(row.isCustom?textCol:mutedCol));
     ctx.textAlign='left';
-    ctx.fillText(row.label,66,y,maxLblW);
+    ctx.fillText(row.label,60,y,maxLblW);
     const lblW=Math.min(maxLblW,ctx.measureText(row.label).width);
 
-    const dotStart=66+lblW+10;
-    const dotEnd=W-66-valW-10;
-    if(dotEnd>dotStart+12){
+    const dotStart=60+lblW+8;
+    const dotEnd=W-60-valW-8;
+    if(dotEnd>dotStart+10){
       ctx.save();
       ctx.strokeStyle=`rgba(${r}, ${g}, ${b}, 0.4)`;
       ctx.setLineDash([2,5]);
@@ -3114,14 +3160,14 @@ function buildReceiptCanvas(exprText,curAns,noteTxt,overrideOpts){
     }
   });
 
-  const totalBoxY=invTopY+invBoxH+18;
-  const totalBoxH=112;
-  drawRoundRect(ctx,48,totalBoxY,W-96,totalBoxH,14);
+  const extraGap=isPortrait?Math.min(72,Math.max(18,(H-rawContentH)*0.25)):18;
+  const totalBoxY=invTopY+invBoxH+extraGap;
+  drawRoundRect(ctx,44,totalBoxY,W-88,totalBoxH,14);
   if(isLightTheme){
     ctx.fillStyle='#ffffff';
     ctx.fill();
   }
-  const totGrad=ctx.createLinearGradient(48,totalBoxY,48,totalBoxY+totalBoxH);
+  const totGrad=ctx.createLinearGradient(44,totalBoxY,44,totalBoxY+totalBoxH);
   totGrad.addColorStop(0,`rgba(${r}, ${g}, ${b}, 0.22)`);
   totGrad.addColorStop(1,`rgba(${r}, ${g}, ${b}, 0.07)`);
   ctx.fillStyle=totGrad;
@@ -3136,17 +3182,17 @@ function buildReceiptCanvas(exprText,curAns,noteTxt,overrideOpts){
   ctx.fillText(isUnpaidMode?'⏳ TOTAL BELUM DIBAYAR':'★ GRAND TOTAL ★',W/2,totalBoxY+26);
 
   ctx.fillStyle=brightStr;
-  ctx.font='bold 48px Arial, sans-serif';
-  ctx.fillText(curAns,W/2,totalBoxY+82);
+  ctx.font=isPortrait?'bold 42px Arial, sans-serif':'bold 48px Arial, sans-serif';
+  ctx.fillText(curAns,W/2,totalBoxY+76,W-116);
 
   if(isUnpaidMode){
     const uLabel='UNPAID • BELUM BAYAR';
     ctx.save();
-    ctx.translate(W-145,totalBoxY+totalBoxH-22);
+    ctx.translate(W-114,totalBoxY+totalBoxH-18);
     ctx.rotate(-0.13);
-    ctx.font='bold 10.5px Arial, sans-serif';
+    ctx.font='bold 9.5px Arial, sans-serif';
     const tw=ctx.measureText(uLabel).width;
-    const sw=tw+20,sh=24;
+    const sw=tw+18,sh=22;
     drawRoundRect(ctx,-sw/2,-sh/2,sw,sh,5);
     ctx.fillStyle=isLightTheme?'rgba(217,48,37,0.14)':'rgba(231,76,60,0.18)';
     ctx.fill();
@@ -3163,11 +3209,11 @@ function buildReceiptCanvas(exprText,curAns,noteTxt,overrideOpts){
     const st=STAMP_OPTIONS[stKey];
     if(stKey!=='none'&&st&&st.label){
       ctx.save();
-      ctx.translate(W-145,totalBoxY+totalBoxH-22);
+      ctx.translate(W-114,totalBoxY+totalBoxH-18);
       ctx.rotate(-0.13);
-      ctx.font='bold 10.5px Arial, sans-serif';
+      ctx.font='bold 9.5px Arial, sans-serif';
       const tw=ctx.measureText(st.label).width;
-      const sw=tw+20,sh=24;
+      const sw=tw+18,sh=22;
       drawRoundRect(ctx,-sw/2,-sh/2,sw,sh,5);
       ctx.fillStyle=st.bg||`rgba(${r}, ${g}, ${b}, 0.16)`;
       ctx.fill();
@@ -3186,17 +3232,17 @@ function buildReceiptCanvas(exprText,curAns,noteTxt,overrideOpts){
 
   if(noteLines.length){
     ctx.fillStyle=mutedCol;
-    ctx.font='bold 12.5px Arial, sans-serif';
+    ctx.font='bold 12px Arial, sans-serif';
     ctx.textAlign='center';
     noteLines.forEach((line,idx)=>{
-      ctx.fillText(line,W/2,curY+24+idx*noteLineH);
+      ctx.fillText(line,W/2,curY+23+idx*noteLineH,W-96);
     });
     curY+=noteBlockH;
   }
 
   if(payInfo){
     const pBoxY=curY+payGap;
-    drawRoundRect(ctx,48,pBoxY,W-96,payBoxH,12);
+    drawRoundRect(ctx,44,pBoxY,W-88,payBoxH,12);
     ctx.fillStyle=surfCol;
     ctx.fill();
     ctx.lineWidth=1;
@@ -3211,14 +3257,14 @@ function buildReceiptCanvas(exprText,curAns,noteTxt,overrideOpts){
     ctx.fillText(hasQrisOnCanvas?'💳 TUJUAN PEMBAYARAN / SCAN QRIS':'💳 TUJUAN PEMBAYARAN',W/2,pBoxY+22);
 
     ctx.fillStyle=brightStr;
-    ctx.font='bold 16px Arial, sans-serif';
-    ctx.fillText(payInfo.mainLine,W/2,pBoxY+45,W-120);
+    ctx.font='bold 15px Arial, sans-serif';
+    ctx.fillText(payInfo.mainLine,W/2,pBoxY+45,W-110);
 
     let afterTextY=pBoxY+54;
     if(payInfo.subLine){
       ctx.fillStyle=textCol;
-      ctx.font='13px Arial, sans-serif';
-      ctx.fillText(payInfo.subLine,W/2,pBoxY+66,W-120);
+      ctx.font='12.5px Arial, sans-serif';
+      ctx.fillText(payInfo.subLine,W/2,pBoxY+66,W-110);
       afterTextY=pBoxY+76;
     }
 
@@ -3241,25 +3287,25 @@ function buildReceiptCanvas(exprText,curAns,noteTxt,overrideOpts){
       ctx.restore();
 
       ctx.fillStyle=mutedCol;
-      ctx.font='bold 11px Arial, sans-serif';
+      ctx.font='bold 10.5px Arial, sans-serif';
       ctx.textAlign='center';
       ctx.fillText('Scan kode QRIS di atas melalui e-wallet / m-banking',W/2,frameY+frameH+17);
     }
   }
 
-  const footLineY=H-60;
+  const footLineY=H-58;
   ctx.strokeStyle=`rgba(${r}, ${g}, ${b}, 0.35)`;
   ctx.setLineDash([6,6]);
   ctx.beginPath();
-  ctx.moveTo(48,footLineY);
-  ctx.lineTo(W-48,footLineY);
+  ctx.moveTo(44,footLineY);
+  ctx.lineTo(W-44,footLineY);
   ctx.stroke();
   ctx.setLineDash([]);
 
   ctx.fillStyle=mutedCol;
-  ctx.font='bold 12px Arial, sans-serif';
+  ctx.font='bold 11.5px Arial, sans-serif';
   ctx.textAlign='center';
-  ctx.fillText(isUnpaidMode?'Status: Belum Dibayar • Mohon Konfirmasi Pembayaran':'Nota Hitung • 100% Akurat',W/2,H-36);
+  ctx.fillText(isUnpaidMode?'Status: Belum Dibayar • Mohon Konfirmasi Pembayaran':'Nota Hitung • 100% Akurat',W/2,H-35);
 
   return canvas;
 }
@@ -3284,7 +3330,7 @@ async function shareReceiptImage(){
   const canvas=buildReceiptCanvas(exprText,curAns,noteTxt,{itemNames:customItemNames});
   if(!canvas){showNotice('Gagal menyiapkan gambar nota.',3000);return;}
   const customNota=notaNameInput?notaNameInput.value.trim():'';
-  const fileName='nota-'+getNotaSlug()+'-'+Date.now()+'.png';
+  const fileName='nota-'+notaOrientation+'-'+getNotaSlug()+'-'+Date.now()+'.png';
   const shareTitle=customNota?('Nota '+customNota):'Nota Hitung';
   const namedTag=getNamedItemsSummary(customItemNames);
   const shareText='*'+shareTitle+'*\n'+(namedTag?('Item: '+namedTag+'\n'):'')+exprText+' = *'+curAns+'*';
@@ -3295,7 +3341,7 @@ async function shareReceiptImage(){
       const file=new File([blob],fileName,{type:'image/png'});
       if(navigator.canShare&&navigator.canShare({files:[file]})){
         await navigator.share({files:[file],title:shareTitle,text:shareText});
-        showNotice('Nota berhasil dibagikan.');
+        showNotice('Nota ('+notaOrientation+') berhasil dibagikan.');
         return;
       }
       await navigator.share({title:shareTitle,text:shareText});
@@ -3309,7 +3355,7 @@ async function shareReceiptImage(){
   let copied=false;
   try{await copyText(shareText);copied=true;}catch(e){}
   try{triggerCanvasDownload(canvas,fileName);}catch(e){}
-  showNotice(copied?'Rincian nota otomatis tersalin & PNG diunduh (buka Chrome untuk bagikan langsung).':'Nota PNG diunduh (buka Chrome untuk bagikan langsung).',4000);
+  showNotice(copied?'Rincian nota otomatis tersalin & PNG ('+notaOrientation+') diunduh.':'Nota PNG ('+notaOrientation+') diunduh.',4000);
 }
 
 function syncUnpaidStatusBadge(isPaid){
@@ -3488,7 +3534,7 @@ async function shareUnpaidCardImage(){
   );
   if(!canvas){showNotice('Gagal menyiapkan gambar kartu.',3000);return;}
   const prefix=isPaid?'paid-':'unpaid-';
-  const fileName=prefix+getNotaSlug()+'-'+Date.now()+'.png';
+  const fileName=prefix+notaOrientation+'-'+getNotaSlug()+'-'+Date.now()+'.png';
   const shareTitle=(isPaid?'Nota Lunas • ':'Tagihan Unpaid • ')+getNotaTitle();
   const shareText=buildUnpaidChatText();
 
@@ -3498,7 +3544,7 @@ async function shareUnpaidCardImage(){
       const file=new File([blob],fileName,{type:'image/png'});
       if(navigator.canShare&&navigator.canShare({files:[file]})){
         await navigator.share({files:[file],title:shareTitle,text:shareText});
-        showNotice('Gambar berhasil dibagikan.');
+        showNotice('Gambar ('+notaOrientation+') berhasil dibagikan.');
         return;
       }
       await navigator.share({title:shareTitle,text:shareText});
@@ -3512,7 +3558,7 @@ async function shareUnpaidCardImage(){
   let copied=false;
   try{await copyText(shareText);copied=true;}catch(e){}
   try{triggerCanvasDownload(canvas,fileName);}catch(e){}
-  showNotice(copied?'Teks tersalin & gambar PNG diunduh.':'Gambar PNG diunduh.',4000);
+  showNotice(copied?'Teks tersalin & gambar PNG ('+notaOrientation+') diunduh.':'Gambar PNG ('+notaOrientation+') diunduh.',4000);
 }
 
 function getDateKey(ts=Date.now()){
@@ -4081,110 +4127,143 @@ function evaluate(expr){
   }
 
   const value=parseExpr();
-  if(pos!==tokens.length||!Number.isFinite(value))throw new Error('Perhitungan tidak valid.');
+  if(pos!==tokens.length)throw new Error('Ada bagian hitungan yang belum terhubung.');
+  if(!Number.isFinite(value))throw new Error('Hasil di luar batas.');
   return{value,normalized:s};
 }
-function calculate(rec=true){
-  try{
-    const raw=input.value.trim();updateExprPreview(raw);
-    if(!raw)throw new Error('Masukkan perhitungan dulu.');
-    const pkg=raw.match(/^\s*(permanen|30\s*day|7\s*day)\s*(.+)$/i);
-    let value,note;
-    if(pkg){const t=pkg[1].toLowerCase(),m=t==='permanen'?6:t.startsWith('30')?2:1,res=evaluate(pkg[2]);value=res.value*m;note='Rumus paket (×'+m+') • '+res.normalized;}
-    else{const res=evaluate(raw);value=res.value;note='Terbaca: '+res.normalized;}
-    if(raw!==lastRawExpr)customItemNames={};
-    lastRawValue=value;lastBaseNote=note;lastRawExpr=raw;
-    renderInvoiceLinesDom(buildItemizedLines(raw,customItemNames));
-    const rounded=applyRounding(value);
-    const f=format(rounded);
-    const plain=formatPlain(rounded);
-    const step=ROUND_STEPS[roundIndex];
-    answer.textContent=f;
-    triggerResultSparkle();
-    detail.textContent=note+(step?' • Bulat ↑ '+step.toLocaleString('id-ID'):'');
-    syncLastResultButton(f);
-    placeInputAtStartLeft(plain);
-    if(rec)addHistory(raw,value,f,customItemNames);
-    return f;
-  }catch(e){lastRawValue=null;customItemNames={};renderInvoiceLinesDom([]);answer.textContent='Belum bisa dihitung';detail.textContent=e.message;return null;}
+function evaluateWithPackages(raw){
+  const t=String(raw||'').trim();
+  const m=t.match(/^\s*(permanen|30\s*day|7\s*day)\s*(.+)$/i);
+  if(!m)return evaluate(t);
+  const pkgType=m[1].toLowerCase(),mult=pkgType==='permanen'?6:pkgType.startsWith('30')?2:1;
+  const inner=evaluate(m[2]);
+  return{value:inner.value*mult,normalized:inner.normalized+'*'+mult+' ('+pkgType+')'};
 }
 async function doCalc(){
-  const f=calculate(true);
-  if(f){
-    const resEl=$('result');
-    if(resEl){
-      requestAnimationFrame(()=>{
-        resEl.scrollIntoView({behavior:'smooth',block:'start'});
-      });
+  const raw=input.value.trim();
+  if(!raw){answer.textContent='Hasil muncul di sini';detail.textContent='';renderInvoiceLinesDom([]);return;}
+  try{
+    const{value,normalized}=evaluateWithPackages(raw);
+    if(raw!==lastRawExpr)customItemNames={};
+    lastRawExpr=raw;
+    lastRawValue=value;
+    lastBaseNote=normalized!==raw?('Dihitung: '+normalized):'';
+    const step=ROUND_STEPS[roundIndex],finalVal=applyRounding(value),f=format(finalVal);
+    renderInvoiceLinesDom(buildItemizedLines(raw,customItemNames));
+    answer.textContent=f;
+    detail.textContent=lastBaseNote+(step?' • Bulat ↑ '+step.toLocaleString('id-ID'):'');
+    updateExprPreview(raw);
+    syncLastResultButton(f);
+    addHistory(raw,value,f,customItemNames);
+    triggerResultSparkle();
+    if(unpaidCardBox.classList.contains('open')){
+      const isPaidNow=historyItems.length&&historyItems[0].expr===raw?!!historyItems[0].paid:false;
+      activeUnpaidItem={
+        expr:raw,
+        total:f,
+        note:isPaidNow?'Status: PAID (Lunas)':(detail.textContent||'Status: Belum dibayar'),
+        paid:isPaidNow,
+        historyIndex:0,
+        itemNames:{...customItemNames}
+      };
+      unpaidCardTotal.textContent=f;
+      unpaidCardNote.textContent=activeUnpaidItem.note;
+      syncUnpaidPreview();
     }
-    await autoCopyResult(f);
+    if($('result'))$('result').scrollIntoView({behavior:'smooth',block:'nearest'});
+    await autoCopyResult(f,'Selesai');
+  }catch(err){
+    renderInvoiceLinesDom([]);
+    answer.textContent='Belum bisa dihitung';
+    detail.textContent=err&&err.message?err.message:'Cek kembali angka atau tanda operasi.';
   }
+}
+function cycleRound(){
+  roundIndex=(roundIndex+1)%ROUND_STEPS.length;
+  updateRoundButton();
+  if(lastRawValue!==null&&Number.isFinite(lastRawValue)){
+    renderCurrentValue();
+    renderHistory();
+    autoCopyResult(answer.textContent.trim(),'Pembulatan');
+  }else showNotice('Mode pembulatan: '+roundToggle.textContent);
 }
 async function copyAnswer(){
   const t=answer.textContent.trim();
   if(!t||t==='Hasil muncul di sini'||t==='Belum bisa dihitung'){showNotice('Belum ada hasil untuk disalin.');return;}
-  try{await copyText(t);showNotice('Hasil disalin: '+t);}catch(e){showNotice('Gagal menyalin otomatis.',3000);}
+  try{await copyText(t);showNotice('Hasil total disalin: '+t);}catch(e){showNotice('Gagal menyalin otomatis.',3000);}
 }
 function clearAll(){
-  if(activeRecognition){try{activeRecognition.stop();}catch(e){}}
-  input.value='';lastRawValue=null;lastBaseNote='';lastRawExpr='';customItemNames={};
+  if(activeRecognition){
+    try{activeRecognition.abort();}catch(e){}
+    activeRecognition=null;
+  }
+  voiceBtn.classList.remove('listening');
+  voiceBtn.querySelector('.btn-main').textContent='🎤 SUARA';
+  voiceBtn.querySelector('.btn-sub').textContent='Bicara';
+  lastRawValue=null;lastBaseNote='';lastRawExpr='';lastInvoiceRows=[];customItemNames={};
+  input.value='';updateExprPreview('');
   renderInvoiceLinesDom([]);
   answer.textContent='Hasil muncul di sini';detail.textContent='';
-  updateExprPreview('');
-  closeUnpaidCard();
 }
 function clearHistoryItems(){
-  if(!historyItems.length){showNotice('Riwayat sudah kosong.');return;}
-  if(!confirm('Hapus seluruh riwayat perhitungan?'))return;
-  historyItems=[];saveHistory();renderHistory();showNotice('Seluruh riwayat dihapus.');
+  if(!historyItems.length){showNotice('Riwayat memang sudah kosong.');return;}
+  if(!confirm('Hapus semua riwayat perhitungan?'))return;
+  historyItems=[];saveHistory();
+  lastResultValue='';lastAnsBtn.textContent='-';lastAnsBtn.disabled=true;
+  renderHistory();showNotice('Semua riwayat dihapus.');
 }
-function cycleRound(){roundIndex=(roundIndex+1)%ROUND_STEPS.length;updateRoundButton();renderCurrentValue();}
-
 function startVoice(){
   const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
-  if(!SR){showNotice('Browser tidak mendukung input suara. Ketik atau gunakan keypad.',3500);return;}
-  if(activeRecognition){try{activeRecognition.stop();}catch(e){}}
-  const rec=new SR();
-  activeRecognition=rec;
-  rec.lang='id-ID';rec.interimResults=true;rec.maxAlternatives=1;
-  voiceBtn.classList.add('listening');
-  voiceBtn.querySelector('.btn-main').textContent='🛑 STOP';
-  voiceBtn.querySelector('.btn-sub').textContent='Mendengar...';
-  showNotice('Silakan ucapkan angka & hitungan...',0);
-
-  let latestTranscript='';
-  rec.onresult=e=>{
-    let full='';
-    for(let i=0;i<e.results.length;i++)full+=e.results[i][0].transcript;
-    latestTranscript=full.trim();
-    if(latestTranscript){
-      input.value=latestTranscript;
-      updateExprPreview(latestTranscript);
+  if(!SR){showNotice('Browser tidak mendukung input suara.',4000);return;}
+  if(activeRecognition){
+    try{activeRecognition.stop();}catch(e){}
+    return;
+  }
+  const r=new SR();
+  activeRecognition=r;
+  r.lang='id-ID';r.interimResults=false;r.maxAlternatives=1;
+  const resetVoiceBtn=()=>{
+    activeRecognition=null;
+    voiceBtn.classList.remove('listening');
+    voiceBtn.querySelector('.btn-main').textContent='🎤 SUARA';
+    voiceBtn.querySelector('.btn-sub').textContent='Bicara';
+  };
+  r.onstart=()=>{
+    voiceBtn.classList.add('listening');
+    voiceBtn.querySelector('.btn-main').textContent='🛑 STOP';
+    voiceBtn.querySelector('.btn-sub').textContent='Merekam...';
+    showNotice('Mendengarkan... ucapkan hitungan Anda.',5000);
+  };
+  r.onresult=e=>{
+    const tr=e.results[0][0].transcript;
+    input.value=tr;updateExprPreview(tr);
+    resetVoiceBtn();
+    doCalc();
+  };
+  r.onerror=ev=>{
+    resetVoiceBtn();
+    const errCode=ev&&ev.error?ev.error:'';
+    if(errCode==='not-allowed'||errCode==='service-not-allowed'){
+      showNotice('Izin mikrofon diblokir. Izinkan akses mic di browser/HP.',4500);
+    }else if(errCode==='no-speech'){
+      showNotice('Tidak ada suara terdeteksi. Coba ucapkan lagi.',3500);
+    }else if(errCode==='aborted'){
+      showNotice('Perekaman suara dihentikan.',2200);
+    }else{
+      showNotice('Suara belum terbaca ('+(errCode||'coba lagi')+').',3500);
     }
   };
-  rec.onerror=e=>{
-    const msg=e.error==='not-allowed'?'Izin mikrofon ditolak browser.':(e.error==='no-speech'?'Tidak ada suara terdeteksi.':'Gagal mengenali suara ('+e.error+').');
-    showNotice(msg,3500);
-  };
-  rec.onend=()=>{
-    activeRecognition=null;
-    voiceBtn.classList.remove('listening');
-    voiceBtn.querySelector('.btn-main').textContent='🎤 SUARA';
-    voiceBtn.querySelector('.btn-sub').textContent='Bicara';
-    if(latestTranscript)doCalc();
-  };
-  try{rec.start();}catch(err){
-    activeRecognition=null;
-    voiceBtn.classList.remove('listening');
-    voiceBtn.querySelector('.btn-main').textContent='🎤 SUARA';
-    voiceBtn.querySelector('.btn-sub').textContent='Bicara';
-    showNotice('Mikrofon tidak dapat dimulai.',3000);
+  r.onend=resetVoiceBtn;
+  try{
+    r.start();
+  }catch(e){
+    resetVoiceBtn();
+    showNotice('Mikrofon tidak dapat dimulai di halaman ini.',4000);
   }
 }
 
-input.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();doCalc();}});
-const badge=$('jsBadge');badge.textContent='JS Aktif';badge.classList.add('ok');
-updateRoundButton();loadHistory();loadSavedNotaName();loadSavedNotaStyleAndLogo();loadSavedPayInfo();renderTopSupporters();loadKeypadTouchStyle();loadKeypadMarimbaState();setupKeypadTouchEffects();
+$('jsBadge').textContent='JS Aktif';$('jsBadge').className='js-badge ok';
+updateRoundButton();renderTopSupporters();loadKeypadMarimbaState();loadKeypadTouchStyle();setupKeypadTouchEffects();loadNotaOrientation();loadSavedNotaName();loadSavedNotaStyleAndLogo();loadSavedPayInfo();loadHistory();
 </script>
 </body>
 </html>
