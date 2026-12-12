@@ -668,7 +668,7 @@ let deferredInstallPrompt=null;
   window.addEventListener('load',()=>{
     if(!isHttp||!('serviceWorker' in navigator))return;
     const swCode=[
-      "const CACHE='gilda-calc-v3';",
+      "const CACHE='gilda-calc-v2';",
       "self.addEventListener('install',e=>{e.waitUntil(caches.open(CACHE).then(c=>c.addAll([self.location.href])).catch(()=>{}));self.skipWaiting();});",
       "self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==CACHE).map(k=>caches.delete(k)))).catch(()=>{}));self.clients.claim();});",
       "self.addEventListener('fetch',e=>{if(e.request.method!=='GET'||!e.request.url.startsWith('http'))return;e.respondWith(fetch(e.request).then(res=>{if(res&&res.ok){const cp=res.clone();caches.open(CACHE).then(c=>c.put(e.request,cp)).catch(()=>{});}return res;}).catch(()=>caches.match(e.request)));});"
@@ -693,22 +693,17 @@ let deferredInstallPrompt=null;
 })();
 
 async function triggerInstallApp(){
+  if(deferredInstallPrompt){
+    deferredInstallPrompt.prompt();
+    const res=await deferredInstallPrompt.userChoice;
+    if(res&&res.outcome==='accepted')deferredInstallPrompt=null;
+    return;
+  }
   const ua=navigator.userAgent||'';
   const isIOS=/iPhone|iPad|iPod/i.test(ua);
   const isAndroid=/Android/i.test(ua);
   const box=$('installGuideBox');
   const steps=$('installGuideSteps');
-
-  if(deferredInstallPrompt&&!isIOS){
-    deferredInstallPrompt.prompt();
-    const res=await deferredInstallPrompt.userChoice;
-    if(res&&res.outcome==='accepted'){
-      deferredInstallPrompt=null;
-      if(box)box.classList.remove('open');
-    }
-    return;
-  }
-
   if(!box||!steps)return;
   if(isIOS){
     steps.innerHTML='1. Ketuk ikon <b>Bagikan / Share (kotak panah ke atas)</b> di bilah bawah Safari.<br>2. Gulir ke bawah lalu pilih <b>"Tambah ke Layar Utama" (Add to Home Screen)</b>.<br>3. Ketuk <b>Tambah</b>. Ikon aplikasi langsung muncul di layar depan iPhone/iPad!';
