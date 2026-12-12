@@ -236,9 +236,19 @@ button{border:0;border-radius:9px;padding:9px 6px;font-size:12px;font-weight:bol
 .unpaid-copy-btn{padding:9px 8px;font-size:11.5px;border-radius:8px;background:#2b1515;color:#ffaba2;border:1px solid rgba(235,107,94,0.6)}
 
 .keypad-box{margin-top:10px;padding:9px;background:#14120c;border:1px solid rgba(var(--accent-rgb),0.4);border-radius:13px}
-.keypad-head{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px;flex-wrap:wrap}
+.keypad-head{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:7px;flex-wrap:wrap}
 .keypad-title{font-size:12.5px;font-weight:bold;color:#d9cca9}
 .keypad-toggle{padding:6px 11px;font-size:11px;border-radius:7px;background:#241e10;color:var(--accent-bright);border:1px solid rgba(var(--accent-rgb),0.65)}
+
+/* Layar Pantau Input Langsung di Atas Keypad */
+.kp-live-screen{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:7px;padding:8px 10px;background:#0c0b08;border:1.5px solid rgba(var(--accent-rgb),0.62);border-radius:10px;box-shadow:inset 0 2px 6px rgba(0,0,0,0.45)}
+.kp-live-left{min-width:0;flex:1}
+.kp-live-tag{font-size:9px;font-weight:bold;letter-spacing:.7px;text-transform:uppercase;color:var(--accent-color);margin-bottom:2px}
+.kp-live-text{font-size:16px;font-weight:bold;color:#fff;white-space:nowrap;overflow-x:auto;scrollbar-width:none;font-variant-numeric:tabular-nums}
+.kp-live-text::-webkit-scrollbar{display:none}
+.kp-live-text.empty{font-size:12.5px;font-weight:normal;color:#7f7660}
+.kp-live-calc-btn{padding:7px 11px;font-size:11.5px;border-radius:8px;background:var(--accent-color);color:#17130a;font-weight:bold;flex-shrink:0}
+
 .last-ans-bar{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:7px;padding:6px 8px;background:#1a160d;border:1px solid rgba(var(--accent-rgb),0.45);border-radius:9px;flex-wrap:wrap}
 .last-ans-label{font-size:11.5px;color:#c9c0aa}
 .last-ans-btn{padding:7px 12px;font-size:12px;border-radius:7px;background:#2a2212;color:var(--accent-bright);border:1px solid rgba(var(--accent-rgb),0.65);overflow:hidden;text-overflow:ellipsis;max-width:100%}
@@ -546,6 +556,16 @@ small.footer-note{display:block;text-align:center;color:#aaa;margin-top:12px;pad
 <span class="keypad-title">Keypad Cepat</span>
 <button id="keypadToggle" class="keypad-toggle" type="button" onclick="toggleKeypad()">Sembunyikan</button>
 </div>
+
+<!-- Layar Pantau Input Langsung Tanpa Perlu Scroll ke Atas -->
+<div class="kp-live-screen" aria-live="polite">
+<div class="kp-live-left">
+<div class="kp-live-tag">⌨️ Layar Ketikan</div>
+<div id="kpLiveText" class="kp-live-text empty">Belum ada angka...</div>
+</div>
+<button type="button" class="kp-live-calc-btn" onclick="doCalc()" title="Hitung & lihat nota">Hitung ↑</button>
+</div>
+
 <div class="last-ans-bar">
 <span class="last-ans-label">Sisipkan hasil terakhir:</span>
 <button id="lastAnsBtn" class="last-ans-btn" type="button" onclick="insertLastResult()" disabled title="Masukkan kembali angka total terakhir ke kolom hitung">-</button>
@@ -622,8 +642,8 @@ GILDA VOICE CALCULATOR • Gratis Digunakan • Bisa di Browser &amp; Layar Depa
    ========================================================= */
 const BROADCAST_CONFIG = {
   active: true,
-  version: '2026-12-update-2',
-  message: 'Tampilan tombol diperbarui, silahkan refresh.'
+  version: '2026-12-update-3',
+  message: 'Layar ketikan langsung di keypad sudah aktif, silahkan refresh.'
 };
 
 (function initBroadcastBar(){
@@ -735,7 +755,7 @@ let deferredInstallPrompt=null;
   window.addEventListener('load',()=>{
     if(!isHttp||!('serviceWorker' in navigator))return;
     const swCode=[
-      "const CACHE='gilda-calc-v4';",
+      "const CACHE='gilda-calc-v5';",
       "self.addEventListener('install',e=>{e.waitUntil(caches.open(CACHE).then(c=>c.addAll([self.location.href])).catch(()=>{}));self.skipWaiting();});",
       "self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==CACHE).map(k=>caches.delete(k)))).catch(()=>{}));self.clients.claim();});",
       "self.addEventListener('fetch',e=>{if(e.request.method!=='GET'||!e.request.url.startsWith('http'))return;e.respondWith(fetch(e.request).then(res=>{if(res&&res.ok){const cp=res.clone();caches.open(CACHE).then(c=>c.put(e.request,cp)).catch(()=>{});}return res;}).catch(()=>caches.match(e.request)));});"
@@ -805,7 +825,7 @@ async function triggerInstallApp(){
 
 /* Referensi Elemen & Konstanta Utama */
 const $ = id => document.getElementById(id);
-const input=$('input'),exprPreview=$('exprPreview'),answer=$('answer'),detail=$('detail');
+const input=$('input'),exprPreview=$('exprPreview'),kpLiveText=$('kpLiveText'),answer=$('answer'),detail=$('detail');
 const totalHeroBox=$('totalHeroBox'),voiceBtn=$('voiceBtn'),invoiceLinesEl=$('invoiceLines');
 const notaNameInput=$('notaNameInput'),unpaidCardBrand=$('unpaidCardBrand');
 const historyList=$('historyList'),roundToggle=$('roundToggle');
@@ -2040,7 +2060,20 @@ function showNotice(msg,ms=2400){
   if(noticeTimer)clearTimeout(noticeTimer);
   if(ms>0)noticeTimer=setTimeout(()=>{if(detail.textContent===msg)detail.textContent='';},ms);
 }
-function updateExprPreview(t){const s=String(t||'').trim();exprPreview.textContent=s?'Input: '+s:'Input: belum ada hitungan';}
+function updateExprPreview(t){
+  const s=String(t||'').trim();
+  exprPreview.textContent=s?'Input: '+s:'Input: belum ada hitungan';
+  if(kpLiveText){
+    if(s){
+      kpLiveText.textContent=s;
+      kpLiveText.classList.remove('empty');
+      kpLiveText.scrollLeft=kpLiveText.scrollWidth;
+    }else{
+      kpLiveText.textContent='Belum ada angka...';
+      kpLiveText.classList.add('empty');
+    }
+  }
+}
 function format(n){return new Intl.NumberFormat('id-ID',{maximumFractionDigits:8}).format(n);}
 function formatPlain(n){
   if(!Number.isFinite(n))return '';
@@ -2463,7 +2496,12 @@ function calculate(rec=true){
   }catch(e){lastRawValue=null;renderInvoiceLinesDom([]);answer.textContent='Belum bisa dihitung';detail.textContent=e.message;return null;}
 }
 async function doCalc(){
-  const f=calculate(true);if(f)await autoCopyResult(f);
+  const f=calculate(true);
+  if(f){
+    const resBox=$('result');
+    if(resBox)resBox.scrollIntoView({behavior:'smooth',block:'nearest'});
+    await autoCopyResult(f);
+  }
 }
 async function copyAnswer(){
   const t=answer.textContent.trim();
