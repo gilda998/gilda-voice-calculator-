@@ -2256,25 +2256,28 @@ function evaluate(expr){
 
   function parseProduct(){
     const first=parseAtom();
-    if(first.isPct)return{val:first.val/100,isTrailingPct:true,mulCount:0,hasNonMul:false,factors:[]};
+    if(first.isPct)return{val:first.val/100,isTrailingPct:true,mulCount:0,hasNonMul:false,factors:[],ops:[]};
     let acc=first.val;
     let mulCount=0;
     let hasNonMul=false;
     const factors=[first.val];
+    const ops=[];
     while(pos<tokens.length&&(tokens[pos]==='*'||tokens[pos]==='/')){
       const op=tokens[pos++];
       const next=parseAtom();
       if(next.isPct){
-        return{val:next.val/100,isTrailingPct:true,pctOp:op,preVal:acc,mulCount,hasNonMul,factors};
+        return{val:next.val/100,isTrailingPct:true,pctOp:op,preVal:acc,mulCount,hasNonMul,factors,ops};
       }
-      if(op==='*'){mulCount++;acc*=next.val;factors.push(next.val);}
+      ops.push(op);
+      factors.push(next.val);
+      if(op==='*'){mulCount++;acc*=next.val;}
       else{
         hasNonMul=true;
         if(next.val===0)throw new Error('Tidak bisa membagi dengan nol.');
         acc/=next.val;
       }
     }
-    return{val:acc,isTrailingPct:false,mulCount,hasNonMul,factors};
+    return{val:acc,isTrailingPct:false,mulCount,hasNonMul,factors,ops};
   }
 
   function parseExpr(){
@@ -2319,6 +2322,29 @@ function evaluate(expr){
       if(last.pctOp==='*')return subtotal*last.val;
       if(last.val===0)throw new Error('Tidak bisa membagi dengan nol.');
       return subtotal/last.val;
+    }
+
+    const shouldGroupAllToTrailingOps=terms.length>1
+      &&pctCount===0
+      &&allEarlierAreSingleNums
+      &&last.ops.length>=1;
+
+    if(shouldGroupAllToTrailingOps){
+      let subtotal=0;
+      for(let i=0;i<terms.length-1;i++){
+        subtotal=(terms[i].op==='+')?(subtotal+terms[i].term.val):(subtotal-terms[i].term.val);
+      }
+      subtotal=(terms[terms.length-1].op==='+')?(subtotal+last.factors[0]):(subtotal-last.factors[0]);
+      for(let j=0;j<last.ops.length;j++){
+        const op=last.ops[j];
+        const f=last.factors[j+1];
+        if(op==='*')subtotal*=f;
+        else{
+          if(f===0)throw new Error('Tidak bisa membagi dengan nol.');
+          subtotal/=f;
+        }
+      }
+      return subtotal;
     }
 
     let total=0;
