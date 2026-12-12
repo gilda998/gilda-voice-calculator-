@@ -58,6 +58,9 @@ h1{font-size:19px;text-align:center;color:var(--accent-color);margin:2px 0 3px}
 .guide-list{margin:0;padding-left:16px}
 .guide-list li{margin-bottom:4px}
 .guide-list li:last-child{margin-bottom:0}
+.guide-sub-list{margin:4px 0 2px;padding-left:15px}
+.guide-sub-list li{margin-bottom:3px}
+.guide-sub-list li:last-child{margin-bottom:0}
 
 .input-wrap{position:relative}
 .js-badge{position:absolute;top:7px;right:8px;font-size:10px;padding:2px 7px;border-radius:6px;background:#3a1d1d;color:#f5a3a3;border:1px solid #7a3838}
@@ -486,7 +489,14 @@ small.footer-note{display:block;text-align:center;color:#aaa;margin-top:12px;pad
 <li><b>Ketik / Keypad:</b> Masukkan angka &amp; diskon (misal <code>50000 + 25000 x 60%</code>), lalu tekan <b>HITUNG</b>. Hasil otomatis tersalin ke clipboard.</li>
 <li><b>✏️ Ganti Nama Item + Chip Saran:</b> Ketuk label <b>Item 1 ✎</b> di kotak Rincian Transaksi, pilih chip, hapus chip dengan <b>×</b>, atau tambah nama baru lewat <b>+ Tambah Nama Baru</b>.</li>
 <li><b>🎤 Suara:</b> Ketuk <b>SUARA</b>, lalu ucapkan hitungan alami seperti <i>"lima puluh ribu tambah sepuluh ribu kali enam puluh persen"</i> atau istilah <i>"goceng tambah cepek"</i>.</li>
-<li><b>Kartu Unpaid, Tandai Lunas &amp; Ekspor .TXT/.CSV:</b> Tandai tagihan jadi <b>PAID</b> langsung dari Kartu Unpaid/Riwayat dan unduh rekap harian dalam format <b>.txt</b> atau <b>.csv</b>.</li>
+<li><b>Kartu Unpaid, Tandai Lunas &amp; Unduh/Cadangkan Data:</b> Tandai tagihan jadi <b>PAID</b> langsung dari Kartu Unpaid/Riwayat, dan gunakan tombol ekspor/cadangan berikut sesuai kebutuhan:
+  <ul class="guide-sub-list">
+    <li><b>⬇ .TXT (Rekap Teks):</b> Mengunduh rekap hitungan harian dalam format teks biasa yang rapi. Cocok dibaca langsung atau ditempel (<i>paste</i>) ke catatan maupun chat rekap.</li>
+    <li><b>⬇ .CSV (Rekap Tabel / Spreadsheet):</b> Mengunduh rekap transaksi dalam format tabel berkolom (Tanggal, Jam, Status, Nama Item, Ekspresi, Total). Enak dibuka di Excel atau Google Sheets untuk rekap/sortir lebih lanjut.</li>
+    <li><b>⬇ Backup JSON (Simpan Cadangan Lengkap):</b> Mengunduh satu file cadangan (<code>.json</code>) berisi seluruh riwayat transaksi, chip saran nama item, nama/tema/stempel nota, logo profil, serta info rekening/e-wallet/QRIS. Simpan file ini sebelum pindah HP, ganti browser, atau bersihkan data browser.</li>
+    <li><b>⬆ Restore JSON (Pulihkan Cadangan):</b> Memilih file cadangan <code>.json</code> yang pernah diunduh untuk mengembalikan semua data dan setelan ke perangkat/browser saat ini tanpa mengetik ulang dari awal.</li>
+  </ul>
+</li>
 </ol>
 </div>
 
@@ -749,6 +759,9 @@ small.footer-note{display:block;text-align:center;color:#aaa;margin-top:12px;pad
 <button class="mini-btn gold" type="button" onclick="exportTodayText()" title="Salin rekap hari ini">Rekap Hari Ini</button>
 <button class="mini-btn" type="button" onclick="downloadTodayFile('txt')" title="Unduh rekap hari ini sebagai file .txt">⬇ .TXT</button>
 <button class="mini-btn" type="button" onclick="downloadTodayFile('csv')" title="Unduh rekap hari ini sebagai file .csv">⬇ .CSV</button>
+<button class="mini-btn gold" type="button" onclick="exportBackupJson()" title="Cadangkan seluruh riwayat, chip, tema & info pembayaran ke file .json">⬇ Backup JSON</button>
+<button class="mini-btn" type="button" onclick="$('restoreJsonInput').click()" title="Pulihkan data dari file cadangan .json">⬆ Restore JSON</button>
+<input id="restoreJsonInput" type="file" accept=".json,application/json" style="display:none" onchange="importBackupJson(event)">
 <button class="mini-btn danger" type="button" onclick="clearHistoryItems()" title="Hapus seluruh riwayat sekaligus">Hapus Semua</button>
 </div>
 </div>
@@ -782,8 +795,8 @@ GILDA VOICE CALCULATOR • Gratis Digunakan • Bisa di Browser &amp; Layar Depa
    ========================================================= */
 const BROADCAST_CONFIG = {
   active: true,
-  version: '2026-12-update-8',
-  message: 'Baru: Tombol + Tambah Nama Baru di chip, Tandai Lunas (PAID), & unduh rekap harian .TXT / .CSV!'
+  version: '2026-12-update-10',
+  message: 'Baru: Penjelasan .TXT, .CSV, Backup JSON & Restore JSON lengkap di Panduan Singkat!'
 };
 
 (function initBroadcastBar(){
@@ -801,7 +814,7 @@ const BROADCAST_CONFIG = {
 function dismissBroadcast(){
   const bar=document.getElementById('broadcastBar');
   if(bar)bar.classList.remove('show');
-  try{localStorage.setItem(dismissedKey='gilda_broadcast_dismissed_v1',BROADCAST_CONFIG.version);}catch(e){}
+  try{localStorage.setItem('gilda_broadcast_dismissed_v1',BROADCAST_CONFIG.version);}catch(e){}
 }
 
 async function forceHardRefresh(){
@@ -895,7 +908,7 @@ let deferredInstallPrompt=null;
   window.addEventListener('load',()=>{
     if(!isHttp||!('serviceWorker' in navigator))return;
     const swCode=[
-      "const CACHE='gilda-calc-v10';",
+      "const CACHE='gilda-calc-v12';",
       "self.addEventListener('install',e=>{e.waitUntil(caches.open(CACHE).then(c=>c.addAll([self.location.href])).catch(()=>{}));self.skipWaiting();});",
       "self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==CACHE).map(k=>caches.delete(k)))).catch(()=>{}));self.clients.claim();});",
       "self.addEventListener('fetch',e=>{if(e.request.method!=='GET'||!e.request.url.startsWith('http'))return;e.respondWith(fetch(e.request).then(res=>{if(res&&res.ok){const cp=res.clone();caches.open(CACHE).then(c=>c.put(e.request,cp)).catch(()=>{});}return res;}).catch(()=>caches.match(e.request)));});"
@@ -1070,6 +1083,134 @@ function renderTopSupporters(){
     row.append(left,amt);
     box.appendChild(row);
   });
+}
+
+/* Backup & Restore JSON Seluruh Data Aplikasi */
+function exportBackupJson(){
+  const payload={
+    app:'GILDA_VOICE_CALCULATOR',
+    backupVersion:1,
+    exportedAt:new Date().toISOString(),
+    roundIndex,
+    notaName:notaNameInput?notaNameInput.value.trim():'',
+    notaStyle,
+    notaLogoDataUrl,
+    savedPayInfo,
+    savedQrisDataUrl,
+    savedItemPresets,
+    hiddenItemPresets,
+    historyItems
+  };
+  const slug=getNotaSlug();
+  const dateStr=getDateKey(Date.now());
+  triggerTextFileDownload(
+    JSON.stringify(payload,null,2),
+    'backup-'+slug+'-'+dateStr+'.json',
+    'application/json'
+  );
+  showNotice('Backup .json diunduh ('+historyItems.length+' riwayat).',3000);
+}
+
+function importBackupJson(ev){
+  const file=ev?.target?.files?.[0];
+  if(!file)return;
+  const reader=new FileReader();
+  reader.onload=()=>{
+    try{
+      const data=JSON.parse(String(reader.result||''));
+      if(!data||typeof data!=='object'||(!Array.isArray(data.historyItems)&&!data.notaStyle&&!data.savedPayInfo)){
+        throw new Error('Format file .json tidak sesuai.');
+      }
+      if(!confirm('Pulihkan data dari file cadangan ini? Data saat ini pada perangkat ini akan ditimpa.'))return;
+
+      if(Array.isArray(data.historyItems)){
+        historyItems=data.historyItems.slice(0,MAX_HISTORY).map(it=>({
+          expr:String(it.expr||''),
+          rawValue:it.rawValue,
+          result:String(it.result||''),
+          paid:!!it.paid,
+          itemNames:(it.itemNames&&typeof it.itemNames==='object')?it.itemNames:{},
+          ts:typeof it.ts==='number'?it.ts:Date.now(),
+          dateKey:it.dateKey||getDateKey(typeof it.ts==='number'?it.ts:Date.now())
+        }));
+        saveHistory();
+      }
+
+      if(Array.isArray(data.hiddenItemPresets)){
+        hiddenItemPresets=data.hiddenItemPresets.map(x=>String(x||'').trim().toLowerCase()).filter(Boolean);
+        try{localStorage.setItem(ITEM_HIDDEN_KEY,JSON.stringify(hiddenItemPresets));}catch(e){}
+      }
+      if(Array.isArray(data.savedItemPresets)){
+        savedItemPresets=data.savedItemPresets.map(x=>String(x||'').trim()).filter(Boolean).slice(0,30);
+        try{localStorage.setItem(ITEM_PRESETS_KEY,JSON.stringify(savedItemPresets));}catch(e){}
+      }
+      loadSavedItemPresets();
+
+      if(typeof data.roundIndex==='number'&&data.roundIndex>=0&&data.roundIndex<ROUND_STEPS.length){
+        roundIndex=data.roundIndex;
+        updateRoundButton();
+      }
+
+      if(typeof data.notaName==='string'){
+        if(notaNameInput)notaNameInput.value=data.notaName;
+        onNotaNameInput();
+      }
+
+      if(data.notaStyle&&Array.isArray(data.notaStyle.rgb)&&data.notaStyle.rgb.length===3){
+        notaStyle={
+          ...notaStyle,
+          ...data.notaStyle,
+          stamp:STAMP_OPTIONS[data.notaStyle.stamp]?data.notaStyle.stamp:'paid',
+          rgb:data.notaStyle.rgb.map(clampByte)
+        };
+        applyNotaStyleToDom();
+        saveNotaStyle();
+      }
+
+      if(typeof data.notaLogoDataUrl==='string'&&data.notaLogoDataUrl.startsWith('data:image/')){
+        try{localStorage.setItem(NOTA_LOGO_KEY,data.notaLogoDataUrl);}catch(e){}
+        applyLogoToDom(data.notaLogoDataUrl);
+      }else if(data.notaLogoDataUrl===''){
+        try{localStorage.removeItem(NOTA_LOGO_KEY);}catch(e){}
+        applyLogoToDom('');
+      }
+
+      if(data.savedPayInfo&&typeof data.savedPayInfo==='object'){
+        savedPayInfo={
+          method:typeof data.savedPayInfo.method==='string'?data.savedPayInfo.method:'DANA',
+          number:typeof data.savedPayInfo.number==='string'?data.savedPayInfo.number:'',
+          holder:typeof data.savedPayInfo.holder==='string'?data.savedPayInfo.holder:'',
+          extra:typeof data.savedPayInfo.extra==='string'?data.savedPayInfo.extra:''
+        };
+        if(payMethodInput)payMethodInput.value=savedPayInfo.method;
+        if(payNumberInput)payNumberInput.value=savedPayInfo.number;
+        if(payHolderInput)payHolderInput.value=savedPayInfo.holder;
+        if(payExtraInput)payExtraInput.value=savedPayInfo.extra;
+        syncPayMethodPills();
+        savePayInfoStorage();
+      }
+
+      if(typeof data.savedQrisDataUrl==='string'&&data.savedQrisDataUrl.startsWith('data:image/')){
+        try{localStorage.setItem(UNPAID_QRIS_KEY,data.savedQrisDataUrl);}catch(e){}
+        applyQrisDataUrl(data.savedQrisDataUrl);
+      }else if(data.savedQrisDataUrl===''){
+        try{localStorage.removeItem(UNPAID_QRIS_KEY);}catch(e){}
+        applyQrisDataUrl('');
+      }else{
+        syncUnpaidPayPreview();
+      }
+
+      if(historyItems.length){
+        syncLastResultButton(getItemDisplayValue(historyItems[0]));
+      }
+      renderHistory();
+      showNotice('✅ Data berhasil dipulihkan dari file .json!',3500);
+    }catch(err){
+      showNotice('Gagal restore: '+(err&&err.message?err.message:'file tidak valid'),4000);
+    }
+  };
+  reader.readAsText(file);
+  ev.target.value='';
 }
 
 /* Chip Saran Nama Item Otomatis + Tambah Nama Baru + Hapus Chip Tidak Terpakai */
