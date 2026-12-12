@@ -1028,8 +1028,8 @@ GILDA VOICE CALCULATOR • Gratis Digunakan • Bisa di Browser &amp; Layar Depa
    ========================================================= */
 const BROADCAST_CONFIG = {
   active: true,
-  version: '2026-12-update-34',
-  message: 'Update tema baru sudah rilis Silakan refresh dulu atau buka ulang aplikasinya biar langsung kebaca versi barunya ya.'
+  version: '2026-12-update-35',
+  message: 'Suara piano keypad di-update lebih jernih & hangat. Silakan refresh atau buka ulang aplikasinya ya.'
 };
 
 (function initBroadcastBar(){
@@ -1141,7 +1141,7 @@ let deferredInstallPrompt=null;
   window.addEventListener('load',()=>{
     if(!isHttp||!('serviceWorker' in navigator))return;
     const swCode=[
-      "const CACHE='gilda-calc-v34';",
+      "const CACHE='gilda-calc-v35';",
       "self.addEventListener('install',e=>{e.waitUntil(caches.open(CACHE).then(c=>c.addAll([self.location.href])).catch(()=>{}));self.skipWaiting();});",
       "self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==CACHE).map(k=>caches.delete(k)))).catch(()=>{}));self.clients.claim();});",
       "self.addEventListener('fetch',e=>{if(e.request.method!=='GET'||!e.request.url.startsWith('http'))return;e.respondWith(fetch(e.request).then(res=>{if(res&&res.ok){const cp=res.clone();caches.open(CACHE).then(c=>c.put(e.request,cp)).catch(()=>{});}return res;}).catch(()=>caches.match(e.request)));});"
@@ -1242,91 +1242,138 @@ let activeUnpaidItem=null;
 let activeRecognition=null;
 
 /* =========================================================
-   MESIN SUARA PIANO C MAYOR (1=C5 s/d 7=B5) PADA KEYPAD
+   MESIN SUARA PIANO AKUSTIK C MAYOR (1=Do s/d 7=Si)
    ========================================================= */
 const PIANO_C_MAJOR_FREQS = {
-  '1': 523.25,
-  '2': 587.33,
-  '3': 659.25,
-  '4': 698.46,
-  '5': 783.99,
-  '6': 880.00,
-  '7': 987.77,
-  '8': 1046.50,
-  '9': 1174.66,
-  '0': 493.88
+  '1': 523.25, // C5 (Do)
+  '2': 587.33, // D5 (Re)
+  '3': 659.25, // E5 (Mi)
+  '4': 698.46, // F5 (Fa)
+  '5': 783.99, // G5 (Sol)
+  '6': 880.00, // A5 (La)
+  '7': 987.77, // B5 (Si)
+  '8': 1046.50, // C6 (Do tinggi)
+  '9': 1174.66, // D6 (Re tinggi)
+  '0': 493.88   // B4 (Si rendah)
 };
 
 let kpMarimbaEnabled = false;
 let marimbaAudioCtx = null;
+let pianoWarmBus = null;
 
 function getMarimbaAudioContext(){
   const AC = window.AudioContext || window.webkitAudioContext;
   if(!AC) return null;
-  if(!marimbaAudioCtx) marimbaAudioCtx = new AC();
+  if(!marimbaAudioCtx){
+    marimbaAudioCtx = new AC();
+  }
+  if(!pianoWarmBus && marimbaAudioCtx){
+    const lowShelf = marimbaAudioCtx.createBiquadFilter();
+    lowShelf.type = 'lowshelf';
+    lowShelf.frequency.setValueAtTime(220, marimbaAudioCtx.currentTime);
+    lowShelf.gain.setValueAtTime(2.5, marimbaAudioCtx.currentTime);
+
+    const highShelf = marimbaAudioCtx.createBiquadFilter();
+    highShelf.type = 'highshelf';
+    highShelf.frequency.setValueAtTime(3400, marimbaAudioCtx.currentTime);
+    highShelf.gain.setValueAtTime(-2.0, marimbaAudioCtx.currentTime);
+
+    const comp = marimbaAudioCtx.createDynamicsCompressor();
+    comp.threshold.setValueAtTime(-16, marimbaAudioCtx.currentTime);
+    comp.knee.setValueAtTime(18, marimbaAudioCtx.currentTime);
+    comp.ratio.setValueAtTime(3.5, marimbaAudioCtx.currentTime);
+    comp.attack.setValueAtTime(0.004, marimbaAudioCtx.currentTime);
+    comp.release.setValueAtTime(0.18, marimbaAudioCtx.currentTime);
+
+    lowShelf.connect(highShelf);
+    highShelf.connect(comp);
+    comp.connect(marimbaAudioCtx.destination);
+    pianoWarmBus = lowShelf;
+  }
   if(marimbaAudioCtx.state === 'suspended'){
     marimbaAudioCtx.resume().catch(()=>{});
   }
   return marimbaAudioCtx;
 }
 
-function playPianoKeyNote(freq, duration=0.58, peakGain=0.22, forcePlay=false){
+function playPianoKeyNote(freq, duration=0.82, peakGain=0.25, forcePlay=false){
   if(!kpMarimbaEnabled && !forcePlay) return;
   const ctx = getMarimbaAudioContext();
-  if(!ctx) return;
+  if(!ctx || !pianoWarmBus) return;
   const now = ctx.currentTime;
+  const detuneSemis = (Math.random() - 0.5) * 0.03;
+  const pitchScale = Math.pow(2, detuneSemis / 12);
+  const f0 = freq * pitchScale;
 
-  const master = ctx.createGain();
-  master.gain.setValueAtTime(0.0001, now);
-  master.gain.linearRampToValueAtTime(peakGain, now + 0.007);
-  master.gain.exponentialRampToValueAtTime(peakGain * 0.42, now + 0.14);
-  master.gain.exponentialRampToValueAtTime(0.0001, now + duration);
-  master.connect(ctx.destination);
+  // Low-pass filter mengikuti ketukan palu piano: cerah saat ditekan, lalu hangat meredup
+  const toneFilter = ctx.createBiquadFilter();
+  toneFilter.type = 'lowpass';
+  toneFilter.Q.setValueAtTime(0.75, now);
+  const openCutoff = Math.min(6200, Math.max(1500, f0 * 5.2));
+  const restCutoff = Math.min(2400, Math.max(620, f0 * 1.9));
+  toneFilter.frequency.setValueAtTime(restCutoff * 0.6, now);
+  toneFilter.frequency.exponentialRampToValueAtTime(openCutoff, now + 0.012);
+  toneFilter.frequency.exponentialRampToValueAtTime(restCutoff, now + Math.min(0.45, duration * 0.6));
+  toneFilter.connect(pianoWarmBus);
 
-  const osc1 = ctx.createOscillator();
-  osc1.type = 'triangle';
-  osc1.frequency.setValueAtTime(freq, now);
-  const g1 = ctx.createGain();
-  g1.gain.setValueAtTime(0.72, now);
-  osc1.connect(g1);
-  g1.connect(master);
+  const env = ctx.createGain();
+  env.gain.setValueAtTime(0.0001, now);
+  env.gain.linearRampToValueAtTime(peakGain, now + 0.008);
+  env.gain.exponentialRampToValueAtTime(peakGain * 0.68, now + 0.075);
+  env.gain.exponentialRampToValueAtTime(peakGain * 0.28, now + duration * 0.52);
+  env.gain.exponentialRampToValueAtTime(0.0001, now + duration);
+  env.connect(toneFilter);
 
-  const osc2 = ctx.createOscillator();
-  osc2.type = 'sine';
-  osc2.frequency.setValueAtTime(freq, now);
-  const g2 = ctx.createGain();
-  g2.gain.setValueAtTime(0.55, now);
-  osc2.connect(g2);
-  g2.connect(master);
+  // Fundamental body (sine + triangle lembut)
+  const oscFund = ctx.createOscillator();
+  oscFund.type = 'sine';
+  oscFund.frequency.setValueAtTime(f0, now);
+  const gFund = ctx.createGain();
+  gFund.gain.setValueAtTime(0.85, now);
+  oscFund.connect(gFund);
+  gFund.connect(env);
 
-  const osc3 = ctx.createOscillator();
-  osc3.type = 'sine';
-  osc3.frequency.setValueAtTime(freq * 2, now);
-  const g3 = ctx.createGain();
-  g3.gain.setValueAtTime(0.24, now);
-  g3.gain.exponentialRampToValueAtTime(0.0001, now + duration * 0.65);
-  osc3.connect(g3);
-  g3.connect(master);
+  const oscBody = ctx.createOscillator();
+  oscBody.type = 'triangle';
+  oscBody.frequency.setValueAtTime(f0, now);
+  const gBody = ctx.createGain();
+  gBody.gain.setValueAtTime(0.45, now);
+  gBody.gain.exponentialRampToValueAtTime(0.18, now + duration * 0.6);
+  oscBody.connect(gBody);
+  gBody.connect(env);
 
-  const osc4 = ctx.createOscillator();
-  osc4.type = 'sine';
-  osc4.frequency.setValueAtTime(freq * 3, now);
-  const g4 = ctx.createGain();
-  g4.gain.setValueAtTime(0.11, now);
-  g4.gain.exponentialRampToValueAtTime(0.0001, now + 0.085);
-  osc4.connect(g4);
-  g4.connect(master);
+  // Harmonic ke-2 (oktaf hangat, meluruh lebih cepat dari nada dasar)
+  const oscOct = ctx.createOscillator();
+  oscOct.type = 'sine';
+  oscOct.frequency.setValueAtTime(f0 * 2, now);
+  const gOct = ctx.createGain();
+  gOct.gain.setValueAtTime(0.0001, now);
+  gOct.gain.linearRampToValueAtTime(0.24, now + 0.009);
+  gOct.gain.exponentialRampToValueAtTime(0.0001, now + Math.min(0.55, duration * 0.65));
+  oscOct.connect(gOct);
+  gOct.connect(env);
 
-  osc1.start(now);
-  osc2.start(now);
-  osc3.start(now);
-  osc4.start(now);
+  // Harmonic ke-3 (kejelasan artikulasi piano di awal ketukan)
+  const oscFifth = ctx.createOscillator();
+  oscFifth.type = 'sine';
+  oscFifth.frequency.setValueAtTime(f0 * 3, now);
+  const gFifth = ctx.createGain();
+  gFifth.gain.setValueAtTime(0.0001, now);
+  gFifth.gain.linearRampToValueAtTime(0.09, now + 0.005);
+  gFifth.gain.exponentialRampToValueAtTime(0.0001, now + 0.14);
+  oscFifth.connect(gFifth);
+  gFifth.connect(env);
 
-  const stopAt = now + duration + 0.03;
-  osc1.stop(stopAt);
-  osc2.stop(stopAt);
-  osc3.stop(stopAt);
-  osc4.stop(now + 0.1);
+  const stopAt = now + duration + 0.04;
+  oscFund.start(now);
+  oscBody.start(now);
+  oscOct.start(now);
+  oscFifth.start(now);
+
+  oscFund.stop(stopAt);
+  oscBody.stop(stopAt);
+  oscOct.stop(now + Math.min(0.6, duration * 0.72));
+  oscFifth.stop(now + 0.16);
 }
 
 function playMarimbaActionTone(actionStr){
@@ -1334,17 +1381,17 @@ function playMarimbaActionTone(actionStr){
   const act = String(actionStr || '');
   const m = act.match(/kpIns\('([0-9])'\)/);
   if(m && PIANO_C_MAJOR_FREQS[m[1]]){
-    playPianoKeyNote(PIANO_C_MAJOR_FREQS[m[1]], 0.58, 0.22);
+    playPianoKeyNote(PIANO_C_MAJOR_FREQS[m[1]], 0.84, 0.25);
     return;
   }
-  if(act.includes('000')) playPianoKeyNote(1046.50, 0.34, 0.13);
-  else if(act.includes('00')) playPianoKeyNote(987.77, 0.30, 0.13);
-  else if(act.includes(',')) playPianoKeyNote(659.25, 0.26, 0.11);
-  else if(act.includes('kpOp')) playPianoKeyNote(783.99, 0.26, 0.11);
-  else if(act.includes('kpPkg')) playPianoKeyNote(880.00, 0.32, 0.13);
-  else if(act.includes('doCalc')) playPianoKeyNote(1046.50, 0.45, 0.15);
-  else if(act.includes('kpBack')) playPianoKeyNote(493.88, 0.20, 0.10);
-  else if(act.includes('clearAll')) playPianoKeyNote(440.00, 0.22, 0.10);
+  if(act.includes('000')) playPianoKeyNote(1046.50, 0.56, 0.15);
+  else if(act.includes('00')) playPianoKeyNote(987.77, 0.50, 0.15);
+  else if(act.includes(',')) playPianoKeyNote(659.25, 0.44, 0.13);
+  else if(act.includes('kpOp')) playPianoKeyNote(783.99, 0.46, 0.13);
+  else if(act.includes('kpPkg')) playPianoKeyNote(880.00, 0.56, 0.15);
+  else if(act.includes('doCalc')) playPianoKeyNote(1046.50, 0.72, 0.18);
+  else if(act.includes('kpBack')) playPianoKeyNote(493.88, 0.34, 0.12);
+  else if(act.includes('clearAll')) playPianoKeyNote(440.00, 0.38, 0.12);
 }
 
 function syncKeypadMarimbaButton(){
@@ -1361,7 +1408,7 @@ function setKeypadMarimbaEnabled(enabled, showToast=false){
   syncKeypadMarimbaButton();
   if(kpMarimbaEnabled){
     getMarimbaAudioContext();
-    playPianoKeyNote(783.99, 0.42, 0.18, true);
+    playPianoKeyNote(783.99, 0.68, 0.21, true);
     if(showToast) showNotice('Suara Piano C Mayor (1=Do s/d 7=Si): ON.', 2000);
   }else if(showToast){
     showNotice('Suara Piano keypad: OFF.', 1800);
@@ -4085,20 +4132,33 @@ function startVoice(){
       }
     }
   };
-  try{r.start();}catch(e){activeRecognition=null;}
+  try{r.start();}catch(e){activeRecognition=null;if(voiceBtn)voiceBtn.classList.remove('listening');showNotice('Izin mikrofon ditolak/belum aktif.',3000);}
 }
 
-input.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();doCalc();}});
-const badge=$('jsBadge');if(badge){badge.textContent='JS Aktif';badge.classList.add('ok');}
+input.addEventListener('keydown',e=>{
+  if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();doCalc();}
+});
+
+const b=$('jsBadge');
+b.textContent='JS Aktif';
+b.className='js-badge ok';
 updateRoundButton();
+loadKeypadMarimbaState();
+loadKeypadTouchStyle();
+setupKeypadTouchEffects();
 loadSavedNotaName();
 loadSavedNotaStyleAndLogo();
 loadSavedPayInfo();
-loadHistory();
 renderTopSupporters();
-loadKeypadTouchStyle();
-loadKeypadMarimbaState();
-setupKeypadTouchEffects();
+loadHistory();
+updateExprPreview(input.value);
+if(historyItems.length&&historyItems[0].expr){
+  const latest=historyItems[0];
+  lastRawExpr=latest.expr;
+  lastRawValue=typeof latest.rawValue==='number'&&Number.isFinite(latest.rawValue)?latest.rawValue:null;
+  customItemNames=(latest.itemNames&&typeof latest.itemNames==='object')?{...latest.itemNames}:{};
+  renderInvoiceLinesDom(buildItemizedLines(lastRawExpr,customItemNames));
+}
 </script>
 </body>
 </html>
