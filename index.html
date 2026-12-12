@@ -1011,8 +1011,8 @@ GILDA VOICE CALCULATOR • Gratis Digunakan • Bisa di Browser &amp; Layar Depa
 <script>
 const BROADCAST_CONFIG = {
   active: true,
-  version: '2026-12-update-37',
-  message: 'Watermark foto profil transparan di latar nota telah ditambahkan (bisa upload, ON/OFF, atau hapus). Silakan refresh.'
+  version: '2026-12-update-38',
+  message: 'Tombol C sudah diperbaiki agar layar tidak melompat ke atas saat reset, sementara tombol = tetap naik otomatis ke rincian nota.'
 };
 
 (function initBroadcastBar(){
@@ -1123,7 +1123,7 @@ let deferredInstallPrompt=null;
   window.addEventListener('load',()=>{
     if(!isHttp||!('serviceWorker' in navigator))return;
     const swCode=[
-      "const CACHE='gilda-calc-v37';",
+      "const CACHE='gilda-calc-v38';",
       "self.addEventListener('install',e=>{e.waitUntil(caches.open(CACHE).then(c=>c.addAll([self.location.href])).catch(()=>{}));self.skipWaiting();});",
       "self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==CACHE).map(k=>caches.delete(k)))).catch(()=>{}));self.clients.claim();});",
       "self.addEventListener('fetch',e=>{if(e.request.method!=='GET'||!e.request.url.startsWith('http'))return;e.respondWith(fetch(e.request).then(res=>{if(res&&res.ok){const cp=res.clone();caches.open(CACHE).then(c=>c.put(e.request,cp)).catch(()=>{});}return res;}).catch(()=>caches.match(e.request)));});"
@@ -4132,7 +4132,6 @@ function clearAll(){
   answer.textContent='Hasil muncul di sini';detail.textContent='';
   updateExprPreview('');
   closeUnpaidCard();
-  input.focus();
 }
 function clearHistoryItems(){
   if(!historyItems.length){showNotice('Riwayat sudah kosong.');return;}
@@ -4154,54 +4153,38 @@ function startVoice(){
   showNotice('Silakan ucapkan angka & hitungan...',0);
 
   let latestTranscript='';
-  let handledFinal=false;
-  const finishVoiceUI=()=>{
-    if(activeRecognition===rec)activeRecognition=null;
+  rec.onresult=e=>{
+    let full='';
+    for(let i=0;i<e.results.length;i++)full+=e.results[i][0].transcript;
+    latestTranscript=full.trim();
+    if(latestTranscript){
+      input.value=latestTranscript;
+      updateExprPreview(latestTranscript);
+    }
+  };
+  rec.onerror=e=>{
+    const msg=e.error==='not-allowed'?'Izin mikrofon ditolak browser.':(e.error==='no-speech'?'Tidak ada suara terdeteksi.':'Gagal mengenali suara ('+e.error+').');
+    showNotice(msg,3500);
+  };
+  rec.onend=()=>{
+    activeRecognition=null;
     voiceBtn.classList.remove('listening');
     voiceBtn.querySelector('.btn-main').textContent='🎤 SUARA';
     voiceBtn.querySelector('.btn-sub').textContent='Bicara';
+    if(latestTranscript)doCalc();
   };
-  const applyVoiceTranscript=async rawTxt=>{
-    if(handledFinal)return;
-    const clean=String(rawTxt||'').trim();
-    if(!clean)return;
-    handledFinal=true;
-    placeInputAtStartLeft(clean);
-    const f=calculate(true);
-    if(f)await autoCopyResult(f,'Suara');
-  };
-  rec.onresult=e=>{
-    let interim='';
-    for(let i=e.resultIndex;i<e.results.length;i++){
-      const tr=e.results[i][0].transcript;
-      if(e.results[i].isFinal){latestTranscript=tr;applyVoiceTranscript(tr);}
-      else interim+=tr;
-    }
-    if(!handledFinal){
-      const preview=(interim||latestTranscript).trim();
-      if(preview){latestTranscript=preview;placeInputAtStartLeft(preview);}
-    }
-  };
-  rec.onerror=e=>{finishVoiceUI();if(e.error!=='aborted')showNotice('Mikrofon: '+e.error,3500);};
-  rec.onend=()=>{finishVoiceUI();if(!handledFinal&&latestTranscript.trim())applyVoiceTranscript(latestTranscript);};
-  try{rec.start();}catch(e){finishVoiceUI();showNotice('Gagal membuka mikrofon.',3500);}
+  try{rec.start();}catch(err){
+    activeRecognition=null;
+    voiceBtn.classList.remove('listening');
+    voiceBtn.querySelector('.btn-main').textContent='🎤 SUARA';
+    voiceBtn.querySelector('.btn-sub').textContent='Bicara';
+    showNotice('Mikrofon tidak dapat dimulai.',3000);
+  }
 }
 
-input.addEventListener('keydown',e=>{
-  if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();doCalc();}
-});
-
-const b=$('jsBadge');
-if(b){b.textContent='JS Aktif';b.className='js-badge ok';}
-loadSavedNotaName();
-loadSavedNotaStyleAndLogo();
-loadKeypadTouchStyle();
-loadKeypadMarimbaState();
-setupKeypadTouchEffects();
-loadSavedPayInfo();
-updateRoundButton();
-renderTopSupporters();
-loadHistory();
+input.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();doCalc();}});
+const badge=$('jsBadge');badge.textContent='JS Aktif';badge.classList.add('ok');
+updateRoundButton();loadHistory();loadSavedNotaName();loadSavedNotaStyleAndLogo();loadSavedPayInfo();renderTopSupporters();loadKeypadTouchStyle();loadKeypadMarimbaState();setupKeypadTouchEffects();
 </script>
 </body>
 </html>
