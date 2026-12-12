@@ -23,6 +23,7 @@
   --nota-muted: #bfb59c;
 }
 *{box-sizing:border-box}
+html,body,main{overflow-anchor:none}
 body{margin:0;background:#101010;color:#f6f0df;font-family:Arial,sans-serif;padding:max(10px,env(safe-area-inset-top)) 10px max(14px,env(safe-area-inset-bottom))}
 main{max-width:520px;margin:4px auto;background:#1b1b1b;border:1px solid rgba(var(--accent-rgb),0.72);border-radius:16px;padding:13px}
 h1{font-size:19px;text-align:center;color:var(--accent-color);margin:2px 0 3px}
@@ -66,7 +67,7 @@ h1{font-size:19px;text-align:center;color:var(--accent-color);margin:2px 0 3px}
 .js-badge{position:absolute;top:7px;right:8px;font-size:10px;padding:2px 7px;border-radius:6px;background:#3a1d1d;color:#f5a3a3;border:1px solid #7a3838}
 .js-badge.ok{background:#1b3320;color:#8ee6a1;border-color:#357a44}
 textarea{width:100%;min-height:68px;background:#0e0e0e;color:#fff;border:1px solid rgba(var(--accent-rgb),0.65);border-radius:11px;padding:10px 76px 10px 11px;font-size:15.5px;line-height:1.4;resize:vertical;text-align:left}
-button{border:0;border-radius:9px;padding:9px 6px;font-size:12px;font-weight:bold;cursor:pointer;white-space:nowrap;touch-action:manipulation}
+button{border:0;border-radius:9px;padding:9px 6px;font-size:12px;font-weight:bold;cursor:pointer;white-space:nowrap;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 
 /* Tombol Aksi Utama (4 Kolom) */
 .actions{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:7px}
@@ -285,13 +286,13 @@ button{border:0;border-radius:9px;padding:9px 6px;font-size:12px;font-weight:bol
 .share-mini-btn.unpaid-trigger{background:#2a1414;color:#f7a299;border:1px solid rgba(235,107,94,0.7)}
 .share-mini-btn.active{background:var(--accent-color);color:#17130a}
 
-/* Panel Kustom Stempel, Tema, Warna RGB/CMYK & Logo */
+/* Panel Kustom Stempel, Tema, Efek Keypad, Warna RGB/CMYK & Logo */
 .nota-custom-panel{display:none;position:relative;z-index:3;margin-top:8px;padding:8px 9px;background:var(--nota-surface);border:1px solid rgba(var(--accent-rgb),0.45);border-radius:9px;text-align:left}
 .nota-custom-panel.open{display:block}
 .custom-sec-label{font-size:10px;color:var(--nota-muted);margin-bottom:4px;font-weight:bold}
 .theme-pills{display:flex;gap:5px;flex-wrap:wrap;margin-bottom:7px}
-.theme-pill,.stamp-pill{padding:5px 9px;font-size:11px;border-radius:999px;background:#120f09;color:#d9cca9;border:1px solid rgba(var(--accent-rgb),0.45)}
-.theme-pill.active,.stamp-pill.active{background:var(--accent-color);color:#17130a}
+.theme-pill,.stamp-pill,.touch-pill{padding:5px 9px;font-size:11px;border-radius:999px;background:#120f09;color:#d9cca9;border:1px solid rgba(var(--accent-rgb),0.45)}
+.theme-pill.active,.stamp-pill.active,.touch-pill.active{background:var(--accent-color);color:#17130a}
 .color-mode-row{display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:6px;flex-wrap:wrap}
 .mode-switch{display:flex;gap:4px}
 .mode-btn{padding:5px 9px;font-size:11px;border-radius:6px;background:#120f09;color:#d9cca9;border:1px solid rgba(var(--accent-rgb),0.4)}
@@ -367,7 +368,7 @@ button{border:0;border-radius:9px;padding:9px 6px;font-size:12px;font-weight:bol
 .unpaid-share-btn{padding:9px 8px;font-size:11.5px;border-radius:8px;background:#d9534f;color:#fff;font-weight:bold}
 .unpaid-copy-btn{padding:9px 8px;font-size:11.5px;border-radius:8px;background:#2b1515;color:#ffaba2;border:1px solid rgba(235,107,94,0.6)}
 
-.keypad-box{margin-top:10px;padding:9px;background:#14120c;border:1px solid rgba(var(--accent-rgb),0.4);border-radius:13px}
+.keypad-box{margin-top:10px;padding:9px;background:#14120c;border:1px solid rgba(var(--accent-rgb),0.4);border-radius:13px;touch-action:manipulation;overscroll-behavior:contain}
 .keypad-head{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:7px;flex-wrap:wrap}
 .keypad-title{font-size:12.5px;font-weight:bold;color:#d9cca9}
 .keypad-toggle{padding:6px 11px;font-size:11px;border-radius:7px;background:#241e10;color:var(--accent-bright);border:1px solid rgba(var(--accent-rgb),0.65)}
@@ -385,16 +386,131 @@ button{border:0;border-radius:9px;padding:9px 6px;font-size:12px;font-weight:bol
 .last-ans-label{font-size:11.5px;color:#c9c0aa}
 .last-ans-btn{padding:7px 12px;font-size:12px;border-radius:7px;background:#2a2212;color:var(--accent-bright);border:1px solid rgba(var(--accent-rgb),0.65);overflow:hidden;text-overflow:ellipsis;max-width:100%}
 .last-ans-btn:disabled{opacity:.45;cursor:default}
-.keypad-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+
+/* Keypad + Efek Sentuhan Combo Mode + Anti-Scroll */
+.keypad-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;touch-action:manipulation;overscroll-behavior:contain}
 .keypad-grid.hidden{display:none}
-.kp-btn{min-height:44px;padding:8px 4px;font-size:16px;border-radius:9px;background:#222;color:#f6f0df;border:1px solid #3d3420;display:flex;align-items:center;justify-content:center}
-.kp-btn:active{transform:scale(.97);background:#332b19}
+.kp-btn{
+  position:relative;
+  overflow:hidden;
+  min-height:46px;
+  padding:8px 4px;
+  font-size:16px;
+  border-radius:12px;
+  background:#222;
+  color:#f6f0df;
+  border:1px solid #3d3420;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  user-select:none;
+  touch-action:manipulation;
+  transition:transform .14s cubic-bezier(.22,1,.36,1),background-color .22s ease,box-shadow .26s ease,color .18s ease,border-color .2s ease;
+}
+.kp-btn > *{position:relative;z-index:2;pointer-events:none}
 .kp-btn.clr{background:#2a2314;color:var(--accent-bright);border:1px solid rgba(var(--accent-rgb),0.65)}
 .kp-btn.op{background:#24331b;color:#a8e688;border:1px solid #44692d;font-size:17px}
 .kp-btn.del{background:#331d1d;color:#f5b8b8;border:1px solid #6e3535;font-size:16px}
-.kp-btn.pkg{min-height:46px;padding:6px 4px;font-size:12px;background:#1e1c16;color:var(--accent-color);border:1px solid rgba(var(--accent-rgb),0.5);border-radius:9px;flex-direction:column;gap:2px;line-height:1.15}
+.kp-btn.pkg{min-height:48px;padding:6px 4px;font-size:12px;background:#1e1c16;color:var(--accent-color);border:1px solid rgba(var(--accent-rgb),0.5);border-radius:12px;flex-direction:column;gap:2px;line-height:1.15}
 .kp-btn.pkg small{font-size:10px;color:var(--nota-muted);margin:0;padding:0}
 .kp-btn.eq{background:#29467a;color:#dceaff;border:1px solid #4872bd;font-size:17px}
+
+/* 1. Gaya Default: OneUI White Glow (Samsung OneUI 8.5) */
+.keypad-grid.touch-oneui .kp-btn.kp-pressed{
+  background:radial-gradient(circle at center,#ffffff 12%,#eef5ff 58%,#cfe1ff 100%) !important;
+  color:#111318 !important;
+  border-color:#ffffff !important;
+  box-shadow:0 0 18px 4px rgba(255,255,255,0.85),0 0 34px 8px rgba(215,232,255,0.45) !important;
+  transform:scale(.95);
+  z-index:4;
+}
+.keypad-grid.touch-oneui .kp-btn.kp-pressed small{color:#2a2f3a !important}
+.keypad-grid.touch-oneui .kp-btn.kp-glow-fade{
+  animation:oneUiGlowFade .42s cubic-bezier(.22,1,.36,1) forwards;
+}
+@keyframes oneUiGlowFade{
+  0%{
+    background:radial-gradient(circle at center,#ffffff 10%,#e6f0ff 60%,rgba(255,255,255,0.55) 100%);
+    color:#111318;
+    border-color:#ffffff;
+    box-shadow:0 0 16px 3px rgba(255,255,255,0.75),0 0 28px 6px rgba(215,232,255,0.35);
+    transform:scale(.96);
+  }
+  100%{
+    box-shadow:0 0 0 0 rgba(255,255,255,0);
+    transform:scale(1);
+  }
+}
+
+/* 2. Gaya Luxury Theme Bloom (Pendaran Cahaya Warna Tema) */
+.keypad-grid.touch-bloom .kp-btn.kp-pressed{
+  background:radial-gradient(circle at center,var(--accent-bright) 15%,var(--accent-color) 75%) !important;
+  color:#141008 !important;
+  border-color:var(--accent-bright) !important;
+  box-shadow:0 0 18px 4px rgba(var(--accent-rgb),0.85),0 0 32px 8px rgba(var(--accent-rgb),0.4) !important;
+  transform:scale(.95);
+  z-index:4;
+}
+.keypad-grid.touch-bloom .kp-btn.kp-pressed small{color:#241c0d !important}
+.keypad-grid.touch-bloom .kp-btn.kp-glow-fade{
+  animation:bloomGlowFade .42s cubic-bezier(.22,1,.36,1) forwards;
+}
+@keyframes bloomGlowFade{
+  0%{
+    background:radial-gradient(circle at center,var(--accent-bright) 10%,rgba(var(--accent-rgb),0.7) 80%);
+    color:#141008;
+    border-color:var(--accent-bright);
+    box-shadow:0 0 16px 3px rgba(var(--accent-rgb),0.72);
+    transform:scale(.96);
+  }
+  100%{
+    box-shadow:0 0 0 0 rgba(var(--accent-rgb),0);
+    transform:scale(1);
+  }
+}
+
+/* 3. Gaya Ripple Water Wave (Gelombang Riak Air dari Titik Sentuh) */
+.keypad-grid.touch-ripple .kp-btn.kp-pressed{
+  transform:scale(.96);
+  border-color:rgba(var(--accent-rgb),0.85);
+}
+.kp-ripple-wave{
+  position:absolute;
+  border-radius:50%;
+  pointer-events:none;
+  z-index:1;
+  background:radial-gradient(circle,rgba(255,255,255,0.75) 0%,rgba(var(--accent-rgb),0.55) 55%,rgba(var(--accent-rgb),0) 75%);
+  transform:scale(0);
+  animation:kpRippleAnim .52s cubic-bezier(.2,0,.2,1) forwards;
+}
+@keyframes kpRippleAnim{
+  0%{transform:scale(0);opacity:.95}
+  100%{transform:scale(2.5);opacity:0}
+}
+
+/* 4. Gaya 3D Tactile Press + Border Flash */
+.keypad-grid.touch-tactile .kp-btn{
+  box-shadow:0 3px 0 rgba(0,0,0,0.55);
+}
+.keypad-grid.touch-tactile .kp-btn.kp-pressed{
+  transform:translateY(2px) scale(.95);
+  border-color:var(--accent-bright) !important;
+  box-shadow:0 0 0 1.5px var(--accent-bright),inset 0 0 12px rgba(var(--accent-rgb),0.45) !important;
+}
+.keypad-grid.touch-tactile .kp-btn.kp-glow-fade{
+  animation:tactileFlash .34s ease-out forwards;
+}
+@keyframes tactileFlash{
+  0%{
+    border-color:var(--accent-bright);
+    box-shadow:0 0 12px 1px rgba(var(--accent-rgb),0.65),inset 0 0 10px rgba(var(--accent-rgb),0.35);
+    transform:scale(.97);
+  }
+  100%{
+    box-shadow:0 3px 0 rgba(0,0,0,0.55);
+    transform:scale(1);
+  }
+}
 
 .history-box{margin-top:12px;padding-top:10px;border-top:1px solid #382e18}
 .history-header{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:7px;flex-wrap:wrap}
@@ -486,7 +602,7 @@ small.footer-note{display:block;text-align:center;color:#aaa;margin-top:12px;pad
 <div class="guide-panel-title">Cara Cepat Menggunakan Kalkulator:</div>
 <ol class="guide-list">
 <li><b>Pasang ke Layar HP / PC:</b> Ketuk tombol <b>📲 Pasang ke Layar Depan</b> agar tampil penuh seperti aplikasi native dan tetap bisa dibuka dari browser kapan saja.</li>
-<li><b>Ketik / Keypad:</b> Masukkan angka &amp; diskon (misal <code>50000 + 25000 x 60%</code>), lalu tekan <b>HITUNG</b>. Hasil otomatis tersalin ke clipboard.</li>
+<li><b>Ketik / Keypad &amp; Efek Sentuh:</b> Masukkan angka &amp; diskon (misal <code>50000 + 25000 x 60%</code>), lalu tekan <b>HITUNG</b>. Gaya nyala sentuhan tombol keypad bisa diganti di panel <b>🎨 Tema</b>.</li>
 <li><b>Rumus Paket (<code>permanen</code>, <code>30day</code>, <code>7day</code>):</b>
   <ul class="guide-sub-list">
     <li><b><code>permanen</code> (×6):</b> Ketik <code>permanen</code> lalu harga awal di mall sebelum masuk keranjang / harga durasi 7day dikalikan persentase rate. Contoh: <code>permanen 9000 x 60%</code> = <b>32.400</b> (dihitung oleh kalkulatornya <code>9000 × 6 × 60%</code>).</li>
@@ -574,10 +690,18 @@ small.footer-note{display:block;text-align:center;color:#aaa;margin-top:12px;pad
 <div class="result-share-row">
 <button type="button" class="share-mini-btn unpaid-trigger" onclick="openUnpaidCard()" title="Buat & bagikan kartu tagihan belum dibayar (UNPAID)">⏳ Kartu Unpaid</button>
 <button type="button" class="share-mini-btn" onclick="shareReceiptImage()" title="Kirim atau unduh gambar nota PNG">📤 Bagikan Nota</button>
-<button type="button" id="notaCustomToggle" class="share-mini-btn" onclick="toggleNotaCustomPanel()" title="Pilih stempel status, warna tema nota (RGB/CMYK) & pasang logo">🎨 Tema</button>
+<button type="button" id="notaCustomToggle" class="share-mini-btn" onclick="toggleNotaCustomPanel()" title="Pilih stempel status, efek sentuh keypad, warna tema nota (RGB/CMYK) & pasang logo">🎨 Tema</button>
 </div>
 
 <div id="notaCustomPanel" class="nota-custom-panel">
+<div class="custom-sec-label">✨ Efek Sentuhan Keypad (Combo Mode):</div>
+<div class="theme-pills" id="touchEffectPills">
+<button type="button" class="touch-pill active" data-touch="oneui" onclick="applyKeypadTouchStyle('oneui')">OneUI Glow</button>
+<button type="button" class="touch-pill" data-touch="bloom" onclick="applyKeypadTouchStyle('bloom')">Theme Bloom</button>
+<button type="button" class="touch-pill" data-touch="ripple" onclick="applyKeypadTouchStyle('ripple')">Ripple</button>
+<button type="button" class="touch-pill" data-touch="tactile" onclick="applyKeypadTouchStyle('tactile')">3D Flash</button>
+</div>
+
 <div class="custom-sec-label">🔖 Stempel Status Nota (bisa juga diketuk langsung di kotak Grand Total):</div>
 <div class="theme-pills" id="stampPills">
 <button type="button" class="stamp-pill active" data-stamp="paid" onclick="applyNotaStamp('paid')">PAID • LUNAS</button>
@@ -727,31 +851,31 @@ small.footer-note{display:block;text-align:center;color:#aaa;margin-top:12px;pad
 <span class="last-ans-label">Sisipkan hasil terakhir:</span>
 <button id="lastAnsBtn" class="last-ans-btn" type="button" onclick="insertLastResult()" disabled title="Masukkan kembali angka total terakhir ke kolom hitung">-</button>
 </div>
-<div id="keypadGrid" class="keypad-grid">
-<button type="button" class="kp-btn clr" onclick="clearAll()" title="Hapus semua input">C</button>
-<button type="button" class="kp-btn del" onclick="kpBack()" title="Hapus 1 karakter terakhir">⌫</button>
-<button type="button" class="kp-btn op" onclick="kpIns('%')" title="Persen">%</button>
-<button type="button" class="kp-btn op" onclick="kpOp('/')" title="Bagi">÷</button>
+<div id="keypadGrid" class="keypad-grid touch-oneui">
+<button type="button" class="kp-btn clr" onclick="clearAll()" title="Hapus semua input"><span>C</span></button>
+<button type="button" class="kp-btn del" onclick="kpBack()" title="Hapus 1 karakter terakhir"><span>⌫</span></button>
+<button type="button" class="kp-btn op" onclick="kpIns('%')" title="Persen"><span>%</span></button>
+<button type="button" class="kp-btn op" onclick="kpOp('/')" title="Bagi"><span>÷</span></button>
 
-<button type="button" class="kp-btn" onclick="kpIns('7')">7</button>
-<button type="button" class="kp-btn" onclick="kpIns('8')">8</button>
-<button type="button" class="kp-btn" onclick="kpIns('9')">9</button>
-<button type="button" class="kp-btn op" onclick="kpOp('x')" title="Kali">×</button>
+<button type="button" class="kp-btn" onclick="kpIns('7')"><span>7</span></button>
+<button type="button" class="kp-btn" onclick="kpIns('8')"><span>8</span></button>
+<button type="button" class="kp-btn" onclick="kpIns('9')"><span>9</span></button>
+<button type="button" class="kp-btn op" onclick="kpOp('x')" title="Kali"><span>×</span></button>
 
-<button type="button" class="kp-btn" onclick="kpIns('4')">4</button>
-<button type="button" class="kp-btn" onclick="kpIns('5')">5</button>
-<button type="button" class="kp-btn" onclick="kpIns('6')">6</button>
-<button type="button" class="kp-btn op" onclick="kpOp('-')" title="Kurang">-</button>
+<button type="button" class="kp-btn" onclick="kpIns('4')"><span>4</span></button>
+<button type="button" class="kp-btn" onclick="kpIns('5')"><span>5</span></button>
+<button type="button" class="kp-btn" onclick="kpIns('6')"><span>6</span></button>
+<button type="button" class="kp-btn op" onclick="kpOp('-')" title="Kurang"><span>-</span></button>
 
-<button type="button" class="kp-btn" onclick="kpIns('1')">1</button>
-<button type="button" class="kp-btn" onclick="kpIns('2')">2</button>
-<button type="button" class="kp-btn" onclick="kpIns('3')">3</button>
-<button type="button" class="kp-btn op" onclick="kpOp('+')" title="Tambah">+</button>
+<button type="button" class="kp-btn" onclick="kpIns('1')"><span>1</span></button>
+<button type="button" class="kp-btn" onclick="kpIns('2')"><span>2</span></button>
+<button type="button" class="kp-btn" onclick="kpIns('3')"><span>3</span></button>
+<button type="button" class="kp-btn op" onclick="kpOp('+')" title="Tambah"><span>+</span></button>
 
-<button type="button" class="kp-btn" onclick="kpIns('000')" title="Tambah tiga nol (ribuan)">000</button>
-<button type="button" class="kp-btn" onclick="kpIns('0')">0</button>
-<button type="button" class="kp-btn" onclick="kpIns(',')" title="Koma desimal">,</button>
-<button type="button" class="kp-btn eq" onclick="doCalc()" title="Hitung hasil">=</button>
+<button type="button" class="kp-btn" onclick="kpIns('000')" title="Tambah tiga nol (ribuan)"><span>000</span></button>
+<button type="button" class="kp-btn" onclick="kpIns('0')"><span>0</span></button>
+<button type="button" class="kp-btn" onclick="kpIns(',')" title="Koma desimal"><span>,</span></button>
+<button type="button" class="kp-btn eq" onclick="doCalc()" title="Hitung hasil"><span>=</span></button>
 
 <button type="button" class="kp-btn pkg" onclick="kpPkg('permanen ')" title="Rumus paket Permanen (otomatis kali 6)"><span>Permanen</span><small>×6</small></button>
 <button type="button" class="kp-btn pkg" onclick="kpPkg('30day ')" title="Rumus paket 30 hari (otomatis kali 2)"><span>30day</span><small>×2</small></button>
@@ -803,8 +927,8 @@ GILDA VOICE CALCULATOR • Gratis Digunakan • Bisa di Browser &amp; Layar Depa
    ========================================================= */
 const BROADCAST_CONFIG = {
   active: true,
-  version: '2026-12-update-14',
-  message: 'Baru: Ekspor .CSV kini dilengkapi baris Total Akumulasi!'
+  version: '2026-12-update-16',
+  message: 'Baru: Efek sentuhan OneUI Glow + stabilitas layar anti-geser saat mengetik!'
 };
 
 (function initBroadcastBar(){
@@ -916,7 +1040,7 @@ let deferredInstallPrompt=null;
   window.addEventListener('load',()=>{
     if(!isHttp||!('serviceWorker' in navigator))return;
     const swCode=[
-      "const CACHE='gilda-calc-v16';",
+      "const CACHE='gilda-calc-v18';",
       "self.addEventListener('install',e=>{e.waitUntil(caches.open(CACHE).then(c=>c.addAll([self.location.href])).catch(()=>{}));self.skipWaiting();});",
       "self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==CACHE).map(k=>caches.delete(k)))).catch(()=>{}));self.clients.claim();});",
       "self.addEventListener('fetch',e=>{if(e.request.method!=='GET'||!e.request.url.startsWith('http'))return;e.respondWith(fetch(e.request).then(res=>{if(res&&res.ok){const cp=res.clone();caches.open(CACHE).then(c=>c.put(e.request,cp)).catch(()=>{});}return res;}).catch(()=>caches.match(e.request)));});"
@@ -1008,11 +1132,20 @@ const UNPAID_PAY_KEY='gilda_voice_calc_unpaid_pay_v1';
 const UNPAID_QRIS_KEY='gilda_voice_calc_unpaid_qris_v1';
 const ITEM_PRESETS_KEY='gilda_voice_calc_item_presets_v1';
 const ITEM_HIDDEN_KEY='gilda_voice_calc_item_hidden_v1';
+const KEYPAD_TOUCH_KEY='gilda_voice_calc_keypad_touch_v1';
 const DEFAULT_ITEM_PRESETS=['Dj','Svip','Hairstyle','Ava','Emoticon','Shoes','Outfit','Brownies'];
 const MAX_HISTORY=60,ROUND_STEPS=[0,100,500,1000];
 let roundIndex=0,lastRawValue=null,lastBaseNote='',lastRawExpr='',lastInvoiceRows=[],customItemNames={},savedItemPresets=[],hiddenItemPresets=[],historyItems=[],noticeTimer=null,lastResultValue='';
 let activeUnpaidItem=null;
 let activeRecognition=null;
+
+const TOUCH_STYLES={
+  oneui:{label:'OneUI Glow',cls:'touch-oneui'},
+  bloom:{label:'Theme Bloom',cls:'touch-bloom'},
+  ripple:{label:'Ripple',cls:'touch-ripple'},
+  tactile:{label:'3D Flash',cls:'touch-tactile'}
+};
+let keypadTouchStyle='oneui';
 
 let savedPayInfo={
   method:'DANA',
@@ -1057,6 +1190,81 @@ const TOP_SUPPORTERS = [
   { name: "chelin", amount: "Rp1.000" }
 ];
 
+/* Efek Sentuhan Keypad Combo Mode + Anti-Scroll */
+function applyKeypadTouchStyle(styleKey,silent=true){
+  const validKey=TOUCH_STYLES[styleKey]?styleKey:'oneui';
+  keypadTouchStyle=validKey;
+  if(keypadGrid){
+    keypadGrid.classList.remove('touch-oneui','touch-bloom','touch-ripple','touch-tactile');
+    keypadGrid.classList.add(TOUCH_STYLES[validKey].cls);
+  }
+  document.querySelectorAll('.touch-pill').forEach(p=>{
+    p.classList.toggle('active',p.dataset.touch===validKey);
+  });
+  try{localStorage.setItem(KEYPAD_TOUCH_KEY,validKey);}catch(e){}
+  if(!silent){
+    showNotice('Efek keypad: '+TOUCH_STYLES[validKey].label,1800);
+  }
+}
+
+function loadKeypadTouchStyle(){
+  let saved='oneui';
+  try{
+    const raw=localStorage.getItem(KEYPAD_TOUCH_KEY);
+    if(raw&&TOUCH_STYLES[raw])saved=raw;
+  }catch(e){}
+  applyKeypadTouchStyle(saved,true);
+}
+
+function setupKeypadTouchEffects(){
+  if(!keypadGrid)return;
+  const triggerBtnPress=(btn,ev)=>{
+    if(document.activeElement&&(document.activeElement.tagName==='TEXTAREA'||document.activeElement.tagName==='INPUT')){
+      document.activeElement.blur();
+    }
+    if(!btn)return;
+    btn.classList.remove('kp-glow-fade');
+    btn.classList.add('kp-pressed');
+
+    if(keypadTouchStyle==='ripple'){
+      const rect=btn.getBoundingClientRect();
+      const size=Math.max(rect.width,rect.height);
+      const clientX=(ev&&typeof ev.clientX==='number')?ev.clientX:(rect.left+rect.width/2);
+      const clientY=(ev&&typeof ev.clientY==='number')?ev.clientY:(rect.top+rect.height/2);
+      const wave=document.createElement('span');
+      wave.className='kp-ripple-wave';
+      wave.style.width=size+'px';
+      wave.style.height=size+'px';
+      wave.style.left=(clientX-rect.left-size/2)+'px';
+      wave.style.top=(clientY-rect.top-size/2)+'px';
+      btn.appendChild(wave);
+      setTimeout(()=>wave.remove(),560);
+    }
+  };
+
+  const releaseBtnPress=btn=>{
+    if(!btn||!btn.classList.contains('kp-pressed'))return;
+    btn.classList.remove('kp-pressed');
+    if(keypadTouchStyle!=='ripple'){
+      btn.classList.remove('kp-glow-fade');
+      void btn.offsetWidth;
+      btn.classList.add('kp-glow-fade');
+    }
+  };
+
+  keypadGrid.querySelectorAll('.kp-btn').forEach(btn=>{
+    btn.addEventListener('pointerdown',e=>triggerBtnPress(btn,e));
+    btn.addEventListener('pointerup',()=>releaseBtnPress(btn));
+    btn.addEventListener('pointerleave',()=>releaseBtnPress(btn));
+    btn.addEventListener('pointercancel',()=>releaseBtnPress(btn));
+    btn.addEventListener('animationend',e=>{
+      if(e.animationName==='oneUiGlowFade'||e.animationName==='bloomGlowFade'||e.animationName==='tactileFlash'){
+        btn.classList.remove('kp-glow-fade');
+      }
+    });
+  });
+}
+
 function toggleGuidePanel(){
   const p=$('guidePanel');
   const b=$('guideToggleBtn');
@@ -1100,6 +1308,7 @@ function exportBackupJson(){
     backupVersion:1,
     exportedAt:new Date().toISOString(),
     roundIndex,
+    keypadTouchStyle,
     notaName:notaNameInput?notaNameInput.value.trim():'',
     notaStyle,
     notaLogoDataUrl,
@@ -1142,6 +1351,10 @@ function importBackupJson(ev){
           dateKey:it.dateKey||getDateKey(typeof it.ts==='number'?it.ts:Date.now())
         }));
         saveHistory();
+      }
+
+      if(typeof data.keypadTouchStyle==='string'&&TOUCH_STYLES[data.keypadTouchStyle]){
+        applyKeypadTouchStyle(data.keypadTouchStyle,true);
       }
 
       if(Array.isArray(data.hiddenItemPresets)){
@@ -3366,6 +3579,8 @@ loadSavedNotaStyleAndLogo();
 loadSavedPayInfo();
 loadHistory();
 renderTopSupporters();
+loadKeypadTouchStyle();
+setupKeypadTouchEffects();
 </script>
 </body>
 </html>
