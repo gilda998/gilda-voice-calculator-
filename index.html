@@ -500,7 +500,7 @@ small.footer-note{display:block;text-align:center;color:#aaa;margin-top:12px;pad
 <li><b>Kartu Unpaid, Tandai Lunas &amp; Unduh/Cadangkan Data:</b> Tandai tagihan jadi <b>PAID</b> langsung dari Kartu Unpaid/Riwayat, dan gunakan tombol ekspor/cadangan berikut sesuai kebutuhan:
   <ul class="guide-sub-list">
     <li><b>⬇ .TXT (Rekap Teks):</b> Mengunduh rekap hitungan harian dalam format teks biasa yang rapi. Cocok dibaca langsung atau ditempel (<i>paste</i>) ke catatan maupun chat rekap.</li>
-    <li><b>⬇ .CSV (Rekap Tabel / Spreadsheet):</b> Mengunduh rekap transaksi dalam format tabel berkolom (Tanggal, Jam, Status, Nama Item, Ekspresi, Total). Enak dibuka di Excel atau Google Sheets untuk rekap/sortir lebih lanjut.</li>
+    <li><b>⬇ .CSV (Rekap Tabel / Spreadsheet):</b> Mengunduh rekap transaksi dalam format tabel berkolom (Tanggal, Jam, Status, Nama Item, Ekspresi, Total) lengkap dengan baris Total Akumulasi di bawah. Enak dibuka di Excel atau Google Sheets untuk rekap/sortir lebih lanjut.</li>
     <li><b>⬇ Backup JSON (Simpan Cadangan Lengkap):</b> Mengunduh satu file cadangan (<code>.json</code>) berisi seluruh riwayat transaksi, chip saran nama item, nama/tema/stempel nota, logo profil, serta info rekening/e-wallet/QRIS. Simpan file ini sebelum pindah HP, ganti browser, atau bersihkan data browser.</li>
     <li><b>⬆ Restore JSON (Pulihkan Cadangan):</b> Memilih file cadangan <code>.json</code> yang pernah diunduh untuk mengembalikan semua data dan setelan ke perangkat/browser saat ini tanpa mengetik ulang dari awal.</li>
   </ul>
@@ -803,8 +803,8 @@ GILDA VOICE CALCULATOR • Gratis Digunakan • Bisa di Browser &amp; Layar Depa
    ========================================================= */
 const BROADCAST_CONFIG = {
   active: true,
-  version: '2026-12-update-13',
-  message: 'Baru: Penjelasan paket permanen, 30day & 7day lebih jelas dengan contoh!'
+  version: '2026-12-update-14',
+  message: 'Baru: Ekspor .CSV kini dilengkapi baris Total Akumulasi!'
 };
 
 (function initBroadcastBar(){
@@ -916,7 +916,7 @@ let deferredInstallPrompt=null;
   window.addEventListener('load',()=>{
     if(!isHttp||!('serviceWorker' in navigator))return;
     const swCode=[
-      "const CACHE='gilda-calc-v15';",
+      "const CACHE='gilda-calc-v16';",
       "self.addEventListener('install',e=>{e.waitUntil(caches.open(CACHE).then(c=>c.addAll([self.location.href])).catch(()=>{}));self.skipWaiting();});",
       "self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==CACHE).map(k=>caches.delete(k)))).catch(()=>{}));self.clients.claim();});",
       "self.addEventListener('fetch',e=>{if(e.request.method!=='GET'||!e.request.url.startsWith('http'))return;e.respondWith(fetch(e.request).then(res=>{if(res&&res.ok){const cp=res.clone();caches.open(CACHE).then(c=>c.put(e.request,cp)).catch(()=>{});}return res;}).catch(()=>caches.match(e.request)));});"
@@ -2982,7 +2982,10 @@ function escapeCsvCell(val){
 }
 function buildCsvForItems(items,dateKey){
   const header=['Tanggal','Jam','Status','Nama Item','Ekspresi','Total'].map(escapeCsvCell).join(',');
+  let sum=0,allNumeric=true;
   const rows=items.slice().reverse().map(it=>{
+    const v=typeof it.rawValue==='number'&&Number.isFinite(it.rawValue)?applyRounding(it.rawValue):NaN;
+    if(Number.isFinite(v))sum+=v;else allNumeric=false;
     const tgl=String(it.dateKey||dateKey||'').trim();
     const jam=it.ts?formatTimeHM(it.ts):'';
     const st=it.paid?'PAID':'UNPAID';
@@ -2990,6 +2993,10 @@ function buildCsvForItems(items,dateKey){
     const val='Rp '+getItemDisplayValue(it);
     return [tgl,jam,st,named,it.expr,val].map(escapeCsvCell).join(',');
   });
+  if(allNumeric&&items.length>0){
+    const totalRow=['Total Akumulasi','','','','','Rp '+format(sum)].map(escapeCsvCell).join(',');
+    rows.push(totalRow);
+  }
   return [header,...rows].join('\n');
 }
 function triggerTextFileDownload(content,fileName,mimeType){
