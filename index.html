@@ -487,6 +487,14 @@ small.footer-note{display:block;text-align:center;color:#aaa;margin-top:12px;pad
 <ol class="guide-list">
 <li><b>Pasang ke Layar HP / PC:</b> Ketuk tombol <b>📲 Pasang ke Layar Depan</b> agar tampil penuh seperti aplikasi native dan tetap bisa dibuka dari browser kapan saja.</li>
 <li><b>Ketik / Keypad:</b> Masukkan angka &amp; diskon (misal <code>50000 + 25000 x 60%</code>), lalu tekan <b>HITUNG</b>. Hasil otomatis tersalin ke clipboard.</li>
+<li><b>Rumus Paket (<code>permanen</code>, <code>30day</code>, <code>7day</code>):</b>
+  <ul class="guide-sub-list">
+    <li><b><code>permanen</code> (×6):</b> Ketik <code>permanen</code> lalu harga awal di mall sebelum masuk keranjang / harga durasi 7day dikalikan persentase rate. Contoh: <code>permanen 9000 x 60%</code> = <b>32.400</b> (dihitung oleh kalkulatornya <code>9000 × 6 × 60%</code>).</li>
+    <li><b><code>30day</code> (×2):</b> Ketik <code>30day</code> lalu harga awal di mall sebelum masuk keranjang dikalikan persentase rate. Contoh: <code>30day 14500 x 60%</code> = <b>17.400</b> (dihitung oleh kalkulatornya <code>14500 × 2 × 60%</code>).</li>
+    <li><b><code>7day</code> (×1):</b> Ketik <code>7day</code> lalu harga awal di mall sebelum masuk keranjang dikalikan persentase rate. Contoh: <code>7day 14500 x 60%</code> = <b>8.700</b> (dihitung oleh kalkulatornya <code>14500 × 1 × 60%</code>).</li>
+    <li>Bisa diketik langsung atau ditekan lewat tombol <b>Permanen</b>, <b>30day</b>, dan <b>7day</b> di keypad bawah.</li>
+  </ul>
+</li>
 <li><b>✏️ Ganti Nama Item + Chip Saran:</b> Ketuk label <b>Item 1 ✎</b> di kotak Rincian Transaksi, pilih chip, hapus chip dengan <b>×</b>, atau tambah nama baru lewat <b>+ Tambah Nama Baru</b>.</li>
 <li><b>🎤 Suara:</b> Ketuk <b>SUARA</b>, lalu ucapkan hitungan alami seperti <i>"lima puluh ribu tambah sepuluh ribu kali enam puluh persen"</i> atau istilah <i>"goceng tambah cepek"</i>.</li>
 <li><b>Kartu Unpaid, Tandai Lunas &amp; Unduh/Cadangkan Data:</b> Tandai tagihan jadi <b>PAID</b> langsung dari Kartu Unpaid/Riwayat, dan gunakan tombol ekspor/cadangan berikut sesuai kebutuhan:
@@ -795,8 +803,8 @@ GILDA VOICE CALCULATOR • Gratis Digunakan • Bisa di Browser &amp; Layar Depa
    ========================================================= */
 const BROADCAST_CONFIG = {
   active: true,
-  version: '2026-12-update-10',
-  message: 'Baru: Penjelasan .TXT, .CSV, Backup JSON & Restore JSON lengkap di Panduan Singkat!'
+  version: '2026-12-update-13',
+  message: 'Baru: Penjelasan paket permanen, 30day & 7day lebih jelas dengan contoh!'
 };
 
 (function initBroadcastBar(){
@@ -908,7 +916,7 @@ let deferredInstallPrompt=null;
   window.addEventListener('load',()=>{
     if(!isHttp||!('serviceWorker' in navigator))return;
     const swCode=[
-      "const CACHE='gilda-calc-v12';",
+      "const CACHE='gilda-calc-v15';",
       "self.addEventListener('install',e=>{e.waitUntil(caches.open(CACHE).then(c=>c.addAll([self.location.href])).catch(()=>{}));self.skipWaiting();});",
       "self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==CACHE).map(k=>caches.delete(k)))).catch(()=>{}));self.clients.claim();});",
       "self.addEventListener('fetch',e=>{if(e.request.method!=='GET'||!e.request.url.startsWith('http'))return;e.respondWith(fetch(e.request).then(res=>{if(res&&res.ok){const cp=res.clone();caches.open(CACHE).then(c=>c.put(e.request,cp)).catch(()=>{});}return res;}).catch(()=>caches.match(e.request)));});"
@@ -2965,20 +2973,24 @@ function buildLogTextForItems(items,titleText){
   return hd+'\n'+lines.join('\n');
 }
 function escapeCsvCell(val){
-  const str=String(val??'');
+  const str=String(val??'').replace(/[\r\n]+/g,' ').trim();
   const safe=/^[=+\-@]/.test(str)?"'"+str:str;
-  return '"'+safe.replace(/"/g,'""')+'"';
+  if(/[",;]/.test(safe)){
+    return '"'+safe.replace(/"/g,'""')+'"';
+  }
+  return safe;
 }
 function buildCsvForItems(items,dateKey){
   const header=['Tanggal','Jam','Status','Nama Item','Ekspresi','Total'].map(escapeCsvCell).join(',');
   const rows=items.slice().reverse().map(it=>{
+    const tgl=String(it.dateKey||dateKey||'').trim();
     const jam=it.ts?formatTimeHM(it.ts):'';
     const st=it.paid?'PAID':'UNPAID';
     const named=getNamedItemsSummary(it.itemNames)||'-';
-    const val=getItemDisplayValue(it);
-    return [it.dateKey||dateKey,jam,st,named,it.expr,val].map(escapeCsvCell).join(',');
+    const val='Rp '+getItemDisplayValue(it);
+    return [tgl,jam,st,named,it.expr,val].map(escapeCsvCell).join(',');
   });
-  return '\uFEFF'+[header,...rows].join('\n');
+  return [header,...rows].join('\n');
 }
 function triggerTextFileDownload(content,fileName,mimeType){
   const blob=new Blob([content],{type:mimeType+';charset=utf-8'});
