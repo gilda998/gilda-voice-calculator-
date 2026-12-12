@@ -142,14 +142,19 @@ button{border:0;border-radius:9px;padding:9px 6px;font-size:12px;font-weight:bol
 }
 .inv-chips-bar{
   display:flex;
+  flex-direction:column;
+  gap:6px;
+  padding:6px 7px;
+  margin:2px 0 4px;
+  background:#110e08;
+  border:1px solid rgba(var(--accent-rgb),0.42);
+  border-radius:8px;
+}
+.inv-chips-list{
+  display:flex;
   align-items:center;
   gap:5px;
   flex-wrap:wrap;
-  padding:5px 6px;
-  margin:2px 0 3px;
-  background:#110e08;
-  border:1px solid rgba(var(--accent-rgb),0.35);
-  border-radius:8px;
 }
 .inv-chip-wrap{
   display:inline-flex;
@@ -189,6 +194,34 @@ button{border:0;border-radius:9px;padding:9px 6px;font-size:12px;font-weight:bol
 .inv-chip-empty{
   font-size:10.5px;
   color:var(--nota-muted);
+}
+.inv-add-preset-row{
+  display:flex;
+  align-items:center;
+  gap:5px;
+  padding-top:4px;
+  border-top:1px dashed rgba(var(--accent-rgb),0.25);
+}
+.inv-add-preset-input{
+  flex:1;
+  min-width:90px;
+  background:#0a0805;
+  color:#fff;
+  border:1px solid rgba(var(--accent-rgb),0.45);
+  border-radius:6px;
+  padding:5px 7px;
+  font-size:11px;
+  outline:none;
+}
+.inv-add-preset-input:focus{border-color:var(--accent-color)}
+.inv-add-preset-btn{
+  padding:5px 9px;
+  font-size:10.5px;
+  border-radius:6px;
+  background:var(--accent-color);
+  color:#17130a;
+  font-weight:bold;
+  flex-shrink:0;
 }
 .inv-row.sub .inv-label,.inv-row.mod .inv-label{color:inherit}
 .inv-dots{flex:1;min-width:14px;border-bottom:1px dotted rgba(var(--accent-rgb),0.38);transform:translateY(1px)}
@@ -284,10 +317,13 @@ button{border:0;border-radius:9px;padding:9px 6px;font-size:12px;font-weight:bol
 .unpaid-card-box.open{display:block}
 .unpaid-card-head{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px;flex-wrap:wrap}
 .unpaid-card-brand{font-size:10.5px;font-weight:bold;letter-spacing:.5px;color:#f79c92;text-transform:uppercase}
-.unpaid-head-right{display:flex;align-items:center;gap:5px}
+.unpaid-head-right{display:flex;align-items:center;gap:5px;flex-wrap:wrap}
 .unpaid-status-pill{padding:4px 8px;border-radius:6px;background:rgba(231,76,60,0.22);border:1px solid #eb6b5e;color:#ffaba2;font-size:9.5px;font-weight:900;letter-spacing:.8px}
+.unpaid-status-pill.is-paid{background:rgba(46,204,113,0.2);border-color:#58d68d;color:#8ee6a1}
 .unpaid-pay-toggle{padding:5px 9px;border-radius:6px;background:#2e1616;border:1px solid rgba(235,107,94,0.65);color:#ffd0cb;font-size:10.5px;font-weight:bold}
 .unpaid-pay-toggle.active{background:#eb6b5e;color:#1a0908}
+.unpaid-mark-paid-btn{padding:6px 10px;border-radius:7px;background:#1b3b24;border:1px solid #58d68d;color:#9df0b6;font-size:10.5px;font-weight:bold}
+.unpaid-mark-paid-btn:hover,.unpaid-mark-paid-btn:active{background:#255232}
 
 /* Panel Pengaturan Rekening / E-Wallet / QRIS Tersimpan */
 .unpaid-pay-settings{display:none;margin-bottom:8px;padding:9px;background:#140a0a;border:1px solid rgba(235,107,94,0.5);border-radius:9px}
@@ -323,6 +359,7 @@ button{border:0;border-radius:9px;padding:9px 6px;font-size:12px;font-weight:bol
 .unpaid-qris-thumb{width:176px;max-width:100%;height:auto;max-height:240px;object-fit:contain;background:#fff;padding:6px;border-radius:9px;border:1.5px solid rgba(235,107,94,0.8);display:none;margin:8px auto 2px}
 .unpaid-qris-thumb.show{display:block}
 .unpaid-stamp-badge{position:absolute;right:10px;top:10px;transform:rotate(-8deg);padding:3px 8px;border:1.5px double #eb6b5e;border-radius:5px;color:#ff9e94;background:rgba(231,76,60,0.16);font-size:9.5px;font-weight:900;letter-spacing:1px}
+.unpaid-stamp-badge.is-paid{border-color:#58d68d;color:#8ee6a1;background:rgba(46,204,113,0.16)}
 .unpaid-card-actions{display:grid;grid-template-columns:1fr 1fr auto;gap:6px;margin-top:8px}
 .unpaid-share-btn{padding:9px 8px;font-size:11.5px;border-radius:8px;background:#d9534f;color:#fff;font-weight:bold}
 .unpaid-copy-btn{padding:9px 8px;font-size:11.5px;border-radius:8px;background:#2b1515;color:#ffaba2;border:1px solid rgba(235,107,94,0.6)}
@@ -363,20 +400,25 @@ button{border:0;border-radius:9px;padding:9px 6px;font-size:12px;font-weight:bol
 .mini-btn{padding:6px 9px;font-size:11px;border-radius:7px;background:#262626;color:#d9ceb4;border:1px solid rgba(var(--accent-rgb),0.45)}
 .mini-btn.gold{background:#332b19;color:var(--accent-bright);border:1px solid rgba(var(--accent-rgb),0.65)}
 .mini-btn.danger{background:#2d1616;color:#f7a299;border:1px solid rgba(235,107,94,0.5)}
-.history-list{display:flex;flex-direction:column;gap:6px;max-height:240px;overflow-y:auto}
+.history-list{display:flex;flex-direction:column;gap:6px;max-height:260px;overflow-y:auto}
 .history-day-group{display:flex;flex-direction:column;gap:5px;margin-bottom:6px}
-.history-day-head{display:flex;justify-content:space-between;align-items:center;gap:6px;padding:6px 8px;background:#1f1a10;border:1px solid rgba(var(--accent-rgb),0.45);border-radius:8px;font-size:11px;color:var(--accent-color);font-weight:bold}
-.history-day-copy{padding:5px 9px;font-size:10.5px;border-radius:6px;background:#332b19;color:var(--accent-bright);border:1px solid rgba(var(--accent-rgb),0.65)}
+.history-day-head{display:flex;justify-content:space-between;align-items:center;gap:6px;padding:6px 8px;background:#1f1a10;border:1px solid rgba(var(--accent-rgb),0.45);border-radius:8px;font-size:11px;color:var(--accent-color);font-weight:bold;flex-wrap:wrap}
+.history-day-btns{display:flex;gap:4px;align-items:center;flex-wrap:wrap}
+.history-day-copy{padding:4px 8px;font-size:10.5px;border-radius:6px;background:#332b19;color:var(--accent-bright);border:1px solid rgba(var(--accent-rgb),0.65)}
 .history-empty{font-size:11.5px;color:#8f8670;text-align:center;padding:10px;background:#111;border:1px dashed #3d321b;border-radius:9px}
 .history-item{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:7px 9px;background:#121212;border:1px solid rgba(var(--accent-rgb),0.35);border-radius:9px}
 .history-text{min-width:0;flex:1}
 .history-expr{font-size:11.5px;color:#b8ae96;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .history-tags{font-size:10.5px;color:var(--accent-color);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;margin-top:2px}
-.history-meta{font-size:10px;color:#8a8068;margin-top:2px}
+.history-meta{display:flex;align-items:center;gap:6px;font-size:10px;color:#8a8068;margin-top:2px;flex-wrap:wrap}
+.status-badge{padding:1px 6px;border-radius:4px;font-size:9px;font-weight:bold;letter-spacing:.4px}
+.status-badge.paid{background:rgba(46,204,113,0.16);color:#8ee6a1;border:1px solid rgba(88,214,141,0.5)}
+.status-badge.unpaid{background:rgba(231,76,60,0.16);color:#ffaba2;border:1px solid rgba(235,107,94,0.5)}
 .history-val{font-size:14.5px;font-weight:bold;color:var(--accent-bright);margin-top:1px}
-.history-item-btns{display:flex;gap:5px;align-items:center}
-.history-copy-btn{padding:6px 9px;font-size:11px;border-radius:7px;background:#332b19;color:var(--accent-bright);border:1px solid rgba(var(--accent-rgb),0.65)}
-.history-del-btn{padding:6px 9px;font-size:11px;border-radius:7px;background:#2d1616;color:#f7a299;border:1px solid rgba(235,107,94,0.55)}
+.history-item-btns{display:flex;gap:5px;align-items:center;flex-wrap:wrap;justify-content:flex-end}
+.history-copy-btn{padding:6px 8px;font-size:10.5px;border-radius:7px;background:#332b19;color:var(--accent-bright);border:1px solid rgba(var(--accent-rgb),0.65)}
+.history-paid-btn{padding:6px 8px;font-size:10.5px;border-radius:7px;background:#183621;color:#9df0b6;border:1px solid rgba(88,214,141,0.6)}
+.history-del-btn{padding:6px 8px;font-size:10.5px;border-radius:7px;background:#2d1616;color:#f7a299;border:1px solid rgba(235,107,94,0.55)}
 
 /* Kotak Dukungan Saweria & Top Pendukung di Web */
 .support-box{margin-top:12px;padding:11px;background:#14120c;border:1px solid rgba(var(--accent-rgb),0.4);border-radius:13px;text-align:center}
@@ -442,9 +484,9 @@ small.footer-note{display:block;text-align:center;color:#aaa;margin-top:12px;pad
 <ol class="guide-list">
 <li><b>Pasang ke Layar HP / PC:</b> Ketuk tombol <b>📲 Pasang ke Layar Depan</b> agar tampil penuh seperti aplikasi native dan tetap bisa dibuka dari browser kapan saja.</li>
 <li><b>Ketik / Keypad:</b> Masukkan angka &amp; diskon (misal <code>50000 + 25000 x 60%</code>), lalu tekan <b>HITUNG</b>. Hasil otomatis tersalin ke clipboard.</li>
-<li><b>✏️ Ganti Nama Item + Chip Saran:</b> Ketuk label <b>Item 1 ✎</b> di kotak Rincian Transaksi, pilih chip nama cepat atau ketuk <b>×</b> pada chip untuk menghapus nama yang tidak dipakai.</li>
+<li><b>✏️ Ganti Nama Item + Chip Saran:</b> Ketuk label <b>Item 1 ✎</b> di kotak Rincian Transaksi, pilih chip, hapus chip dengan <b>×</b>, atau tambah nama baru lewat <b>+ Tambah Nama Baru</b>.</li>
 <li><b>🎤 Suara:</b> Ketuk <b>SUARA</b>, lalu ucapkan hitungan alami seperti <i>"lima puluh ribu tambah sepuluh ribu kali enam puluh persen"</i> atau istilah <i>"goceng tambah cepek"</i>.</li>
-<li><b>Kartu Unpaid, Rekening &amp; QRIS:</b> Ketuk <b>⏳ Kartu Unpaid</b> lalu simpan nomor rekening / e-wallet &amp; upload gambar QRIS sekali saja—otomatis tersimpan permanen dan tercetak besar di gambar tagihan!</li>
+<li><b>Kartu Unpaid, Tandai Lunas &amp; Ekspor .TXT/.CSV:</b> Tandai tagihan jadi <b>PAID</b> langsung dari Kartu Unpaid/Riwayat dan unduh rekap harian dalam format <b>.txt</b> atau <b>.csv</b>.</li>
 </ol>
 </div>
 
@@ -575,6 +617,7 @@ small.footer-note{display:block;text-align:center;color:#aaa;margin-top:12px;pad
 <div class="unpaid-card-head">
 <span id="unpaidCardBrand" class="unpaid-card-brand">GILDA VOICE CALCULATOR • TAGIHAN</span>
 <div class="unpaid-head-right">
+<button type="button" id="unpaidMarkPaidBtn" class="unpaid-mark-paid-btn" onclick="markActiveUnpaidAsPaid()" title="Ubah status tagihan ini menjadi Lunas (PAID)">✅ Tandai Lunas (PAID)</button>
 <button type="button" id="unpaidPayToggleBtn" class="unpaid-pay-toggle" onclick="toggleUnpaidPaySettings()" title="Atur nomor rekening, e-wallet atau upload gambar QRIS permanen">💳 Atur Rek / QRIS</button>
 <span id="unpaidCardTime" class="unpaid-status-pill">UNPAID • BELUM BAYAR</span>
 </div>
@@ -629,7 +672,7 @@ small.footer-note{display:block;text-align:center;color:#aaa;margin-top:12px;pad
 <div class="unpaid-card-body">
 <div id="unpaidCardMeta" class="unpaid-meta-line" style="display:none"></div>
 <div id="unpaidCardExpr" class="unpaid-card-expr">-</div>
-<div class="unpaid-card-total-label">Total Tagihan Belum Dibayar</div>
+<div class="unpaid-card-total-label">Total Tagihan</div>
 <div id="unpaidCardTotal" class="unpaid-card-total">-</div>
 <div id="unpaidCardNote" class="unpaid-card-note"></div>
 <div id="unpaidPayPreview" class="unpaid-pay-preview">
@@ -638,10 +681,10 @@ small.footer-note{display:block;text-align:center;color:#aaa;margin-top:12px;pad
 <div id="unpaidPayPrevSub" class="unpaid-pay-prev-sub"></div>
 <img id="unpaidQrisThumb" class="unpaid-qris-thumb" alt="Kode QRIS Pembayaran">
 </div>
-<div class="unpaid-stamp-badge">UNPAID</div>
+<div id="unpaidStampBadge" class="unpaid-stamp-badge">UNPAID</div>
 </div>
 <div class="unpaid-card-actions">
-<button type="button" class="unpaid-share-btn" onclick="shareUnpaidCardImage()">📤 Bagikan Gambar Unpaid</button>
+<button type="button" class="unpaid-share-btn" onclick="shareUnpaidCardImage()">📤 Bagikan Gambar</button>
 <button type="button" class="unpaid-copy-btn" onclick="copyUnpaidSummary()">📋 Salin Tagihan Chat</button>
 <button type="button" class="mini-btn" onclick="closeUnpaidCard()">Tutup</button>
 </div>
@@ -703,8 +746,9 @@ small.footer-note{display:block;text-align:center;color:#aaa;margin-top:12px;pad
 <div class="history-header">
 <span class="history-title">Log Harian &amp; Riwayat</span>
 <div class="history-actions">
-<button class="mini-btn gold" type="button" onclick="exportTodayText()" title="Salin semua hitungan hari ini">Rekap Hari Ini</button>
-<button class="mini-btn" type="button" onclick="exportHistoryText()" title="Salin seluruh riwayat tersimpan">Semua Log</button>
+<button class="mini-btn gold" type="button" onclick="exportTodayText()" title="Salin rekap hari ini">Rekap Hari Ini</button>
+<button class="mini-btn" type="button" onclick="downloadTodayFile('txt')" title="Unduh rekap hari ini sebagai file .txt">⬇ .TXT</button>
+<button class="mini-btn" type="button" onclick="downloadTodayFile('csv')" title="Unduh rekap hari ini sebagai file .csv">⬇ .CSV</button>
 <button class="mini-btn danger" type="button" onclick="clearHistoryItems()" title="Hapus seluruh riwayat sekaligus">Hapus Semua</button>
 </div>
 </div>
@@ -738,8 +782,8 @@ GILDA VOICE CALCULATOR • Gratis Digunakan • Bisa di Browser &amp; Layar Depa
    ========================================================= */
 const BROADCAST_CONFIG = {
   active: true,
-  version: '2026-12-update-7',
-  message: 'Baru: Ketuk tanda × pada chip nama (misal Brownies) untuk menghapus saran nama yang tidak dipakai!'
+  version: '2026-12-update-8',
+  message: 'Baru: Tombol + Tambah Nama Baru di chip, Tandai Lunas (PAID), & unduh rekap harian .TXT / .CSV!'
 };
 
 (function initBroadcastBar(){
@@ -757,7 +801,7 @@ const BROADCAST_CONFIG = {
 function dismissBroadcast(){
   const bar=document.getElementById('broadcastBar');
   if(bar)bar.classList.remove('show');
-  try{localStorage.setItem('gilda_broadcast_dismissed_v1',BROADCAST_CONFIG.version);}catch(e){}
+  try{localStorage.setItem(dismissedKey='gilda_broadcast_dismissed_v1',BROADCAST_CONFIG.version);}catch(e){}
 }
 
 async function forceHardRefresh(){
@@ -851,7 +895,7 @@ let deferredInstallPrompt=null;
   window.addEventListener('load',()=>{
     if(!isHttp||!('serviceWorker' in navigator))return;
     const swCode=[
-      "const CACHE='gilda-calc-v9';",
+      "const CACHE='gilda-calc-v10';",
       "self.addEventListener('install',e=>{e.waitUntil(caches.open(CACHE).then(c=>c.addAll([self.location.href])).catch(()=>{}));self.skipWaiting();});",
       "self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==CACHE).map(k=>caches.delete(k)))).catch(()=>{}));self.clients.claim();});",
       "self.addEventListener('fetch',e=>{if(e.request.method!=='GET'||!e.request.url.startsWith('http'))return;e.respondWith(fetch(e.request).then(res=>{if(res&&res.ok){const cp=res.clone();caches.open(CACHE).then(c=>c.put(e.request,cp)).catch(()=>{});}return res;}).catch(()=>caches.match(e.request)));});"
@@ -929,6 +973,7 @@ const keypadToggle=$('keypadToggle'),keypadGrid=$('keypadGrid'),lastAnsBtn=$('la
 const unpaidCardBox=$('unpaidCardBox'),unpaidBuyerInput=$('unpaidBuyerInput'),unpaidDueInput=$('unpaidDueInput');
 const unpaidCardMeta=$('unpaidCardMeta'),unpaidCardExpr=$('unpaidCardExpr');
 const unpaidCardTotal=$('unpaidCardTotal'),unpaidCardNote=$('unpaidCardNote');
+const unpaidCardTime=$('unpaidCardTime'),unpaidStampBadge=$('unpaidStampBadge'),unpaidMarkPaidBtn=$('unpaidMarkPaidBtn');
 const payMethodInput=$('payMethodInput'),payNumberInput=$('payNumberInput');
 const payHolderInput=$('payHolderInput'),payExtraInput=$('payExtraInput');
 const unpaidPayPreview=$('unpaidPayPreview'),unpaidPayPrevMain=$('unpaidPayPrevMain'),unpaidPayPrevSub=$('unpaidPayPrevSub');
@@ -1027,7 +1072,7 @@ function renderTopSupporters(){
   });
 }
 
-/* Chip Saran Nama Item Otomatis + Hapus Chip Tidak Terpakai */
+/* Chip Saran Nama Item Otomatis + Tambah Nama Baru + Hapus Chip Tidak Terpakai */
 function loadSavedItemPresets(){
   try{
     const rawHidden=JSON.parse(localStorage.getItem(ITEM_HIDDEN_KEY)||'[]');
@@ -1057,7 +1102,7 @@ function loadSavedItemPresets(){
     });
   }
   DEFAULT_ITEM_PRESETS.forEach(pushName);
-  savedItemPresets=merged.slice(0,25);
+  savedItemPresets=merged.slice(0,30);
 }
 
 function recordItemPreset(name){
@@ -1067,7 +1112,7 @@ function recordItemPreset(name){
   hiddenItemPresets=hiddenItemPresets.filter(x=>x!==key);
   try{localStorage.setItem(ITEM_HIDDEN_KEY,JSON.stringify(hiddenItemPresets));}catch(e){}
   const filtered=savedItemPresets.filter(x=>x.toLowerCase()!==key);
-  savedItemPresets=[clean,...filtered].slice(0,25);
+  savedItemPresets=[clean,...filtered].slice(0,30);
   try{localStorage.setItem(ITEM_PRESETS_KEY,JSON.stringify(savedItemPresets));}catch(e){}
 }
 
@@ -1086,10 +1131,10 @@ function deleteItemPreset(name){
 
 function getMatchingItemChips(queryText){
   const q=String(queryText||'').trim().toLowerCase();
-  if(!q)return savedItemPresets.slice(0,8);
+  if(!q)return savedItemPresets.slice(0,10);
   const starts=savedItemPresets.filter(x=>x.toLowerCase().startsWith(q));
   const contains=savedItemPresets.filter(x=>!x.toLowerCase().startsWith(q)&&x.toLowerCase().includes(q));
-  return [...starts,...contains].slice(0,8);
+  return [...starts,...contains].slice(0,10);
 }
 
 /* Pecah Ekspresi Menjadi Baris-Baris Invoice Rapi + Nama Item Kustom */
@@ -1215,17 +1260,34 @@ function startInlineItemRename(rowEl,itemKey,defaultLabel){
   const chipsBar=document.createElement('div');
   chipsBar.className='inv-chips-bar';
 
+  const chipsList=document.createElement('div');
+  chipsList.className='inv-chips-list';
+
+  const addRow=document.createElement('div');
+  addRow.className='inv-add-preset-row';
+  const newPresetInp=document.createElement('input');
+  newPresetInp.type='text';
+  newPresetInp.className='inv-add-preset-input';
+  newPresetInp.maxLength=28;
+  newPresetInp.placeholder='Nama baru utk chip saran...';
+
+  const addPresetBtn=document.createElement('button');
+  addPresetBtn.type='button';
+  addPresetBtn.className='inv-add-preset-btn';
+  addPresetBtn.textContent='+ Tambah Nama Baru';
+
   let committed=false;
   let pickedByChip=false;
+  let interactingBar=false;
 
   const renderChips=()=>{
     const matches=getMatchingItemChips(inp.value);
-    chipsBar.innerHTML='';
+    chipsList.innerHTML='';
     if(!matches.length){
       const empty=document.createElement('span');
       empty.className='inv-chip-empty';
-      empty.textContent='Ketik lalu tekan Enter untuk simpan nama baru';
-      chipsBar.appendChild(empty);
+      empty.textContent='Belum ada chip cocok. Tambah lewat "+ Tambah Nama Baru" di bawah.';
+      chipsList.appendChild(empty);
       return;
     }
     matches.forEach(name=>{
@@ -1252,13 +1314,43 @@ function startInlineItemRename(rowEl,itemKey,defaultLabel){
         e.stopPropagation();
         deleteItemPreset(name);
         renderChips();
-        inp.focus();
       };
 
       wrap.append(pickBtn,delBtn);
-      chipsBar.appendChild(wrap);
+      chipsList.appendChild(wrap);
     });
   };
+
+  const handleAddNewPreset=()=>{
+    const candidate=(newPresetInp.value||inp.value||'').trim();
+    if(!candidate){
+      showNotice('Tulis nama baru dulu sebelum menambah chip.',1800);
+      newPresetInp.focus();
+      return;
+    }
+    recordItemPreset(candidate);
+    newPresetInp.value='';
+    renderChips();
+    showNotice('Chip "'+candidate+'" ditambahkan ke daftar saran.',2000);
+  };
+
+  addPresetBtn.onmousedown=e=>{
+    e.preventDefault();
+    interactingBar=true;
+    handleAddNewPreset();
+    setTimeout(()=>{interactingBar=false;},60);
+  };
+
+  newPresetInp.addEventListener('keydown',e=>{
+    if(e.key==='Enter'){
+      e.preventDefault();
+      e.stopPropagation();
+      handleAddNewPreset();
+    }else if(e.key==='Escape'){
+      e.preventDefault();
+      inp.focus();
+    }
+  });
 
   const commit=forcedVal=>{
     if(committed)return;
@@ -1296,12 +1388,23 @@ function startInlineItemRename(rowEl,itemKey,defaultLabel){
       renderInvoiceLinesDom(buildItemizedLines(lastRawExpr,customItemNames));
     }
   });
-  inp.addEventListener('blur',()=>{
-    if(pickedByChip)return;
-    setTimeout(()=>{if(!committed)commit(inp.value);},90);
-  });
+
+  const scheduleBlurCheck=()=>{
+    if(pickedByChip||interactingBar)return;
+    setTimeout(()=>{
+      if(committed||pickedByChip||interactingBar)return;
+      const active=document.activeElement;
+      if(active===inp||active===newPresetInp||chipsBar.contains(active))return;
+      commit(inp.value);
+    },110);
+  };
+
+  inp.addEventListener('blur',scheduleBlurCheck);
+  newPresetInp.addEventListener('blur',scheduleBlurCheck);
 
   renderChips();
+  addRow.append(newPresetInp,addPresetBtn);
+  chipsBar.append(chipsList,addRow);
   rowEl.replaceChild(inp,lblEl);
   rowEl.insertAdjacentElement('afterend',chipsBar);
   inp.focus();
@@ -2232,10 +2335,25 @@ async function shareReceiptImage(){
   showNotice(copied?'Rincian nota otomatis tersalin & PNG diunduh (buka Chrome untuk bagikan langsung).':'Nota PNG diunduh (buka Chrome untuk bagikan langsung).',4000);
 }
 
-/* Fitur Kartu Unpaid (Tagihan Belum Dibayar) */
+/* Fitur Kartu Unpaid & Status Lunas Cepat (PAID) */
+function syncUnpaidStatusBadge(isPaid){
+  if(unpaidCardTime){
+    unpaidCardTime.textContent=isPaid?'PAID • LUNAS':'UNPAID • BELUM BAYAR';
+    unpaidCardTime.classList.toggle('is-paid',!!isPaid);
+  }
+  if(unpaidStampBadge){
+    unpaidStampBadge.textContent=isPaid?'PAID':'UNPAID';
+    unpaidStampBadge.classList.toggle('is-paid',!!isPaid);
+  }
+  if(unpaidMarkPaidBtn){
+    unpaidMarkPaidBtn.textContent=isPaid?'✓ Sudah PAID':'✅ Tandai Lunas (PAID)';
+  }
+}
+
 function syncUnpaidPreview(){
   syncUnpaidPayPreview();
   if(!activeUnpaidItem)return;
+  syncUnpaidStatusBadge(!!activeUnpaidItem.paid);
   const buyer=unpaidBuyerInput?unpaidBuyerInput.value.trim():'';
   const due=unpaidDueInput?unpaidDueInput.value.trim():'';
   const metaParts=[];
@@ -2251,13 +2369,21 @@ function syncUnpaidPreview(){
   unpaidCardExpr.textContent=namedTag?(namedTag+' ('+activeUnpaidItem.expr+')'):activeUnpaidItem.expr;
 }
 
-function openUnpaidCard(customItem){
+function openUnpaidCard(customItem,itemIndex){
   syncNotaTitle();
   if(customItem){
     const val=getItemDisplayValue(customItem);
     const step=ROUND_STEPS[roundIndex];
-    const note=step?('Bulat ↑ '+step.toLocaleString('id-ID')):'Tagihan belum dibayar';
-    activeUnpaidItem={expr:customItem.expr,total:val,note,itemNames:{...(customItem.itemNames||{})}};
+    const isPaid=!!customItem.paid;
+    const note=isPaid?'Status: PAID (Lunas)':(step?('Bulat ↑ '+step.toLocaleString('id-ID')):'Tagihan belum dibayar');
+    activeUnpaidItem={
+      expr:customItem.expr,
+      total:val,
+      note,
+      paid:isPaid,
+      historyIndex:typeof itemIndex==='number'?itemIndex:-1,
+      itemNames:{...(customItem.itemNames||{})}
+    };
     unpaidCardTotal.textContent=val;
     unpaidCardNote.textContent=note;
     syncUnpaidPreview();
@@ -2272,12 +2398,60 @@ function openUnpaidCard(customItem){
     return;
   }
   const note=(detail.textContent||'').trim()||'Status: Belum dibayar';
-  activeUnpaidItem={expr,total:curAns,note,itemNames:{...customItemNames}};
+  const matchedIdx=historyItems.findIndex(it=>it.expr===expr);
+  const isPaid=matchedIdx>=0?!!historyItems[matchedIdx].paid:false;
+  activeUnpaidItem={
+    expr,
+    total:curAns,
+    note:isPaid?'Status: PAID (Lunas)':note,
+    paid:isPaid,
+    historyIndex:matchedIdx,
+    itemNames:{...customItemNames}
+  };
   unpaidCardTotal.textContent=curAns;
-  unpaidCardNote.textContent=note;
+  unpaidCardNote.textContent=activeUnpaidItem.note;
   syncUnpaidPreview();
   unpaidCardBox.classList.add('open');
   unpaidCardBox.scrollIntoView({behavior:'smooth',block:'nearest'});
+}
+
+function markHistoryItemPaid(index,paidState=true){
+  if(index<0||index>=historyItems.length)return;
+  historyItems[index].paid=!!paidState;
+  saveHistory();
+  renderHistory();
+  if(activeUnpaidItem&&activeUnpaidItem.historyIndex===index){
+    activeUnpaidItem.paid=!!paidState;
+    activeUnpaidItem.note=paidState?'Status: PAID (Lunas)':'Status: Belum dibayar';
+    unpaidCardNote.textContent=activeUnpaidItem.note;
+    syncUnpaidStatusBadge(!!paidState);
+  }
+  if(paidState){
+    applyNotaStamp('paid');
+    showNotice('Status ditandai LUNAS (PAID) & stempel nota diset ke PAID • LUNAS.',2500);
+  }else{
+    showNotice('Status dikembalikan ke UNPAID.',2000);
+  }
+}
+
+function markActiveUnpaidAsPaid(){
+  if(!activeUnpaidItem)return;
+  if(typeof activeUnpaidItem.historyIndex==='number'&&activeUnpaidItem.historyIndex>=0){
+    markHistoryItemPaid(activeUnpaidItem.historyIndex,true);
+    return;
+  }
+  const idx=historyItems.findIndex(it=>it.expr===activeUnpaidItem.expr);
+  if(idx>=0){
+    activeUnpaidItem.historyIndex=idx;
+    markHistoryItemPaid(idx,true);
+    return;
+  }
+  activeUnpaidItem.paid=true;
+  activeUnpaidItem.note='Status: PAID (Lunas)';
+  unpaidCardNote.textContent=activeUnpaidItem.note;
+  syncUnpaidStatusBadge(true);
+  applyNotaStamp('paid');
+  showNotice('Tagihan ditandai LUNAS (PAID).',2200);
 }
 
 function closeUnpaidCard(){
@@ -2286,8 +2460,11 @@ function closeUnpaidCard(){
 
 function buildUnpaidChatText(){
   if(!activeUnpaidItem)return'';
+  const isPaid=!!activeUnpaidItem.paid;
   const customNota=notaNameInput?notaNameInput.value.trim():'';
-  const heading=customNota?('TAGIHAN UNPAID • '+customNota.toUpperCase()):'TAGIHAN UNPAID (BELUM DIBAYAR)';
+  const heading=customNota
+    ?((isPaid?'NOTA LUNAS • ':'TAGIHAN UNPAID • ')+customNota.toUpperCase())
+    :(isPaid?'NOTA LUNAS (PAID)':'TAGIHAN UNPAID (BELUM DIBAYAR)');
   const buyer=unpaidBuyerInput?unpaidBuyerInput.value.trim():'';
   const due=unpaidDueInput?unpaidDueInput.value.trim():'';
   const payInfo=getFormattedPayLines();
@@ -2300,9 +2477,9 @@ function buildUnpaidChatText(){
   }else{
     lines.push('Rincian: '+activeUnpaidItem.expr);
   }
-  lines.push('Total Belum Dibayar: *'+activeUnpaidItem.total+'*');
+  lines.push((isPaid?'Total Lunas: ':'Total Belum Dibayar: ')+'*'+activeUnpaidItem.total+'*');
   if(due)lines.push('Catatan: '+due);
-  if(payInfo){
+  if(!isPaid&&payInfo){
     lines.push('');
     lines.push('💳 *Tujuan Pembayaran:*');
     lines.push(payInfo.mainLine);
@@ -2310,14 +2487,14 @@ function buildUnpaidChatText(){
     if(payInfo.extra)lines.push('Info: '+payInfo.extra);
     if(payInfo.hasQris)lines.push('QRIS: _(Terlampir pada gambar kartu tagihan)_');
   }
-  lines.push('Status: ⏳ *UNPAID*');
+  lines.push('Status: '+(isPaid?'✅ *PAID (LUNAS)*':'⏳ *UNPAID*'));
   return lines.join('\n');
 }
 
 async function copyUnpaidSummary(){
   const txt=buildUnpaidChatText();
   if(!txt)return;
-  try{await copyText(txt);showNotice('Teks tagihan UNPAID + info pembayaran siap ditempel.');}
+  try{await copyText(txt);showNotice('Teks tagihan + status siap ditempel.');}
   catch(e){showNotice('Gagal menyalin tagihan.',3000);}
 }
 
@@ -2326,10 +2503,17 @@ async function shareUnpaidCardImage(){
     showNotice('Buka Kartu Unpaid dulu.');
     return;
   }
-  const canvas=buildReceiptCanvas(activeUnpaidItem.expr,activeUnpaidItem.total,activeUnpaidItem.note,{forceUnpaid:true,itemNames:activeUnpaidItem.itemNames});
-  if(!canvas){showNotice('Gagal menyiapkan gambar kartu unpaid.',3000);return;}
-  const fileName='unpaid-'+getNotaSlug()+'-'+Date.now()+'.png';
-  const shareTitle='Tagihan Unpaid • '+getNotaTitle();
+  const isPaid=!!activeUnpaidItem.paid;
+  const canvas=buildReceiptCanvas(
+    activeUnpaidItem.expr,
+    activeUnpaidItem.total,
+    activeUnpaidItem.note,
+    {forceUnpaid:!isPaid,itemNames:activeUnpaidItem.itemNames}
+  );
+  if(!canvas){showNotice('Gagal menyiapkan gambar kartu.',3000);return;}
+  const prefix=isPaid?'paid-':'unpaid-';
+  const fileName=prefix+getNotaSlug()+'-'+Date.now()+'.png';
+  const shareTitle=(isPaid?'Nota Lunas • ':'Tagihan Unpaid • ')+getNotaTitle();
   const shareText=buildUnpaidChatText();
 
   try{
@@ -2338,11 +2522,11 @@ async function shareUnpaidCardImage(){
       const file=new File([blob],fileName,{type:'image/png'});
       if(navigator.canShare&&navigator.canShare({files:[file]})){
         await navigator.share({files:[file],title:shareTitle,text:shareText});
-        showNotice('Kartu Unpaid berhasil dibagikan.');
+        showNotice('Gambar berhasil dibagikan.');
         return;
       }
       await navigator.share({title:shareTitle,text:shareText});
-      showNotice('Tagihan Unpaid dibagikan.');
+      showNotice('Rincian dibagikan.');
       return;
     }
   }catch(e){
@@ -2352,7 +2536,7 @@ async function shareUnpaidCardImage(){
   let copied=false;
   try{await copyText(shareText);copied=true;}catch(e){}
   try{triggerCanvasDownload(canvas,fileName);}catch(e){}
-  showNotice(copied?'Teks tagihan tersalin & gambar Kartu Unpaid PNG diunduh.':'Gambar Kartu Unpaid PNG diunduh.',4000);
+  showNotice(copied?'Teks tersalin & gambar PNG diunduh.':'Gambar PNG diunduh.',4000);
 }
 
 function getDateKey(ts=Date.now()){
@@ -2443,9 +2627,9 @@ function renderCurrentValue(){
   syncLastResultButton(f);
   if(unpaidCardBox.classList.contains('open')&&activeUnpaidItem){
     activeUnpaidItem.total=f;
-    activeUnpaidItem.note=detail.textContent;
+    activeUnpaidItem.note=activeUnpaidItem.paid?'Status: PAID (Lunas)':detail.textContent;
     unpaidCardTotal.textContent=f;
-    unpaidCardNote.textContent=detail.textContent;
+    unpaidCardNote.textContent=activeUnpaidItem.note;
   }
 }
 async function copyText(text){
@@ -2499,7 +2683,7 @@ function kpPkg(prefix){
   updateExprPreview(input.value);
 }
 
-/* Log Ekspor Harian Otomatis & Riwayat */
+/* Log Ekspor Harian (.TXT / .CSV) & Riwayat + Status Lunas Cepat */
 function loadHistory(){
   try{
     let raw=localStorage.getItem(STORAGE_KEY);
@@ -2509,6 +2693,7 @@ function loadHistory(){
       expr:it.expr||'',
       rawValue:it.rawValue,
       result:it.result||'',
+      paid:!!it.paid,
       itemNames:(it.itemNames&&typeof it.itemNames==='object')?it.itemNames:{},
       ts:typeof it.ts==='number'?it.ts:Date.now(),
       dateKey:it.dateKey||getDateKey(typeof it.ts==='number'?it.ts:Date.now())
@@ -2522,7 +2707,7 @@ function saveHistory(){try{localStorage.setItem(STORAGE_KEY,JSON.stringify(histo
 function getItemDisplayValue(it){return typeof it.rawValue==='number'&&Number.isFinite(it.rawValue)?format(applyRounding(it.rawValue)):it.result;}
 function addHistory(expr,value,result,itemNames){
   const now=Date.now();
-  historyItems.unshift({expr,rawValue:value,result,itemNames:{...(itemNames||{})},ts:now,dateKey:getDateKey(now)});
+  historyItems.unshift({expr,rawValue:value,result,paid:false,itemNames:{...(itemNames||{})},ts:now,dateKey:getDateKey(now)});
   historyItems=historyItems.slice(0,MAX_HISTORY);
   saveHistory();
   renderHistory();
@@ -2555,33 +2740,68 @@ function renderHistory(){
     const grp=document.createElement('div');grp.className='history-day-group';
     const hd=document.createElement('div');hd.className='history-day-head';
     const lbl=document.createElement('span');lbl.textContent='📅 '+formatDateLabel(key)+' • '+groups[key].length+' item';
-    const dayCopy=document.createElement('button');dayCopy.type='button';dayCopy.className='history-day-copy';dayCopy.textContent='Salin Log Hari Ini';
+
+    const dayBtns=document.createElement('div');dayBtns.className='history-day-btns';
+    const dayCopy=document.createElement('button');dayCopy.type='button';dayCopy.className='history-day-copy';dayCopy.textContent='Salin';
     dayCopy.onclick=()=>exportDateLog(key);
-    hd.append(lbl,dayCopy);grp.appendChild(hd);
+
+    const dayTxt=document.createElement('button');dayTxt.type='button';dayTxt.className='history-day-copy';dayTxt.textContent='.TXT';
+    dayTxt.title='Unduh rekap tanggal ini (.txt)';
+    dayTxt.onclick=()=>downloadDateFile(key,'txt');
+
+    const dayCsv=document.createElement('button');dayCsv.type='button';dayCsv.className='history-day-copy';dayCsv.textContent='.CSV';
+    dayCsv.title='Unduh rekap tanggal ini (.csv)';
+    dayCsv.onclick=()=>downloadDateFile(key,'csv');
+
+    dayBtns.append(dayCopy,dayTxt,dayCsv);
+    hd.append(lbl,dayBtns);grp.appendChild(hd);
 
     groups[key].forEach(entry=>{
       const it=entry.item;
       const itemIdx=entry.index;
+      const isPaid=!!it.paid;
       const row=document.createElement('div');row.className='history-item';
       const wrap=document.createElement('div');wrap.className='history-text';
       const e1=document.createElement('div');e1.className='history-expr';e1.textContent=it.expr;
       const namedSummary=getNamedItemsSummary(it.itemNames);
       const e2=document.createElement('div');e2.className='history-val';e2.textContent=getItemDisplayValue(it);
-      const e3=document.createElement('div');e3.className='history-meta';e3.textContent=it.ts?'Pukul '+formatTimeHM(it.ts):'';
+
+      const e3=document.createElement('div');e3.className='history-meta';
+      const badge=document.createElement('span');
+      badge.className='status-badge '+(isPaid?'paid':'unpaid');
+      badge.textContent=isPaid?'PAID':'UNPAID';
+      e3.appendChild(badge);
+      if(it.ts){
+        const tm=document.createElement('span');
+        tm.textContent='Pukul '+formatTimeHM(it.ts);
+        e3.appendChild(tm);
+      }
+
       const btns=document.createElement('div');btns.className='history-item-btns';
-      const unpaidBtn=document.createElement('button');unpaidBtn.type='button';unpaidBtn.className='history-copy-btn';unpaidBtn.textContent='⏳';unpaidBtn.title='Buat Kartu Unpaid';
-      unpaidBtn.onclick=()=>openUnpaidCard(it);
+
+      const paidBtn=document.createElement('button');
+      paidBtn.type='button';
+      paidBtn.className='history-paid-btn';
+      paidBtn.textContent=isPaid?'✓ PAID':'Tandai Lunas';
+      paidBtn.title=isPaid?'Sudah PAID (ketuk untuk ubah ke UNPAID)':'Tandai Lunas (PAID)';
+      paidBtn.onclick=()=>markHistoryItemPaid(itemIdx,!isPaid);
+
+      const unpaidBtn=document.createElement('button');unpaidBtn.type='button';unpaidBtn.className='history-copy-btn';unpaidBtn.textContent='⏳';unpaidBtn.title='Buka Kartu Tagihan';
+      unpaidBtn.onclick=()=>openUnpaidCard(it,itemIdx);
+
       const btn=document.createElement('button');btn.type='button';btn.className='history-copy-btn';btn.textContent='SALIN';
       btn.onclick=async()=>{try{await copyText(getItemDisplayValue(it));showNotice('Hasil riwayat disalin.');}catch(e){showNotice('Gagal menyalin otomatis.',3000);}};
+
       const delBtn=document.createElement('button');delBtn.type='button';delBtn.className='history-del-btn';delBtn.textContent='✕';delBtn.title='Hapus riwayat ini saja';
       delBtn.onclick=()=>deleteHistoryItem(itemIdx);
-      btns.append(unpaidBtn,btn,delBtn);
+
+      btns.append(paidBtn,unpaidBtn,btn,delBtn);
       wrap.append(e1);
       if(namedSummary){
         const eTag=document.createElement('div');eTag.className='history-tags';eTag.textContent='🏷️ '+namedSummary;
         wrap.appendChild(eTag);
       }
-      wrap.append(e2);if(it.ts)wrap.appendChild(e3);
+      wrap.append(e2,e3);
       row.append(wrap,btns);grp.appendChild(row);
     });
     historyList.appendChild(grp);
@@ -2595,12 +2815,68 @@ function buildLogTextForItems(items,titleText){
     const v=typeof it.rawValue==='number'&&Number.isFinite(it.rawValue)?applyRounding(it.rawValue):NaN;
     if(Number.isFinite(v))sum+=v;else allNumeric=false;
     const jam=it.ts?' ['+formatTimeHM(it.ts)+']':'';
+    const stTag=it.paid?' [PAID]':' [UNPAID]';
     const namedSummary=getNamedItemsSummary(it.itemNames);
     const labelPart=namedSummary?(namedSummary+' ('+it.expr+')'):it.expr;
-    return (i+1)+'.'+jam+' '+labelPart+' = '+getItemDisplayValue(it);
+    return (i+1)+'.'+jam+stTag+' '+labelPart+' = '+getItemDisplayValue(it);
   });
   if(allNumeric&&items.length>1)lines.push('Total Akumulasi: '+format(sum));
   return hd+'\n'+lines.join('\n');
+}
+function escapeCsvCell(val){
+  const str=String(val??'');
+  const safe=/^[=+\-@]/.test(str)?"'"+str:str;
+  return '"'+safe.replace(/"/g,'""')+'"';
+}
+function buildCsvForItems(items,dateKey){
+  const header=['Tanggal','Jam','Status','Nama Item','Ekspresi','Total'].map(escapeCsvCell).join(',');
+  const rows=items.slice().reverse().map(it=>{
+    const jam=it.ts?formatTimeHM(it.ts):'';
+    const st=it.paid?'PAID':'UNPAID';
+    const named=getNamedItemsSummary(it.itemNames)||'-';
+    const val=getItemDisplayValue(it);
+    return [it.dateKey||dateKey,jam,st,named,it.expr,val].map(escapeCsvCell).join(',');
+  });
+  return '\uFEFF'+[header,...rows].join('\n');
+}
+function triggerTextFileDownload(content,fileName,mimeType){
+  const blob=new Blob([content],{type:mimeType+';charset=utf-8'});
+  const url=URL.createObjectURL(blob);
+  const a=document.createElement('a');
+  a.href=url;
+  a.download=fileName;
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  setTimeout(()=>URL.revokeObjectURL(url),1500);
+}
+function downloadDateFile(dateKey,ext='txt'){
+  const list=historyItems.filter(it=>(it.dateKey||getDateKey(it.ts))===dateKey);
+  if(!list.length){showNotice('Belum ada data untuk diunduh pada tanggal ini.');return;}
+  const slug=getNotaSlug();
+  if(ext==='csv'){
+    const csv=buildCsvForItems(list,dateKey);
+    triggerTextFileDownload(csv,'rekap-'+slug+'-'+dateKey+'.csv','text/csv');
+    showNotice('File rekap '+dateKey+'.csv diunduh ('+list.length+' item).');
+  }else{
+    const txt=buildLogTextForItems(list,'Rekap Harian • '+formatDateLabel(dateKey));
+    triggerTextFileDownload(txt,'rekap-'+slug+'-'+dateKey+'.txt','text/plain');
+    showNotice('File rekap '+dateKey+'.txt diunduh ('+list.length+' item).');
+  }
+}
+function downloadTodayFile(ext='txt'){
+  const todayKey=getDateKey(Date.now());
+  const todayList=historyItems.filter(it=>(it.dateKey||getDateKey(it.ts))===todayKey);
+  if(!todayList.length){
+    if(historyItems.length){
+      const latestKey=historyItems[0].dateKey||getDateKey(historyItems[0].ts);
+      downloadDateFile(latestKey,ext);
+    }else{
+      showNotice('Belum ada perhitungan untuk diunduh.');
+    }
+    return;
+  }
+  downloadDateFile(todayKey,ext);
 }
 async function exportDateLog(dateKey){
   const list=historyItems.filter(it=>(it.dateKey||getDateKey(it.ts))===dateKey);
