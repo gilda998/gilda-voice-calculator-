@@ -11,6 +11,7 @@
 <link id="pwaManifestLink" rel="manifest">
 <link id="appleTouchIcon" rel="apple-touch-icon">
 <link id="faviconLink" rel="icon" type="image/png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap">
 <title>GILDA VOICE CALCULATOR</title>
 <style>
 :root{
@@ -48,14 +49,14 @@
   --nota-accent-rgb: 215, 180, 94;
   --nota-accent: rgb(var(--nota-accent-rgb));
   --nota-bright: rgb(255, 215, 120);
-  --nota-bg: #13100a;
-  --nota-surface: #18140c;
-  --nota-text: #f6f0df;
-  --nota-muted: #bfb59c;
+  --nota-bg: #161410;
+  --nota-surface: #1e1b15;
+  --nota-text: #f4ede0;
+  --nota-muted: #c2b8a3;
 }
 *{box-sizing:border-box}
 html,body,main{overflow-anchor:none}
-body{margin:0;background:var(--app-body-bg);color:var(--app-text);font-family:Arial,sans-serif;padding:max(10px,env(safe-area-inset-top)) 10px max(14px,env(safe-area-inset-bottom));transition:background-color .22s,color .22s}
+body{margin:0;background:var(--app-body-bg);color:var(--app-text);font-family:'Plus Jakarta Sans',Arial,sans-serif;padding:max(10px,env(safe-area-inset-top)) 10px max(14px,env(safe-area-inset-bottom));transition:background-color .22s,color .22s}
 main{max-width:520px;margin:4px auto;background:var(--app-main-bg);border:1.5px solid rgba(var(--accent-rgb),0.72);border-radius:16px;padding:13px;transition:background-color .22s,border-color .22s,box-shadow .22s}
 h1{font-size:19px;text-align:center;color:var(--accent-color);margin:2px 0 3px;transition:text-shadow .22s,color .22s}
 .subtitle{color:var(--app-muted);text-align:center;font-size:11.5px;margin:0 0 8px;line-height:1.35}
@@ -344,12 +345,6 @@ button{border:0;border-radius:9px;padding:9px 6px;font-size:12px;font-weight:bol
 .touch-effect-grid .touch-pill{width:100%;padding:6px 4px;font-size:10.5px;border-radius:7px;text-align:center;overflow:hidden;text-overflow:ellipsis}
 .theme-pill,.stamp-pill,.touch-pill{padding:5px 9px;font-size:11px;border-radius:999px;background:#201b12;color:#e6dac0;border:1px solid rgba(215,180,94,0.45)}
 .theme-pill.active,.stamp-pill.active,.touch-pill.active{background:var(--accent-color);color:var(--accent-contrast);border-color:var(--accent-bright)}
-.theme-pill[data-theme="toystory"]{border-color:#3b9ae1;color:#9cd4ff}
-.theme-pill[data-theme="toystory"].active{background:#2a85d6;color:#fff;border-color:#ffd43b}
-.theme-pill[data-theme="powerpuff"]{border-color:#ff7eb6;color:#ffb8d9}
-.theme-pill[data-theme="powerpuff"].active{background:#e84a93;color:#fff;border-color:#9be7ff}
-.theme-pill[data-theme="doraemon"]{border-color:#1e90ff;color:#99ceff}
-.theme-pill[data-theme="doraemon"].active{background:#0088e8;color:#fff;border-color:#ffd43b}
 
 .color-mode-row{display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:6px;flex-wrap:wrap}
 .mode-switch{display:flex;gap:4px}
@@ -418,10 +413,11 @@ button{border:0;border-radius:9px;padding:9px 6px;font-size:12px;font-weight:bol
 .unpaid-card-note{font-size:10.5px;color:var(--nota-muted);margin-top:4px}
 
 .unpaid-pay-preview{display:none;margin-top:8px;padding:9px 10px;background:rgba(var(--nota-accent-rgb),0.08);border:1px dashed rgba(var(--nota-accent-rgb),0.58);border-radius:8px;text-align:center}
+.unpaid-pay-preview.show{display:block}
 .unpaid-pay-prev-head{font-size:9.5px;font-weight:bold;letter-spacing:.6px;color:var(--nota-accent);text-transform:uppercase;margin-bottom:3px}
 .unpaid-pay-prev-main{font-size:12px;font-weight:bold;color:var(--nota-bright);line-height:1.35;word-break:break-word}
 .unpaid-pay-prev-sub{font-size:10.5px;color:var(--nota-muted);margin-top:2px;line-height:1.3;word-break:break-word}
-.unpaid-qris-thumb{width:176px;max-width:100%;height:auto;max-height:240px;object-fit:contain;background:#fff;padding:6px;border-radius:9px;border:1.5px solid rgba(var(--nota-accent-rgb),0.8);display:none;margin:8px auto 2px}
+.unpaid-qris-thumb{width:176px;max-width:100%;height:auto;max-height:240px;object-fit:contain;background:#fcfbf7;padding:6px;border-radius:9px;border:1.5px solid rgba(var(--nota-accent-rgb),0.8);display:none;margin:8px auto 2px}
 .unpaid-qris-thumb.show{display:block}
 .unpaid-stamp-badge{position:absolute;right:10px;top:10px;transform:rotate(-8deg);padding:3px 8px;border:1.5px double #d93025;border-radius:5px;color:#b31412;background:rgba(217,48,37,0.14);font-size:9.5px;font-weight:900;letter-spacing:1px}
 .unpaid-card-box.nota-dark .unpaid-stamp-badge{border-color:#eb6b5e;color:#ff9e94;background:rgba(231,76,60,0.16)}
@@ -520,7 +516,6 @@ body.app-light .kp-btn{
 .kp-btn.pkg small{font-size:10px;color:var(--app-muted);margin:0;padding:0}
 .kp-btn.eq{background-color:var(--app-kp-eq-bg);color:var(--app-kp-eq-text);border-color:var(--app-kp-eq-border);font-size:18px}
 
-/* Gerakan Amblas Fisik Saat Tombol Ditekan */
 .kp-btn.kp-pressed{
   transform:translateY(3.5px) scale(.985) translateZ(0) !important;
   box-shadow:
@@ -535,7 +530,6 @@ body.app-light .kp-btn.kp-pressed{
     inset 0 2px 5px rgba(80,60,30,0.16) !important;
 }
 
-/* Efek Sentuhan Keypad — Neon Border di posisi paling utama */
 .keypad-grid.touch-neon .kp-btn.kp-pressed{
   border-color:var(--accent-bright) !important;
   box-shadow:
@@ -561,7 +555,6 @@ body.app-light .kp-btn.kp-pressed{
   }
 }
 
-/* OneUI Glow */
 .keypad-grid.touch-oneui .kp-btn.kp-pressed{
   background:radial-gradient(circle at center,rgba(255,255,255,0.34) 15%,rgba(235,244,255,0.16) 68%,rgba(255,255,255,0.06) 100%) !important;
   color:#ffffff !important;
@@ -588,7 +581,6 @@ body.app-light .kp-btn.kp-pressed{
   }
 }
 
-/* Prism Shimmer */
 .keypad-grid.touch-shimmer .kp-btn::before{
   content:"";
   position:absolute;
@@ -612,7 +604,6 @@ body.app-light .kp-btn.kp-pressed{
   transition:left .34s cubic-bezier(.16,1,.3,1),opacity .34s ease-out;
 }
 
-/* Liquid Ripple */
 .keypad-grid.touch-ripple .kp-btn::after{
   content:"";
   position:absolute;
@@ -639,7 +630,6 @@ body.app-light .kp-btn.kp-pressed{
   100%{transform:translate(-50%,-50%) scale(2.25);opacity:0;}
 }
 
-/* Tactile Mech */
 .keypad-grid.touch-mech .kp-btn{
   box-shadow:0 5px 0 rgba(0,0,0,0.68),0 7px 11px rgba(0,0,0,0.34),inset 0 1.5px 0 rgba(255,255,255,0.26);
 }
@@ -649,7 +639,6 @@ body.app-light .kp-btn.kp-pressed{
   box-shadow:0 0.5px 0 rgba(0,0,0,0.5),0 0 10px rgba(var(--accent-rgb),0.35),inset 0 3px 8px rgba(0,0,0,0.32) !important;
 }
 
-/* Frosted Bloom */
 .keypad-grid.touch-frosted .kp-btn::before{
   content:"";
   position:absolute;
@@ -669,7 +658,6 @@ body.app-light .kp-btn.kp-pressed{
   transition:none;
 }
 
-/* Ink Bloom */
 .keypad-grid.touch-inkbloom .kp-btn::after{
   content:"";
   position:absolute;
@@ -691,7 +679,6 @@ body.app-light .kp-btn.kp-pressed{
   transition:none;
 }
 
-/* 3D Flash */
 .keypad-grid.touch-tactile .kp-btn.kp-pressed{
   border-color:var(--accent-bright) !important;
   box-shadow:0 1px 0 rgba(0,0,0,0.5),0 0 0 1.5px var(--accent-bright),inset 0 0 12px rgba(var(--accent-rgb),0.38) !important;
@@ -760,6 +747,95 @@ body.app-light .history-paid-btn{background:#dcfce7;color:#166534;border-color:#
 .supporters-empty{font-size:11px;color:var(--app-muted);text-align:center;padding:8px 6px;line-height:1.4}
 
 small.footer-note{display:block;text-align:center;color:var(--app-muted);margin-top:12px;padding-bottom:20px;line-height:1.6;font-size:10.5px}
+
+body::before{
+  content:"";
+  position:fixed;
+  inset:0;
+  pointer-events:none;
+  z-index:0;
+  background-image:
+    radial-gradient(circle at 12% 10%, rgba(var(--accent-rgb),0.12), transparent 36%),
+    radial-gradient(circle at 88% 88%, rgba(var(--accent-rgb),0.10), transparent 40%),
+    radial-gradient(rgba(var(--accent-rgb),0.11) 1px, transparent 1px);
+  background-size:100% 100%, 100% 100%, 22px 22px;
+}
+main{
+  position:relative;
+  z-index:1;
+  box-shadow:0 14px 36px rgba(0,0,0,0.12), 0 0 0 1px rgba(var(--accent-rgb),0.14);
+}
+body:not(.app-light) main{
+  box-shadow:0 18px 44px rgba(0,0,0,0.48), 0 0 0 1px rgba(var(--accent-rgb),0.20);
+}
+.title-ribbon{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:6px;
+  flex-wrap:wrap;
+  margin-bottom:5px;
+}
+.title-chip{
+  font-size:9.5px;
+  font-weight:bold;
+  letter-spacing:.5px;
+  padding:2px 8px;
+  border-radius:999px;
+  background:var(--app-card-alt);
+  color:var(--accent-bright);
+  border:1px solid rgba(var(--accent-rgb),0.38);
+}
+.kp-live-screen{
+  position:relative;
+  border-left:3.5px solid var(--accent-color);
+}
+.kp-live-screen::after{
+  content:"● LIVE";
+  font-size:8.5px;
+  font-weight:900;
+  letter-spacing:.7px;
+  color:var(--accent-color);
+  opacity:.72;
+  align-self:flex-start;
+}
+.total-hero-box{
+  position:relative;
+  overflow:hidden;
+}
+.total-hero-box::before{
+  content:"";
+  position:absolute;
+  top:0;left:-60%;width:45%;height:100%;
+  background:linear-gradient(90deg,transparent,rgba(255,255,255,0.14),transparent);
+  transform:skewX(-22deg);
+  pointer-events:none;
+}
+
+.history-title,
+.history-title b,
+.receipt-head,
+.receipt-brand-inline,
+.receipt-brand-inline span,
+.unpaid-card-brand,
+.nota-name-input {
+  font-family: 'Plus Jakarta Sans', Arial, sans-serif !important;
+  font-weight: 800 !important;
+  letter-spacing: 0.35px;
+}
+.receipt-head {
+  font-size: 11px;
+}
+.history-title {
+  font-size: 13.5px;
+}
+#answer,
+.kp-live-text,
+.inv-val,
+.unpaid-card-total {
+  font-family: 'JetBrains Mono', 'Plus Jakarta Sans', Arial, sans-serif;
+  font-variant-numeric: tabular-nums;
+}
 </style>
 </head>
 <body>
@@ -780,8 +856,13 @@ small.footer-note{display:block;text-align:center;color:var(--app-muted);margin-
 <a id="fbOpenBtn" class="fb-open-btn" href="#">🌐 Buka Chrome</a>
 </div>
 
+<div class="title-ribbon">
+  <span class="title-chip">✦ 30 TEMA APP &amp; NOTA</span>
+  <span class="title-chip">⚡ MULTIPLIER ×6 / ×2 / ×1</span>
+  <span class="title-chip">🧾 NOTA &amp; QRIS</span>
+</div>
 <h1>GILDA VOICE CALCULATOR</h1>
-<p class="subtitle">Hitung cepat lewat ketikan, keypad, atau suara.</p>
+<p class="subtitle">Hitung cepat lewat ketikan, keypad 3D, atau suara — lengkap dengan nota &amp; kartu tagihan.</p>
 
 <div class="guide-bar">
 <button type="button" id="installAppBtn" class="install-app-btn" onclick="triggerInstallApp()">📲 Pasang ke Layar Depan</button>
@@ -892,28 +973,43 @@ small.footer-note{display:block;text-align:center;color:var(--app-muted);margin-
 </div>
 
 <div id="notaCustomPanel" class="nota-custom-panel">
-<div class="custom-sec-label">🖥️ Tema Tampilan Aplikasi (15 Pilihan — Soft, Dark &amp; Glow):</div>
+<div class="custom-sec-label">🖥️ Tema Tampilan Aplikasi (30 Pilihan — Soft, Dark &amp; Glow):</div>
 <select id="appThemeSelect" class="app-theme-select" onchange="applyAppTheme(this.value,false)" aria-label="Pilih tema tampilan aplikasi">
-  <optgroup label="☀️ Tema Soft (Terang &amp; Lembut)">
-    <option value="soft_cream" selected>🥐 Soft Cream (Default Baru)</option>
-    <option value="soft_blush">🌸 Soft Blush (Pink Pastel)</option>
-    <option value="soft_sky">☁️ Soft Sky (Biru Langit)</option>
-    <option value="soft_matcha">🍵 Soft Matcha (Hijau Teh)</option>
-    <option value="soft_lavender">🪻 Soft Lavender (Ungu Lilac)</option>
+  <optgroup label="🥐 Tema Soft Atelier (10 Pilihan Lembut)">
+    <option value="soft_cream" selected>01. 🥐 Vanilla Brioche Atelier (Default Baru)</option>
+    <option value="soft_blush">02. 🍓 Strawberry Glaze Patisserie</option>
+    <option value="soft_sky">03. 🎐 Porcelain Celadon &amp; Mist</option>
+    <option value="soft_matcha">04. 🍵 Uji Matcha Terracotta</option>
+    <option value="soft_lavender">05. 🪻 Wisteria Paper Studio</option>
+    <option value="soft_peach">06. 🍑 Apricot Chiffon Bakery</option>
+    <option value="soft_butter">07. 🧈 Lemon Tart Linen</option>
+    <option value="soft_sage">08. 🌱 Eucalyptus Meadow</option>
+    <option value="soft_rosewood">09. 🌸 Petal Almond Latte</option>
+    <option value="soft_iceblue">10. 🫧 Cloud Cotton Candy</option>
   </optgroup>
-  <optgroup label="🌙 Tema Dark (Gelap &amp; Elegan)">
-    <option value="dark_gold">✨ Emas Gelap (Klasik)</option>
-    <option value="dark_mint">🌿 Mint Gelap</option>
-    <option value="dark_navy">🌌 Biru Malam</option>
-    <option value="dark_rose">🥀 Obsidian Rose (Hitam Mawar)</option>
-    <option value="dark_mocha">☕ Mocha Espresso (Cokelat Kopi)</option>
+  <optgroup label="🖋️ Tema Dark Editorial (10 Pilihan Gelap)">
+    <option value="dark_gold">11. ✨ Brass &amp; Charcoal Ledger (Klasik)</option>
+    <option value="dark_mint">12. 🌿 Botanical Jade Ink</option>
+    <option value="dark_navy">13. 🌌 Indigo Blueprint Vault</option>
+    <option value="dark_rose">14. 🥀 Velvet Mulberry Noir</option>
+    <option value="dark_mocha">15. ☕ Roasted Cacao &amp; Copper</option>
+    <option value="dark_slate">16. 🪨 Graphite Slate Atelier</option>
+    <option value="dark_olive">17. 🫒 Forest Olive Reserve</option>
+    <option value="dark_burgundy">18. 🍷 Bordeaux Wine Cellar</option>
+    <option value="dark_teal">19. 🌊 Deep Petrol Ocean</option>
+    <option value="dark_plum">20. 🍇 Midnight Plum Ink</option>
   </optgroup>
-  <optgroup label="✨ Tema Glow (Efek Cahaya Pendar)">
-    <option value="glow_cyber">⚡ Cyber Neon Cyan Glow</option>
-    <option value="glow_emerald">💚 Aurora Emerald Glow</option>
-    <option value="glow_sakura">💖 Sakura Neon Pink Glow</option>
-    <option value="glow_solar">🌟 Solar Gold Glow</option>
-    <option value="glow_violet">🔮 Electric Violet Glow</option>
+  <optgroup label="🔮 Tema Prism Glow (10 Pilihan Pendar Cahaya)">
+    <option value="glow_cyber">21. ⚡ Holographic Cyan Pulse</option>
+    <option value="glow_emerald">22. 💚 Biolume Emerald Aura</option>
+    <option value="glow_sakura">23. 💖 Hyper Magenta Mirage</option>
+    <option value="glow_solar">24. 🌟 Sunflare Amber Prism</option>
+    <option value="glow_violet">25. 🔮 Ultraviolet Synthwave Glow</option>
+    <option value="glow_coral">26. 🔥 Sunset Coral Flare</option>
+    <option value="glow_ice">27. ❄️ Glacial Frost Beam</option>
+    <option value="glow_lime">28. 🍋 Acid Lime Neon</option>
+    <option value="glow_crimson">29. ❤️ Ruby Laser Halo</option>
+    <option value="glow_cobalt">30. 💙 Electric Cobalt Arc</option>
   </optgroup>
 </select>
 
@@ -935,17 +1031,48 @@ small.footer-note{display:block;text-align:center;color:var(--app-muted);margin-
 <button type="button" class="touch-pill" data-touch="tactile" onclick="applyKeypadTouchStyle('tactile')">3D Flash</button>
 </div>
 
-<div class="custom-sec-label">🎨 Tema Kartu Nota &amp; Gambar PNG (Teks Kontras Jelas):</div>
-<div class="theme-pills" id="themePills">
-<button type="button" class="theme-pill active" data-theme="gold_dark" onclick="applyNotaThemePreset('gold_dark')">Emas Gelap</button>
-<button type="button" class="theme-pill" data-theme="toystory" onclick="applyNotaThemePreset('toystory')">☁️ Toy Story</button>
-<button type="button" class="theme-pill" data-theme="powerpuff" onclick="applyNotaThemePreset('powerpuff')">💖 Powerpuff</button>
-<button type="button" class="theme-pill" data-theme="doraemon" onclick="applyNotaThemePreset('doraemon')">🔔 Doraemon</button>
-<button type="button" class="theme-pill" data-theme="cream_soft" onclick="applyNotaThemePreset('cream_soft')">Krem Butik</button>
-<button type="button" class="theme-pill" data-theme="mint_dark" onclick="applyNotaThemePreset('mint_dark')">Mint Gelap</button>
-<button type="button" class="theme-pill" data-theme="sky_dark" onclick="applyNotaThemePreset('sky_dark')">Biru Tenang</button>
-<button type="button" class="theme-pill" data-theme="custom" onclick="applyNotaThemePreset('custom')">Custom</button>
-</div>
+<div class="custom-sec-label">🎨 Tema Kartu Nota &amp; Kartu Unpaid (30 Pilihan Ramah Mata + Custom):</div>
+<select id="notaThemeSelect" class="app-theme-select" onchange="applyNotaThemePreset(this.value)" aria-label="Pilih tema kartu nota dan kartu unpaid">
+  <optgroup label="🥐 Soft Paper &amp; Boutique (10 Tema Terang Ramah Mata)">
+    <option value="cream_soft">01. 🥐 Krem Butik / Vanilla Brioche</option>
+    <option value="nota_celadon">02. 🎐 Porcelain Celadon Mist</option>
+    <option value="nota_matcha">03. 🍵 Uji Matcha Linen</option>
+    <option value="nota_strawberry">04. 🍓 Strawberry Milk Glaze</option>
+    <option value="nota_apricot">05. 🍑 Apricot Chiffon</option>
+    <option value="nota_wisteria">06. 🪻 Wisteria Paper Studio</option>
+    <option value="nota_lemon">07. 🍋 Lemon Tart Parchment</option>
+    <option value="nota_eucalyptus">08. 🌱 Eucalyptus Cloud</option>
+    <option value="nota_rosewater">09. 🌸 Almond Rosewater</option>
+    <option value="nota_cloudblue">10. 🫧 Cloud Cotton Blue</option>
+  </optgroup>
+  <optgroup label="🖋️ Dark Editorial &amp; Low-Glare (10 Tema Gelap Anti-Silau)">
+    <option value="gold_dark" selected>11. ✨ Emas Gelap / Brass Ledger</option>
+    <option value="mint_dark">12. 🌿 Mint Gelap / Botanical Jade</option>
+    <option value="sky_dark">13. 🌌 Biru Tenang / Indigo Vault</option>
+    <option value="nota_mulberry">14. 🥀 Velvet Mulberry Noir</option>
+    <option value="nota_cacao">15. ☕ Roasted Cacao &amp; Copper</option>
+    <option value="nota_slate">16. 🪨 Graphite Slate Studio</option>
+    <option value="nota_olive">17. 🫒 Forest Olive Reserve</option>
+    <option value="nota_bordeaux">18. 🍷 Bordeaux Velvet</option>
+    <option value="nota_petrol">19. 🌊 Deep Petrol Ocean</option>
+    <option value="nota_plum">20. 🍇 Midnight Plum Ledger</option>
+  </optgroup>
+  <optgroup label="✨ Character, Playful &amp; Functional (10 Tema Tematik)">
+    <option value="toystory">21. ☁️ Toy Story Andy’s Sky</option>
+    <option value="powerpuff">22. 💖 Powerpuff Pastel Trio</option>
+    <option value="doraemon">23. 🔔 Doraemon Pocket</option>
+    <option value="nota_catcafe">24. 🐱 Cozy Calico Cat Café</option>
+    <option value="nota_cinema">25. 🎟️ Retro Cinema Ticket</option>
+    <option value="nota_rpg">26. 🎮 Pixel RPG Quest Bill</option>
+    <option value="nota_thermal">27. 🧾 Thermal Minimarket Crisp</option>
+    <option value="nota_sakura">28. 🌸 Sakura Bento Box</option>
+    <option value="nota_zen">29. 🌿 Sage Minimalist Zen</option>
+    <option value="nota_aurora">30. ✨ Aurora Glass Soft</option>
+  </optgroup>
+  <optgroup label="🎛️ Warna Bebas">
+    <option value="custom">🎨 Custom Warna (RGB / CMYK)</option>
+  </optgroup>
+</select>
 
 <div class="color-mode-row">
 <div class="mode-switch">
@@ -1043,15 +1170,47 @@ small.footer-note{display:block;text-align:center;color:var(--app-muted);margin-
 </div>
 </div>
 
-<div class="theme-pills" id="unpaidThemePills" style="position:relative;z-index:3;margin-bottom:7px">
-<button type="button" class="theme-pill active" data-theme="gold_dark" onclick="applyNotaThemePreset('gold_dark')">Emas</button>
-<button type="button" class="theme-pill" data-theme="toystory" onclick="applyNotaThemePreset('toystory')">☁️ Toy Story</button>
-<button type="button" class="theme-pill" data-theme="powerpuff" onclick="applyNotaThemePreset('powerpuff')">💖 Powerpuff</button>
-<button type="button" class="theme-pill" data-theme="doraemon" onclick="applyNotaThemePreset('doraemon')">🔔 Doraemon</button>
-<button type="button" class="theme-pill" data-theme="cream_soft" onclick="applyNotaThemePreset('cream_soft')">Krem</button>
-<button type="button" class="theme-pill" data-theme="mint_dark" onclick="applyNotaThemePreset('mint_dark')">Mint</button>
-<button type="button" class="theme-pill" data-theme="sky_dark" onclick="applyNotaThemePreset('sky_dark')">Biru</button>
-</div>
+<select id="unpaidThemeSelect" class="app-theme-select" style="position:relative;z-index:3;margin-bottom:7px" onchange="applyNotaThemePreset(this.value)" aria-label="Pilih tema kartu unpaid dan nota">
+  <optgroup label="🥐 Soft Paper &amp; Boutique (10 Tema Terang Ramah Mata)">
+    <option value="cream_soft">01. 🥐 Krem Butik / Vanilla Brioche</option>
+    <option value="nota_celadon">02. 🎐 Porcelain Celadon Mist</option>
+    <option value="nota_matcha">03. 🍵 Uji Matcha Linen</option>
+    <option value="nota_strawberry">04. 🍓 Strawberry Milk Glaze</option>
+    <option value="nota_apricot">05. 🍑 Apricot Chiffon</option>
+    <option value="nota_wisteria">06. 🪻 Wisteria Paper Studio</option>
+    <option value="nota_lemon">07. 🍋 Lemon Tart Parchment</option>
+    <option value="nota_eucalyptus">08. 🌱 Eucalyptus Cloud</option>
+    <option value="nota_rosewater">09. 🌸 Almond Rosewater</option>
+    <option value="nota_cloudblue">10. 🫧 Cloud Cotton Blue</option>
+  </optgroup>
+  <optgroup label="🖋️ Dark Editorial &amp; Low-Glare (10 Tema Gelap Anti-Silau)">
+    <option value="gold_dark" selected>11. ✨ Emas Gelap / Brass Ledger</option>
+    <option value="mint_dark">12. 🌿 Mint Gelap / Botanical Jade</option>
+    <option value="sky_dark">13. 🌌 Biru Tenang / Indigo Vault</option>
+    <option value="nota_mulberry">14. 🥀 Velvet Mulberry Noir</option>
+    <option value="nota_cacao">15. ☕ Roasted Cacao &amp; Copper</option>
+    <option value="nota_slate">16. 🪨 Graphite Slate Studio</option>
+    <option value="nota_olive">17. 🫒 Forest Olive Reserve</option>
+    <option value="nota_bordeaux">18. 🍷 Bordeaux Velvet</option>
+    <option value="nota_petrol">19. 🌊 Deep Petrol Ocean</option>
+    <option value="nota_plum">20. 🍇 Midnight Plum Ledger</option>
+  </optgroup>
+  <optgroup label="✨ Character, Playful &amp; Functional (10 Tema Tematik)">
+    <option value="toystory">21. ☁️ Toy Story Andy’s Sky</option>
+    <option value="powerpuff">22. 💖 Powerpuff Pastel Trio</option>
+    <option value="doraemon">23. 🔔 Doraemon Pocket</option>
+    <option value="nota_catcafe">24. 🐱 Cozy Calico Cat Café</option>
+    <option value="nota_cinema">25. 🎟️ Retro Cinema Ticket</option>
+    <option value="nota_rpg">26. 🎮 Pixel RPG Quest Bill</option>
+    <option value="nota_thermal">27. 🧾 Thermal Minimarket Crisp</option>
+    <option value="nota_sakura">28. 🌸 Sakura Bento Box</option>
+    <option value="nota_zen">29. 🌿 Sage Minimalist Zen</option>
+    <option value="nota_aurora">30. ✨ Aurora Glass Soft</option>
+  </optgroup>
+  <optgroup label="🎛️ Warna Bebas">
+    <option value="custom">🎨 Custom Warna (RGB / CMYK)</option>
+  </optgroup>
+</select>
 
 <div class="unpaid-fields">
 <input id="unpaidBuyerInput" class="unpaid-input" type="text" maxlength="40" oninput="syncUnpaidPreview()" placeholder="Nama pembeli / akun (opsional)">
@@ -1134,7 +1293,7 @@ small.footer-note{display:block;text-align:center;color:var(--app-muted);margin-
 
 <section class="history-box">
 <div class="history-header">
-<span class="history-title">Log Harian &amp; Riwayat</span>
+<span class="history-title"><b>Riwayat Transaksi</b></span>
 <div class="history-actions">
 <button class="mini-btn gold" type="button" onclick="exportTodayText()" title="Salin rekap hari ini">Rekap Hari Ini</button>
 <button class="mini-btn" type="button" onclick="downloadTodayFile('txt')" title="Unduh rekap hari ini sebagai file .txt">⬇ .TXT</button>
@@ -1170,8 +1329,8 @@ GILDA VOICE CALCULATOR • Gratis Digunakan • Bisa di Browser &amp; Layar Depa
 <script>
 const BROADCAST_CONFIG = {
   active: true,
-  version: '2026-12-update-43',
-  message: 'Baru! Tombol keypad 3D kalkulator fisik, efek sentuh mulus & suara piano penuh di semua tombol!'
+  version: '2026-12-update-46',
+  message: 'Baru! 30 Tema Aplikasi + 30 Tema Nota & Kartu Unpaid ramah mata, sinkron PNG & QRIS!'
 };
 
 (function initBroadcastBar(){
@@ -1282,7 +1441,7 @@ let deferredInstallPrompt=null;
   window.addEventListener('load',()=>{
     if(!isHttp||!('serviceWorker' in navigator))return;
     const swCode=[
-      "const CACHE='gilda-calc-v43';",
+      "const CACHE='gilda-calc-v46';",
       "self.addEventListener('install',e=>{e.waitUntil(caches.open(CACHE).then(c=>c.addAll([self.location.href])).catch(()=>{}));self.skipWaiting();});",
       "self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==CACHE).map(k=>caches.delete(k)))).catch(()=>{}));self.clients.claim();});",
       "self.addEventListener('fetch',e=>{if(e.request.method!=='GET'||!e.request.url.startsWith('http'))return;e.respondWith(fetch(e.request).then(res=>{if(res&&res.ok){const cp=res.clone();caches.open(CACHE).then(c=>c.put(e.request,cp)).catch(()=>{});}return res;}).catch(()=>caches.match(e.request)));});"
@@ -1446,6 +1605,66 @@ const APP_THEMES = {
     kpDelBg: '#fee2e2', kpDelText: '#b91c1c', kpDelBorder: '#fca5a5',
     kpEqBg: '#e0e7ff', kpEqText: '#3730a3', kpEqBorder: '#a5b4fc'
   },
+  soft_peach: {
+    label: 'Soft Peach',
+    isLight: true, isGlow: false,
+    accentRgb: '217, 107, 67', accentBright: '#9e3b17', accentContrast: '#ffffff',
+    bodyBg: '#fff3ec', mainBg: '#ffffff', sectionBg: '#fff8f4', cardBg: '#ffffff', cardAlt: '#fde4d7', inputBg: '#fffcfa',
+    text: '#2e1810', muted: '#7a4d3b', borderSoft: 'rgba(217, 107, 67, 0.32)',
+    btnSecBg: '#fde4d7', btnSecText: '#9e3b17', btnGhostBg: '#faefe9', btnGhostText: '#5e3d30',
+    kpBg: '#ffffff', kpText: '#2e1810', kpBorder: '#f5ccb8',
+    kpOpBg: '#e6f7ef', kpOpText: '#156f46', kpOpBorder: '#9edbc0',
+    kpDelBg: '#fee2e2', kpDelText: '#b91c1c', kpDelBorder: '#fca5a5',
+    kpEqBg: '#e0ecff', kpEqText: '#1e40af', kpEqBorder: '#9bbcf7'
+  },
+  soft_butter: {
+    label: 'Soft Butter',
+    isLight: true, isGlow: false,
+    accentRgb: '181, 136, 23', accentBright: '#855e06', accentContrast: '#ffffff',
+    bodyBg: '#fdf9e7', mainBg: '#fffffb', sectionBg: '#fefbf0', cardBg: '#ffffff', cardAlt: '#faefc3', inputBg: '#fffdf5',
+    text: '#2b220a', muted: '#735f24', borderSoft: 'rgba(181, 136, 23, 0.32)',
+    btnSecBg: '#faefc3', btnSecText: '#855e06', btnGhostBg: '#f7f2dc', btnGhostText: '#57491c',
+    kpBg: '#ffffff', kpText: '#2b220a', kpBorder: '#edd998',
+    kpOpBg: '#e6f7ef', kpOpText: '#156f46', kpOpBorder: '#9edbc0',
+    kpDelBg: '#fee2e2', kpDelText: '#b91c1c', kpDelBorder: '#fca5a5',
+    kpEqBg: '#dbeafe', kpEqText: '#1d4ed8', kpEqBorder: '#93c5fd'
+  },
+  soft_sage: {
+    label: 'Soft Sage',
+    isLight: true, isGlow: false,
+    accentRgb: '82, 130, 101', accentBright: '#325941', accentContrast: '#ffffff',
+    bodyBg: '#eff5f1', mainBg: '#fcfefd', sectionBg: '#f4f8f5', cardBg: '#ffffff', cardAlt: '#dfece4', inputBg: '#f8fbf9',
+    text: '#16261d', muted: '#486353', borderSoft: 'rgba(82, 130, 101, 0.30)',
+    btnSecBg: '#dfece4', btnSecText: '#325941', btnGhostBg: '#ebf1ed', btnGhostText: '#384f41',
+    kpBg: '#ffffff', kpText: '#16261d', kpBorder: '#c2d9cb',
+    kpOpBg: '#e0f2fe', kpOpText: '#0369a1', kpOpBorder: '#93c5fd',
+    kpDelBg: '#fee2e2', kpDelText: '#b91c1c', kpDelBorder: '#fca5a5',
+    kpEqBg: '#fef3c7', kpEqText: '#92400e', kpEqBorder: '#fcd34d'
+  },
+  soft_rosewood: {
+    label: 'Soft Rosewood',
+    isLight: true, isGlow: false,
+    accentRgb: '176, 86, 106', accentBright: '#873346', accentContrast: '#ffffff',
+    bodyBg: '#fcf1f3', mainBg: '#ffffff', sectionBg: '#fef6f7', cardBg: '#ffffff', cardAlt: '#f9dde3', inputBg: '#fffafb',
+    text: '#2b1419', muted: '#754650', borderSoft: 'rgba(176, 86, 106, 0.32)',
+    btnSecBg: '#f9dde3', btnSecText: '#873346', btnGhostBg: '#f7ecee', btnGhostText: '#59353d',
+    kpBg: '#ffffff', kpText: '#2b1419', kpBorder: '#f0c2cc',
+    kpOpBg: '#e6f7ef', kpOpText: '#156f46', kpOpBorder: '#9edbc0',
+    kpDelBg: '#fee2e2', kpDelText: '#b91c1c', kpDelBorder: '#fca5a5',
+    kpEqBg: '#e0e7ff', kpEqText: '#3730a3', kpEqBorder: '#a5b4fc'
+  },
+  soft_iceblue: {
+    label: 'Soft Ice Blue',
+    isLight: true, isGlow: false,
+    accentRgb: '64, 123, 204', accentBright: '#244e8a', accentContrast: '#ffffff',
+    bodyBg: '#eef5fc', mainBg: '#fdfeff', sectionBg: '#f5f9fe', cardBg: '#ffffff', cardAlt: '#dcebfa', inputBg: '#f9fcff',
+    text: '#102138', muted: '#476285', borderSoft: 'rgba(64, 123, 204, 0.30)',
+    btnSecBg: '#dcebfa', btnSecText: '#244e8a', btnGhostBg: '#eaf1f8', btnGhostText: '#374e6b',
+    kpBg: '#ffffff', kpText: '#102138', kpBorder: '#bdd6f5',
+    kpOpBg: '#e6f7ef', kpOpText: '#156f46', kpOpBorder: '#9edbc0',
+    kpDelBg: '#fee2e2', kpDelText: '#b91c1c', kpDelBorder: '#fca5a5',
+    kpEqBg: '#fef3c7', kpEqText: '#92400e', kpEqBorder: '#fcd34d'
+  },
   dark_gold: {
     label: 'Emas Gelap (Klasik)',
     isLight: false, isGlow: false,
@@ -1506,6 +1725,66 @@ const APP_THEMES = {
     kpDelBg: '#3b1c1c', kpDelText: '#f7b5b5', kpDelBorder: '#753434',
     kpEqBg: '#24416e', kpEqText: '#d9e8ff', kpEqBorder: '#436eb0'
   },
+  dark_slate: {
+    label: 'Graphite Slate',
+    isLight: false, isGlow: false,
+    accentRgb: '148, 163, 184', accentBright: '#cbd5e1', accentContrast: '#0f172a',
+    bodyBg: '#0b0e13', mainBg: '#141922', sectionBg: '#10141c', cardBg: '#0d1118', cardAlt: '#1b2230', inputBg: '#090c10',
+    text: '#f1f5f9', muted: '#94a3b8', borderSoft: 'rgba(148, 163, 184, 0.36)',
+    btnSecBg: '#1e2636', btnSecText: '#e2e8f0', btnGhostBg: '#181e2b', btnGhostText: '#cbd5e1',
+    kpBg: '#19202e', kpText: '#f1f5f9', kpBorder: '#2d3748',
+    kpOpBg: '#183327', kpOpText: '#86efac', kpOpBorder: '#2c6148',
+    kpDelBg: '#36191f', kpDelText: '#fca5a5', kpDelBorder: '#702e3b',
+    kpEqBg: '#213b66', kpEqText: '#dbeafe', kpEqBorder: '#3b66ab'
+  },
+  dark_olive: {
+    label: 'Forest Olive',
+    isLight: false, isGlow: false,
+    accentRgb: '158, 179, 98', accentBright: '#c9e084', accentContrast: '#131a07',
+    bodyBg: '#0d1009', mainBg: '#161c10', sectionBg: '#12170d', cardBg: '#0f130a', cardAlt: '#202916', inputBg: '#0a0d07',
+    text: '#f2f5ea', muted: '#aeb897', borderSoft: 'rgba(158, 179, 98, 0.38)',
+    btnSecBg: '#242e18', btnSecText: '#d6eba0', btnGhostBg: '#1c2414', btnGhostText: '#d4dec0',
+    kpBg: '#1c2414', kpText: '#f2f5ea', kpBorder: '#364527',
+    kpOpBg: '#1b3622', kpOpText: '#92ebb0', kpOpBorder: '#316640',
+    kpDelBg: '#381b1b', kpDelText: '#f7b2b2', kpDelBorder: '#733232',
+    kpEqBg: '#223f66', kpEqText: '#d6e7ff', kpEqBorder: '#3f6ca8'
+  },
+  dark_burgundy: {
+    label: 'Bordeaux Wine',
+    isLight: false, isGlow: false,
+    accentRgb: '209, 92, 116', accentBright: '#f59ab0', accentContrast: '#1f080e',
+    bodyBg: '#12070a', mainBg: '#1d0d12', sectionBg: '#170a0e', cardBg: '#13080b', cardAlt: '#2b1219', inputBg: '#0d0507',
+    text: '#fae8ed', muted: '#c99ca7', borderSoft: 'rgba(209, 92, 116, 0.40)',
+    btnSecBg: '#30141c', btnSecText: '#ffb8c9', btnGhostBg: '#241016', btnGhostText: '#e6c3cc',
+    kpBg: '#241016', kpText: '#fae8ed', kpBorder: '#4a1f2b',
+    kpOpBg: '#183326', kpOpText: '#8ce8ba', kpOpBorder: '#2d6348',
+    kpDelBg: '#3d151d', kpDelText: '#ffa8b9', kpDelBorder: '#7a2637',
+    kpEqBg: '#25386b', kpEqText: '#d8e4ff', kpEqBorder: '#4360ab'
+  },
+  dark_teal: {
+    label: 'Deep Petrol',
+    isLight: false, isGlow: false,
+    accentRgb: '56, 178, 194', accentBright: '#8ce7f2', accentContrast: '#07181c',
+    bodyBg: '#071012', mainBg: '#0d1b1e', sectionBg: '#0a1518', cardBg: '#081214', cardAlt: '#11272b', inputBg: '#050c0e',
+    text: '#e6f6f8', muted: '#94c0c7', borderSoft: 'rgba(56, 178, 194, 0.38)',
+    btnSecBg: '#132c30', btnSecText: '#b5eff7', btnGhostBg: '#112124', btnGhostText: '#c5e2e6',
+    kpBg: '#112124', kpText: '#e6f6f8', kpBorder: '#1f4047',
+    kpOpBg: '#153628', kpOpText: '#86ebb9', kpOpBorder: '#27664a',
+    kpDelBg: '#331920', kpDelText: '#f7aebf', kpDelBorder: '#6e2e3e',
+    kpEqBg: '#1b3e69', kpEqText: '#d4e8ff', kpEqBorder: '#3468a8'
+  },
+  dark_plum: {
+    label: 'Midnight Plum',
+    isLight: false, isGlow: false,
+    accentRgb: '179, 118, 214', accentBright: '#ddb0f7', accentContrast: '#190a21',
+    bodyBg: '#0e0812', mainBg: '#180e1f', sectionBg: '#130b18', cardBg: '#100914', cardAlt: '#24142e', inputBg: '#0a050d',
+    text: '#f5ecfa', muted: '#bda3cc', borderSoft: 'rgba(179, 118, 214, 0.38)',
+    btnSecBg: '#291736', btnSecText: '#e9c9fc', btnGhostBg: '#201329', btnGhostText: '#decbe8',
+    kpBg: '#201329', kpText: '#f5ecfa', kpBorder: '#3f2452',
+    kpOpBg: '#173327', kpOpText: '#8ce8bd', kpOpBorder: '#2b6349',
+    kpDelBg: '#381622', kpDelText: '#ffa8c4', kpDelBorder: '#732942',
+    kpEqBg: '#22386e', kpEqText: '#d6e3ff', kpEqBorder: '#3e5fab'
+  },
   glow_cyber: {
     label: 'Cyber Neon Cyan Glow',
     isLight: false, isGlow: true,
@@ -1565,6 +1844,66 @@ const APP_THEMES = {
     kpOpBg: '#123329', kpOpText: '#7effd6', kpOpBorder: '#226652',
     kpDelBg: '#381220', kpDelText: '#ffa3c2', kpDelBorder: '#752441',
     kpEqBg: '#1a3770', kpEqText: '#c4dcff', kpEqBorder: '#3365bf'
+  },
+  glow_coral: {
+    label: 'Sunset Coral Glow',
+    isLight: false, isGlow: true,
+    accentRgb: '255, 118, 72', accentBright: '#ffb89e', accentContrast: '#210902',
+    bodyBg: '#110805', mainBg: '#1d0e09', sectionBg: '#160b07', cardBg: '#120906', cardAlt: '#2e160e', inputBg: '#0c0503',
+    text: '#fff0eb', muted: '#d6a696', borderSoft: 'rgba(255, 118, 72, 0.48)',
+    btnSecBg: '#33180f', btnSecText: '#ffc2ad', btnGhostBg: '#26130d', btnGhostText: '#edd0c7',
+    kpBg: '#26130d', kpText: '#fff0eb', kpBorder: '#572818',
+    kpOpBg: '#143325', kpOpText: '#7effc4', kpOpBorder: '#246648',
+    kpDelBg: '#3b1217', kpDelText: '#ffa3ae', kpDelBorder: '#7a222d',
+    kpEqBg: '#1b3669', kpEqText: '#c4dcff', kpEqBorder: '#3564bd'
+  },
+  glow_ice: {
+    label: 'Glacial Frost Glow',
+    isLight: false, isGlow: true,
+    accentRgb: '122, 206, 255', accentBright: '#c7ebff', accentContrast: '#041621',
+    bodyBg: '#060d12', mainBg: '#0b1720', sectionBg: '#081219', cardBg: '#070f15', cardAlt: '#102433', inputBg: '#04090d',
+    text: '#eef9ff', muted: '#9ac5de', borderSoft: 'rgba(122, 206, 255, 0.48)',
+    btnSecBg: '#12293b', btnSecText: '#d1eeff', btnGhostBg: '#0e1f2c', btnGhostText: '#c7e3f2',
+    kpBg: '#0e1f2c', kpText: '#eef9ff', kpBorder: '#1d4663',
+    kpOpBg: '#103329', kpOpText: '#7affdb', kpOpBorder: '#1e6652',
+    kpDelBg: '#33141c', kpDelText: '#ffa3b8', kpDelBorder: '#73283b',
+    kpEqBg: '#17386b', kpEqText: '#c7dfff', kpEqBorder: '#2e64bd'
+  },
+  glow_lime: {
+    label: 'Acid Lime Glow',
+    isLight: false, isGlow: true,
+    accentRgb: '166, 255, 56', accentBright: '#d4ff9c', accentContrast: '#121f02',
+    bodyBg: '#0a0f04', mainBg: '#121c07', sectionBg: '#0e1605', cardBg: '#0b1204', cardAlt: '#1d2e0b', inputBg: '#070b02',
+    text: '#f5ffe8', muted: '#b2cf8e', borderSoft: 'rgba(166, 255, 56, 0.48)',
+    btnSecBg: '#20330c', btnSecText: '#daffa8', btnGhostBg: '#18260a', btnGhostText: '#d6ebb8',
+    kpBg: '#18260a', kpText: '#f5ffe8', kpBorder: '#385716',
+    kpOpBg: '#103324', kpOpText: '#7effc4', kpOpBorder: '#1e6648',
+    kpDelBg: '#381318', kpDelText: '#ffa3b0', kpDelBorder: '#75242f',
+    kpEqBg: '#173866', kpEqText: '#c4dcff', kpEqBorder: '#2e64b5'
+  },
+  glow_crimson: {
+    label: 'Ruby Laser Glow',
+    isLight: false, isGlow: true,
+    accentRgb: '255, 68, 102', accentBright: '#ffa8b8', accentContrast: '#210308',
+    bodyBg: '#110407', mainBg: '#1e080d', sectionBg: '#17060a', cardBg: '#130508', cardAlt: '#300d15', inputBg: '#0c0305',
+    text: '#ffebef', muted: '#d69ca8', borderSoft: 'rgba(255, 68, 102, 0.50)',
+    btnSecBg: '#360e17', btnSecText: '#ffb3c1', btnGhostBg: '#260b11', btnGhostText: '#edc4cd',
+    kpBg: '#260b11', kpText: '#ffebef', kpBorder: '#591726',
+    kpOpBg: '#123326', kpOpText: '#7effc4', kpOpBorder: '#20664a',
+    kpDelBg: '#3d1016', kpDelText: '#ffa3b0', kpDelBorder: '#7d1e2b',
+    kpEqBg: '#1c3369', kpEqText: '#c4d8ff', kpEqBorder: '#355ebd'
+  },
+  glow_cobalt: {
+    label: 'Electric Cobalt Glow',
+    isLight: false, isGlow: true,
+    accentRgb: '77, 148, 255', accentBright: '#b8d4ff', accentContrast: '#041024',
+    bodyBg: '#060a14', mainBg: '#0b1224', sectionBg: '#080e1c', cardBg: '#070b17', cardAlt: '#111d38', inputBg: '#04070f',
+    text: '#ecf3ff', muted: '#97b2de', borderSoft: 'rgba(77, 148, 255, 0.48)',
+    btnSecBg: '#132242', btnSecText: '#c2daff', btnGhostBg: '#0f1930', btnGhostText: '#c5d8f5',
+    kpBg: '#0f1930', kpText: '#ecf3ff', kpBorder: '#1f376b',
+    kpOpBg: '#103329', kpOpText: '#7affdb', kpOpBorder: '#1e6652',
+    kpDelBg: '#36141e', kpDelText: '#ffa3bd', kpDelBorder: '#75263d',
+    kpEqBg: '#193a73', kpEqText: '#c9e0ff', kpEqBorder: '#3167c4'
   }
 };
 
@@ -1859,20 +2198,49 @@ const STAMP_OPTIONS={
 };
 const STAMP_ORDER=['paid','confirmed','vip','thankyou','none'];
 
+// 30 Tema Unik Kartu Nota & Kartu Unpaid (lama yang unik dipertahankan, duplikat digabung)
 const NOTA_PRESETS={
-  gold_dark:{rgb:[215,180,94],bright:[255,215,120],bg:'#13100a',surface:'#18140c',text:'#f6f0df',muted:'#bfb59c',isDark:true,decor:''},
-  toystory:{rgb:[26,115,216],bright:[15,74,156],bg:'#e8f5ff',surface:'#ffffff',text:'#13243a',muted:'#3b5678',isDark:false,decor:'toystory'},
-  powerpuff:{rgb:[222,58,136],bright:[158,24,90],bg:'#fff0f7',surface:'#ffffff',text:'#291421',muted:'#6e3b58',isDark:false,decor:'powerpuff'},
-  doraemon:{rgb:[0,126,224],bright:[0,82,163],bg:'#eaf6ff',surface:'#ffffff',text:'#10263e',muted:'#355a82',isDark:false,decor:'doraemon'},
-  cream_soft:{rgb:[168,118,56],bright:[120,78,28],bg:'#f7f1e6',surface:'#ffffff',text:'#241b11',muted:'#5e4e3a',isDark:false,decor:''},
-  mint_dark:{rgb:[86,204,166],bright:[130,240,204],bg:'#0c1714',surface:'#12221d',text:'#e7f7f1',muted:'#9ec7b8',isDark:true,decor:''},
-  sky_dark:{rgb:[104,174,235],bright:[148,208,255],bg:'#0d141d',surface:'#141f2c',text:'#eaf2fb',muted:'#9fb5ce',isDark:true,decor:''}
+  // 1-10: Soft Paper & Boutique (Terang Ramah Mata)
+  cream_soft:{label:'Krem Butik / Vanilla Brioche',rgb:[168,118,56],bright:[120,78,28],bg:'#faf5ec',surface:'#ffffff',text:'#291e12',muted:'#63523e',isDark:false,decor:''},
+  nota_celadon:{label:'Porcelain Celadon Mist',rgb:[29,122,153],bright:[16,86,110],bg:'#edf6fa',surface:'#ffffff',text:'#12273d',muted:'#456582',isDark:false,decor:''},
+  nota_matcha:{label:'Uji Matcha Linen',rgb:[46,115,80],bright:[27,79,53],bg:'#eef5ef',surface:'#ffffff',text:'#152b1f',muted:'#476b57',isDark:false,decor:''},
+  nota_strawberry:{label:'Strawberry Milk Glaze',rgb:[201,74,124],bright:[148,38,83],bg:'#fdf2f6',surface:'#ffffff',text:'#2d1622',muted:'#73455d',isDark:false,decor:''},
+  nota_apricot:{label:'Apricot Chiffon',rgb:[201,100,59],bright:[145,60,26],bg:'#fdf3ec',surface:'#ffffff',text:'#331b12',muted:'#784d3c',isDark:false,decor:''},
+  nota_wisteria:{label:'Wisteria Paper Studio',rgb:[112,82,184],bright:[76,50,140],bg:'#f3f0fa',surface:'#ffffff',text:'#221738',muted:'#5c4c80',isDark:false,decor:''},
+  nota_lemon:{label:'Lemon Tart Parchment',rgb:[166,123,30],bright:[117,84,12],bg:'#fcf8e8',surface:'#ffffff',text:'#2b2410',muted:'#6e5e2f',isDark:false,decor:''},
+  nota_eucalyptus:{label:'Eucalyptus Cloud',rgb:[62,107,82],bright:[37,74,53],bg:'#eff4f1',surface:'#ffffff',text:'#17261e',muted:'#496354',isDark:false,decor:''},
+  nota_rosewater:{label:'Almond Rosewater',rgb:[168,84,102],bright:[125,49,66],bg:'#faf0f2',surface:'#ffffff',text:'#2b181c',muted:'#704750',isDark:false,decor:''},
+  nota_cloudblue:{label:'Cloud Cotton Blue',rgb:[59,111,182],bright:[34,74,133],bg:'#eef4fb',surface:'#ffffff',text:'#142338',muted:'#486182',isDark:false,decor:''},
+
+  // 11-20: Dark Editorial & Low-Glare (Gelap Anti-Silau)
+  gold_dark:{label:'Emas Gelap / Brass Ledger',rgb:[215,180,94],bright:[255,215,120],bg:'#161410',surface:'#1e1b15',text:'#f4ede0',muted:'#c2b8a3',isDark:true,decor:''},
+  mint_dark:{label:'Mint Gelap / Botanical Jade',rgb:[84,184,150],bright:[130,240,204],bg:'#101a17',surface:'#162420',text:'#e5f5ef',muted:'#9ec7b8',isDark:true,decor:''},
+  sky_dark:{label:'Biru Tenang / Indigo Vault',rgb:[104,174,235],bright:[148,208,255],bg:'#101722',surface:'#172130',text:'#e6effa',muted:'#9fb5ce',isDark:true,decor:''},
+  nota_mulberry:{label:'Velvet Mulberry Noir',rgb:[212,110,148],bright:[252,167,199],bg:'#1a1116',surface:'#24171e',text:'#f7e8ee',muted:'#c9a3b2',isDark:true,decor:''},
+  nota_cacao:{label:'Roasted Cacao & Copper',rgb:[201,146,99],bright:[242,193,150],bg:'#1a130f',surface:'#241b15',text:'#f5EBE1',muted:'#c7b2a1',isDark:true,decor:''},
+  nota_slate:{label:'Graphite Slate Studio',rgb:[140,160,184],bright:[198,215,235],bg:'#141820',surface:'#1c222e',text:'#edf1f7',muted:'#9aa8ba',isDark:true,decor:''},
+  nota_olive:{label:'Forest Olive Reserve',rgb:[151,173,92],bright:[201,224,132],bg:'#151a10',surface:'#1d2416',text:'#f0f4e6',muted:'#aeb897',isDark:true,decor:''},
+  nota_bordeaux:{label:'Bordeaux Velvet',rgb:[199,88,112],bright:[245,149,170],bg:'#1b0e12',surface:'#26141a',text:'#f7e6EA',muted:'#c79ba5',isDark:true,decor:''},
+  nota_petrol:{label:'Deep Petrol Ocean',rgb:[69,166,181],bright:[132,226,240],bg:'#0e1a1d',surface:'#142529',text:'#e4f4f6',muted:'#96bfc4',isDark:true,decor:''},
+  nota_plum:{label:'Midnight Plum Ledger',rgb:[169,114,201],bright:[218,173,245],bg:'#160e1c',surface:'#201429',text:'#f2e9f7',muted:'#bca3cc',isDark:true,decor:''},
+
+  // 21-30: Character, Playful & Functional
+  toystory:{label:'Toy Story Andy’s Sky',rgb:[26,115,216],bright:[15,74,156],bg:'#e8f5ff',surface:'#ffffff',text:'#13243a',muted:'#3b5678',isDark:false,decor:'toystory'},
+  powerpuff:{label:'Powerpuff Pastel Trio',rgb:[222,58,136],bright:[158,24,90],bg:'#fff0f7',surface:'#ffffff',text:'#291421',muted:'#6e3b58',isDark:false,decor:'powerpuff'},
+  doraemon:{label:'Doraemon Pocket',rgb:[0,126,224],bright:[0,82,163],bg:'#eaf6ff',surface:'#ffffff',text:'#10263e',muted:'#355a82',isDark:false,decor:'doraemon'},
+  nota_catcafe:{label:'Cozy Calico Cat Café',rgb:[179,116,62],bright:[128,74,30],bg:'#fcf6ee',surface:'#ffffff',text:'#2b1d12',muted:'#70543e',isDark:false,decor:'catcafe'},
+  nota_cinema:{label:'Retro Cinema Ticket',rgb:[186,62,62],bright:[138,32,32],bg:'#fbf5e8',surface:'#fffdf8',text:'#261815',muted:'#6b524b',isDark:false,decor:'cinema'},
+  nota_rpg:{label:'Pixel RPG Quest Bill',rgb:[94,186,125],bright:[158,245,187],bg:'#151924',surface:'#1e2433',text:'#eef3ff',muted:'#9eacc9',isDark:true,decor:'rpg'},
+  nota_thermal:{label:'Thermal Minimarket Crisp',rgb:[55,65,81],bright:[17,24,39],bg:'#f3f4f6',surface:'#fcfbf7',text:'#1f2937',muted:'#4b5563',isDark:false,decor:'thermal'},
+  nota_sakura:{label:'Sakura Bento Box',rgb:[214,90,125],bright:[158,46,79],bg:'#fdf4f7',surface:'#ffffff',text:'#2e151d',muted:'#754856',isDark:false,decor:'sakura'},
+  nota_zen:{label:'Sage Minimalist Zen',rgb:[88,128,104],bright:[48,84,62],bg:'#f4f7f5',surface:'#fcfdfc',text:'#1b2921',muted:'#53695c',isDark:false,decor:''},
+  nota_aurora:{label:'Aurora Glass Soft',rgb:[110,196,214],bright:[173,238,250],bg:'#121722',surface:'#192030',text:'#edf5ff',muted:'#9cb2cc',isDark:true,decor:'aurora'}
 };
 
 let notaStyle={
   theme:'gold_dark',stamp:'paid',mode:'rgb',
   rgb:[215,180,94],bright:[255,215,120],
-  bg:'#13100a',surface:'#18140c',text:'#f6f0df',muted:'#bfb59c',
+  bg:'#161410',surface:'#1e1b15',text:'#f4ede0',muted:'#c2b8a3',
   isDark:true,decor:''
 };
 let notaLogoDataUrl='';
@@ -1940,10 +2308,12 @@ function setupKeypadTouchEffects(){
     }
 
     let fadeTimer=null;
+    let releaseTimer=null;
 
     btn.addEventListener('pointerdown',e=>{
       e.preventDefault();
       if(fadeTimer){clearTimeout(fadeTimer);fadeTimer=null;}
+      if(releaseTimer){clearTimeout(releaseTimer);releaseTimer=null;}
       if(document.activeElement&&(document.activeElement.tagName==='TEXTAREA'||document.activeElement.tagName==='INPUT')){
         document.activeElement.blur();
       }
@@ -1964,15 +2334,18 @@ function setupKeypadTouchEffects(){
 
     const releaseBtnPress=()=>{
       if(!btn.classList.contains('kp-pressed'))return;
-      btn.classList.remove('kp-pressed');
-      if(keypadTouchStyle!=='shimmer'&&keypadTouchStyle!=='inkbloom'&&keypadTouchStyle!=='mech'&&keypadTouchStyle!=='frosted'){
-        btn.classList.remove('kp-glow-fade');
-        void btn.offsetWidth;
-        btn.classList.add('kp-glow-fade');
-        fadeTimer=setTimeout(()=>{
+      if(releaseTimer){clearTimeout(releaseTimer);releaseTimer=null;}
+      releaseTimer=setTimeout(()=>{
+        btn.classList.remove('kp-pressed');
+        if(keypadTouchStyle!=='shimmer'&&keypadTouchStyle!=='inkbloom'&&keypadTouchStyle!=='mech'&&keypadTouchStyle!=='frosted'){
           btn.classList.remove('kp-glow-fade');
-        },420);
-      }
+          void btn.offsetWidth;
+          btn.classList.add('kp-glow-fade');
+          fadeTimer=setTimeout(()=>{
+            btn.classList.remove('kp-glow-fade');
+          },380);
+        }
+      },65);
     };
 
     btn.addEventListener('pointerup',releaseBtnPress);
@@ -2626,8 +2999,63 @@ function getNotaDecorSvgMarkup(decorKey,gradSuffix=''){
           <circle cx="16" cy="16" r="13" fill="#ffd43b" stroke="#c98a00" stroke-width="1.8"/>
           <line x1="4" y1="13" x2="28" y2="13" stroke="#c98a00" stroke-width="1.8"/>
           <circle cx="16" cy="19" r="2.6" fill="#7a4f00"/>
-          <line x1="16" y1="21" x2="16" y2="27" stroke="#7a4f00" stroke-width="1.8"/>
+          <line x1="16" y1="21" x2="16" y2="27" stroke="#c98a00" stroke-width="1.8"/>
         </g>
+      </svg>`;
+  }else if(decorKey==='catcafe'){
+    return `
+      <svg viewBox="0 0 400 320" width="100%" height="100%" preserveAspectRatio="none">
+        <g fill="#b3743e" opacity="0.11">
+          <ellipse cx="48" cy="52" rx="11" ry="8"/>
+          <circle cx="36" cy="39" r="4.2"/><circle cx="44" cy="35" r="4.2"/><circle cx="53" cy="35" r="4.2"/><circle cx="60" cy="40" r="4.2"/>
+          <ellipse cx="348" cy="268" rx="12" ry="9"/>
+          <circle cx="335" cy="254" r="4.5"/><circle cx="344" cy="250" r="4.5"/><circle cx="353" cy="250" r="4.5"/><circle cx="361" cy="255" r="4.5"/>
+        </g>
+      </svg>`;
+  }else if(decorKey==='cinema'){
+    return `
+      <svg viewBox="0 0 400 320" width="100%" height="100%" preserveAspectRatio="none">
+        <circle cx="0" cy="160" r="16" fill="#ba3e3e" opacity="0.22"/>
+        <circle cx="400" cy="160" r="16" fill="#ba3e3e" opacity="0.22"/>
+        <line x1="18" y1="160" x2="382" y2="160" stroke="#ba3e3e" stroke-width="1.2" stroke-dasharray="5 5" opacity="0.25"/>
+      </svg>`;
+  }else if(decorKey==='rpg'){
+    return `
+      <svg viewBox="0 0 400 320" width="100%" height="100%" preserveAspectRatio="none">
+        <rect x="8" y="8" width="384" height="304" fill="none" stroke="#5eba7d" stroke-width="2" stroke-dasharray="8 4" opacity="0.35"/>
+        <rect x="14" y="14" width="8" height="8" fill="#5eba7d" opacity="0.5"/>
+        <rect x="378" y="14" width="8" height="8" fill="#5eba7d" opacity="0.5"/>
+        <rect x="14" y="298" width="8" height="8" fill="#5eba7d" opacity="0.5"/>
+        <rect x="378" y="298" width="8" height="8" fill="#5eba7d" opacity="0.5"/>
+      </svg>`;
+  }else if(decorKey==='thermal'){
+    return `
+      <svg viewBox="0 0 400 320" width="100%" height="100%" preserveAspectRatio="none">
+        <line x1="14" y1="26" x2="386" y2="26" stroke="#374151" stroke-width="1" stroke-dasharray="3 3" opacity="0.28"/>
+        <line x1="14" y1="294" x2="386" y2="294" stroke="#374151" stroke-width="1" stroke-dasharray="3 3" opacity="0.28"/>
+      </svg>`;
+  }else if(decorKey==='sakura'){
+    return `
+      <svg viewBox="0 0 400 320" width="100%" height="100%" preserveAspectRatio="none">
+        <g fill="#f48fb1" opacity="0.24">
+          <ellipse cx="44" cy="42" rx="9" ry="5" transform="rotate(-25 44 42)"/>
+          <ellipse cx="355" cy="54" rx="10" ry="5" transform="rotate(30 355 54)"/>
+          <ellipse cx="340" cy="274" rx="9" ry="5" transform="rotate(-20 340 274)"/>
+          <ellipse cx="56" cy="268" rx="8" ry="4.5" transform="rotate(22 56 268)"/>
+        </g>
+      </svg>`;
+  }else if(decorKey==='aurora'){
+    const gid='aurGrad'+gradSuffix;
+    return `
+      <svg viewBox="0 0 400 320" width="100%" height="100%" preserveAspectRatio="none">
+        <defs>
+          <linearGradient id="${gid}" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.14"/>
+            <stop offset="50%" stop-color="#a78bfa" stop-opacity="0.12"/>
+            <stop offset="100%" stop-color="#34d399" stop-opacity="0.14"/>
+          </linearGradient>
+        </defs>
+        <rect x="0" y="0" width="400" height="320" fill="url(#${gid})"/>
       </svg>`;
   }
   return '';
@@ -2705,9 +3133,11 @@ function applyNotaStyleToDom(){
   if($('rgbInputs'))$('rgbInputs').style.display=notaStyle.mode==='rgb'?'grid':'none';
   if($('cmykInputs'))$('cmykInputs').style.display=notaStyle.mode==='cmyk'?'grid':'none';
 
-  document.querySelectorAll('.theme-pill').forEach(btn=>{
-    btn.classList.toggle('active',btn.dataset.theme===notaStyle.theme);
-  });
+  const sel1=$('notaThemeSelect');
+  const sel2=$('unpaidThemeSelect');
+  if(sel1&&sel1.value!==notaStyle.theme)sel1.value=notaStyle.theme;
+  if(sel2&&sel2.value!==notaStyle.theme)sel2.value=notaStyle.theme;
+
   syncStampDom();
   syncColorInputsFromRgb();
 }
@@ -2753,8 +3183,7 @@ function applyNotaThemePreset(presetKey){
   };
   applyNotaStyleToDom();
   saveNotaStyle();
-  const names={toystory:'Toy Story',powerpuff:'Powerpuff Girls',doraemon:'Doraemon',gold_dark:'Emas Gelap',cream_soft:'Krem Butik',mint_dark:'Mint Gelap',sky_dark:'Biru Tenang'};
-  if(names[presetKey])showNotice('Tema nota: '+names[presetKey],1800);
+  if(p.label)showNotice('Tema nota & tagihan: '+p.label,1800);
 }
 
 function setColorMode(mode){
@@ -3017,12 +3446,12 @@ function drawCanvasCharacterDecor(ctx,decorKey,W,H){
 
     ctx.fillStyle='#ffd43b';
     ctx.strokeStyle='#e03131';
-    ctx.lineWidth=2;
-    const sx=W-62,sy=H-58,spikes=5,outerR=15,innerR=6.5;
+    ctx.lineWidth=2.5;
+    const sx=W-72,sy=H-64,outer=20,inner=9;
     ctx.beginPath();
-    for(let i=0;i<spikes*2;i++){
-      const rad=i%2===0?outerR:innerR;
-      const ang=(Math.PI/spikes)*i - Math.PI/2;
+    for(let i=0;i<10;i++){
+      const rad=i%2===0?outer:inner;
+      const ang=(i*Math.PI/5)-Math.PI/2;
       const px=sx+Math.cos(ang)*rad;
       const py=sy+Math.sin(ang)*rad;
       if(i===0)ctx.moveTo(px,py);else ctx.lineTo(px,py);
@@ -3032,200 +3461,589 @@ function drawCanvasCharacterDecor(ctx,decorKey,W,H){
     ctx.stroke();
   }else if(decorKey==='powerpuff'){
     const gradTop=ctx.createLinearGradient(24,0,W-24,0);
-    gradTop.addColorStop(0,'rgba(255,107,157,0.24)');
-    gradTop.addColorStop(0.5,'rgba(77,171,247,0.24)');
-    gradTop.addColorStop(1,'rgba(81,207,102,0.24)');
+    gradTop.addColorStop(0,'rgba(255,107,157,0.22)');
+    gradTop.addColorStop(0.5,'rgba(77,171,247,0.22)');
+    gradTop.addColorStop(1,'rgba(81,207,102,0.22)');
     ctx.fillStyle=gradTop;
-    ctx.fillRect(24,24,W-48,22);
-    ctx.fillRect(24,H-46,W-48,22);
+    ctx.fillRect(24,24,W-48,44);
+    ctx.fillRect(24,H-68,W-48,44);
 
-    ctx.fillStyle='rgba(255,92,147,0.78)';
-    const hx=56,hy=H-52;
+    const hx=68,hy=H-54;
+    ctx.fillStyle='rgba(255,92,147,0.75)';
     ctx.beginPath();
     ctx.moveTo(hx,hy+10);
-    ctx.bezierCurveTo(hx,hy+2,hx-12,hy-2,hx-12,hy+5);
-    ctx.bezierCurveTo(hx-12,hy+12,hx,hy+18,hx,hy+22);
-    ctx.bezierCurveTo(hx,hy+18,hx+12,hy+12,hx+12,hy+5);
-    ctx.bezierCurveTo(hx+12,hy-2,hx,hy+2,hx,hy+10);
+    ctx.bezierCurveTo(hx-16,hy-4,hx-28,hy+12,hx,hy+28);
+    ctx.bezierCurveTo(hx+28,hy+12,hx+16,hy-4,hx,hy+10);
     ctx.fill();
 
-    ctx.fillStyle='rgba(77,171,247,0.55)';
-    ctx.beginPath();ctx.arc(W-66,H-46,11,0,Math.PI*2);ctx.fill();
-    ctx.fillStyle='rgba(81,207,102,0.55)';
-    ctx.beginPath();ctx.arc(W-52,H-40,8,0,Math.PI*2);ctx.fill();
+    ctx.fillStyle='rgba(116,192,252,0.78)';
+    ctx.beginPath();ctx.arc(W-78,H-48,13,0,Math.PI*2);ctx.fill();
+    ctx.fillStyle='rgba(105,219,124,0.78)';
+    ctx.beginPath();ctx.arc(W-62,H-42,9,0,Math.PI*2);ctx.fill();
   }else if(decorKey==='doraemon'){
-    ctx.fillStyle='rgba(0,136,232,0.10)';
-    ctx.beginPath();ctx.arc(W-44,44,46,0,Math.PI*2);ctx.fill();
-    ctx.beginPath();ctx.arc(46,H-46,48,0,Math.PI*2);ctx.fill();
+    ctx.fillStyle='rgba(0,136,232,0.12)';
+    ctx.beginPath();ctx.arc(W-56,52,44,0,Math.PI*2);ctx.fill();
+    ctx.beginPath();ctx.arc(60,H-54,48,0,Math.PI*2);ctx.fill();
 
-    ctx.fillStyle='rgba(255,255,255,0.88)';
+    ctx.fillStyle='rgba(255,255,255,0.85)';
     ctx.strokeStyle='#0088e8';
-    ctx.lineWidth=2;
+    ctx.lineWidth=2.5;
     ctx.beginPath();
-    ctx.arc(W/2,H-26,34,Math.PI,0,false);
+    ctx.arc(W/2,H-24,42,Math.PI,0,true);
     ctx.closePath();
     ctx.fill();
     ctx.stroke();
 
-    const bx=W-62,by=H-56;
+    const bx=W-68,by=H-58;
     ctx.fillStyle='#ffd43b';
-    ctx.strokeStyle='#b87c00';
-    ctx.lineWidth=2;
-    ctx.beginPath();ctx.arc(bx,by,13,0,Math.PI*2);ctx.fill();
-    ctx.beginPath();ctx.moveTo(bx-12,by-3);ctx.lineTo(bx+12,by-3);ctx.stroke();
-    ctx.fillStyle='#6e4900';
-    ctx.beginPath();ctx.arc(bx,by+3,2.5,0,Math.PI*2);ctx.fill();
-    ctx.beginPath();ctx.moveTo(bx,by+5);ctx.lineTo(bx,by+12);ctx.stroke();
+    ctx.strokeStyle='#c98a00';
+    ctx.lineWidth=2.5;
+    ctx.beginPath();ctx.arc(bx,by,16,0,Math.PI*2);ctx.fill();ctx.stroke();
+    ctx.beginPath();ctx.moveTo(bx-14,by-4);ctx.lineTo(bx+14,by-4);ctx.stroke();
+    ctx.fillStyle='#7a4f00';
+    ctx.beginPath();ctx.arc(bx,by+3,3.5,0,Math.PI*2);ctx.fill();
+    ctx.beginPath();ctx.moveTo(bx,by+6);ctx.lineTo(bx,by+14);ctx.stroke();
+  }else if(decorKey==='catcafe'){
+    ctx.fillStyle='rgba(179,116,62,0.13)';
+    const drawPaw=(px,py,s)=>{
+      ctx.beginPath();ctx.ellipse(px,py,14*s,10*s,0,0,Math.PI*2);ctx.fill();
+      [[-12,-13],[-4,-18],[5,-18],[13,-13]].forEach(([dx,dy])=>{
+        ctx.beginPath();ctx.arc(px+dx*s,py+dy*s,5*s,0,Math.PI*2);ctx.fill();
+      });
+    };
+    drawPaw(72,58,0.9);
+    drawPaw(W-76,H-64,1.0);
+  }else if(decorKey==='cinema'){
+    ctx.fillStyle='rgba(186,62,62,0.22)';
+    ctx.beginPath();ctx.arc(24,H/2,18,0,Math.PI*2);ctx.fill();
+    ctx.beginPath();ctx.arc(W-24,H/2,18,0,Math.PI*2);ctx.fill();
+  }else if(decorKey==='rpg'){
+    ctx.strokeStyle='rgba(94,186,125,0.42)';
+    ctx.lineWidth=3;
+    ctx.setLineDash([10,6]);
+    ctx.strokeRect(36,36,W-72,H-72);
+    ctx.setLineDash([]);
+    ctx.fillStyle='rgba(94,186,125,0.65)';
+    ctx.fillRect(42,42,10,10);
+    ctx.fillRect(W-52,42,10,10);
+    ctx.fillRect(42,H-52,10,10);
+    ctx.fillRect(W-52,H-52,10,10);
+  }else if(decorKey==='sakura'){
+    ctx.fillStyle='rgba(244,143,177,0.26)';
+    const drawPetal=(px,py,ang)=>{
+      ctx.save();ctx.translate(px,py);ctx.rotate(ang);
+      ctx.beginPath();ctx.ellipse(0,0,12,6,0,0,Math.PI*2);ctx.fill();
+      ctx.restore();
+    };
+    drawPetal(68,54,-0.4);
+    drawPetal(W-74,62,0.5);
+    drawPetal(W-82,H-58,-0.35);
+    drawPetal(74,H-62,0.4);
+  }else if(decorKey==='aurora'){
+    const aGrad=ctx.createLinearGradient(24,24,W-24,H-24);
+    aGrad.addColorStop(0,'rgba(56,189,248,0.14)');
+    aGrad.addColorStop(0.5,'rgba(167,139,250,0.12)');
+    aGrad.addColorStop(1,'rgba(52,211,153,0.14)');
+    ctx.fillStyle=aGrad;
+    ctx.fillRect(24,24,W-48,H-48);
   }
-
   ctx.restore();
 }
 
-function getNotaTitle(){
-  const custom=notaNameInput?notaNameInput.value.trim():'';
-  return custom?custom.toUpperCase():'GILDA VOICE CALCULATOR';
-}
-function getNotaSlug(){
-  const custom=notaNameInput?notaNameInput.value.trim().toLowerCase():'';
-  const slug=custom.replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'');
-  return slug||'gilda-calculator';
-}
-function syncNotaTitle(){
-  const title=getNotaTitle();
-  if(unpaidCardBrand)unpaidCardBrand.textContent=title+' • TAGIHAN';
-}
-function onNotaNameInput(){
-  try{
-    const val=notaNameInput?notaNameInput.value.trim():'';
-    if(val)localStorage.setItem(NOTA_NAME_KEY,val);
-    else localStorage.removeItem(NOTA_NAME_KEY);
-  }catch(e){}
-  syncNotaTitle();
-}
-function resetNotaName(){
-  if(notaNameInput)notaNameInput.value='';
-  try{localStorage.removeItem(NOTA_NAME_KEY);}catch(e){}
-  syncNotaTitle();
-  showNotice('Nama nota dikembalikan ke GILDA VOICE CALCULATOR.');
-}
-function loadSavedNotaName(){
-  try{
-    const saved=localStorage.getItem(NOTA_NAME_KEY);
-    if(saved&&notaNameInput)notaNameInput.value=saved;
-  }catch(e){}
-  syncNotaTitle();
+function drawCanvasBackgroundWatermark(ctx,W,H){
+  if(!notaWatermarkEnabled||!notaLogoImageObj||!notaLogoImageObj.complete)return;
+  const img=notaLogoImageObj;
+  const iw=img.naturalWidth||img.width||1;
+  const ih=img.naturalHeight||img.height||1;
+  const boxW=W-48,boxH=H-48;
+  const scale=Math.max(boxW/iw,boxH/ih);
+  const dw=iw*scale,dh=ih*scale;
+  const dx=24+(boxW-dw)/2;
+  const dy=24+(boxH-dh)/2;
+  ctx.save();
+  drawRoundRect(ctx,24,24,boxW,boxH,22);
+  ctx.clip();
+  ctx.globalAlpha=0.14;
+  ctx.drawImage(img,dx,dy,dw,dh);
+  ctx.restore();
 }
 
-function getFormattedPayLines(){
-  const method=savedPayInfo.method.trim();
-  const num=savedPayInfo.number.trim();
-  const rawHolder=savedPayInfo.holder.trim();
-  const extra=savedPayInfo.extra.trim();
-  const hasQris=!!savedQrisDataUrl;
-  if(!num&&!rawHolder&&!extra&&!hasQris)return null;
+function buildReceiptCanvas(){
+  const rawTotal=answer.textContent.trim();
+  const hasRealVal=rawTotal&&rawTotal!=='Hasil muncul di sini'&&rawTotal!=='Format belum dipahami';
+  const totalText=hasRealVal?rawTotal:'0';
+  const exprText=lastRawExpr||input.value.trim()||'Perhitungan instan';
+  const detailText=detail.textContent.trim();
+  const stampText=new Date().toLocaleString('id-ID',{day:'2-digit',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit'});
+  const notaTitle=getNotaBrandTitle();
+  const itemRows=lastInvoiceRows.length?lastInvoiceRows:buildItemizedLines(exprText,customItemNames);
 
-  const holderClean=rawHolder?(/^a\.?\s*n\.?\b/i.test(rawHolder)?rawHolder:('a.n. '+rawHolder)):'';
-  const mainLine=[method,num].filter(Boolean).join(': ')||(hasQris?'QRIS Pembayaran':'Info Pembayaran');
-  const subLine=[holderClean,extra].filter(Boolean).join(' • ');
-  return{method,num,holder:holderClean,extra,hasQris,mainLine,subLine};
-}
-function syncPayMethodPills(){
-  const cur=savedPayInfo.method.trim().toLowerCase();
-  document.querySelectorAll('.pay-pill').forEach(btn=>{
-    btn.classList.toggle('active',(btn.dataset.method||'').toLowerCase()===cur);
+  const [r,g,b]=notaStyle.rgb;
+  const [br,bg,bb]=getEffectiveBrightRgb(notaStyle);
+  const accentHex=`rgb(${r}, ${g}, ${b})`;
+  const brightHex=`rgb(${br}, ${bg}, ${bb})`;
+  const cardBg=notaStyle.bg||'#161410';
+  const surfaceBg=notaStyle.surface||'#1e1b15';
+  const mainText=notaStyle.text||'#f4ede0';
+  const mutedText=notaStyle.muted||'#c2b8a3';
+  const isDarkCard=notaStyle.isDark!==false;
+  const outerBg=isDarkCard?'#0d0c09':'#ebe4d8';
+  const hasLogo=!!(notaLogoImageObj&&notaLogoImageObj.complete);
+
+  const isPortrait=notaOrientation==='portrait';
+
+  if(isPortrait){
+    const W=760;
+    const probe=document.createElement('canvas').getContext('2d');
+    probe.font='bold 21px "Plus Jakarta Sans", Arial, sans-serif';
+    const exprLines=wrapCanvasText(probe,exprText,W-152);
+    const exprBoxH=Math.max(76,46+exprLines.length*28);
+    const itemsBoxH=itemRows.length?(56+itemRows.length*32):0;
+    const detailH=detailText?34:0;
+    const H=390+exprBoxH+itemsBoxH+detailH;
+
+    const canvas=document.createElement('canvas');
+    canvas.width=W;
+    canvas.height=H;
+    const ctx=canvas.getContext('2d');
+    if(!ctx)return null;
+
+    ctx.fillStyle=outerBg;
+    ctx.fillRect(0,0,W,H);
+
+    drawRoundRect(ctx,24,24,W-48,H-48,22);
+    ctx.fillStyle=cardBg;
+    ctx.fill();
+    drawCanvasBackgroundWatermark(ctx,W,H);
+    drawCanvasCharacterDecor(ctx,notaStyle.decor||'',W,H);
+    ctx.lineWidth=3;
+    ctx.strokeStyle=`rgba(${r}, ${g}, ${b}, 0.85)`;
+    ctx.stroke();
+
+    let headerTextX=52;
+    if(hasLogo){
+      const lx=52,ly=42,ls=46;
+      ctx.save();
+      drawRoundRect(ctx,lx,ly,ls,ls,10);
+      ctx.clip();
+      ctx.drawImage(notaLogoImageObj,lx,ly,ls,ls);
+      ctx.restore();
+      ctx.lineWidth=2;
+      ctx.strokeStyle=`rgba(${r}, ${g}, ${b}, 0.85)`;
+      drawRoundRect(ctx,lx,ly,ls,ls,10);
+      ctx.stroke();
+      headerTextX=lx+ls+14;
+    }
+
+    ctx.fillStyle=accentHex;
+    ctx.font='800 21px "Plus Jakarta Sans", Arial, sans-serif';
+    ctx.textAlign='left';
+    ctx.fillText(notaTitle,headerTextX,72);
+
+    ctx.fillStyle=mutedText;
+    ctx.font='17px "Plus Jakarta Sans", Arial, sans-serif';
+    ctx.textAlign='right';
+    ctx.fillText(stampText,W-52,72);
+
+    ctx.strokeStyle=`rgba(${r}, ${g}, ${b}, 0.35)`;
+    ctx.lineWidth=1.5;
+    ctx.beginPath();
+    ctx.moveTo(52,100);
+    ctx.lineTo(W-52,100);
+    ctx.stroke();
+
+    let curY=120;
+    drawRoundRect(ctx,52,curY,W-104,exprBoxH,14);
+    ctx.fillStyle=surfaceBg;
+    ctx.fill();
+    ctx.strokeStyle=`rgba(${r}, ${g}, ${b}, 0.42)`;
+    ctx.lineWidth=1.5;
+    ctx.stroke();
+
+    ctx.fillStyle=mutedText;
+    ctx.font='16px "Plus Jakarta Sans", Arial, sans-serif';
+    ctx.textAlign='left';
+    ctx.fillText('Input Perhitungan:',72,curY+28);
+
+    ctx.fillStyle=mainText;
+    ctx.font='bold 21px "Plus Jakarta Sans", Arial, sans-serif';
+    exprLines.forEach((ln,idx)=>{
+      ctx.fillText(ln,72,curY+56+idx*28);
+    });
+    curY+=exprBoxH+18;
+
+    if(itemRows.length){
+      drawRoundRect(ctx,52,curY,W-104,itemsBoxH,14);
+      ctx.fillStyle=surfaceBg;
+      ctx.fill();
+      ctx.strokeStyle=`rgba(${r}, ${g}, ${b}, 0.42)`;
+      ctx.lineWidth=1.5;
+      ctx.stroke();
+
+      ctx.fillStyle=accentHex;
+      ctx.font='bold 15px "Plus Jakarta Sans", Arial, sans-serif';
+      ctx.textAlign='left';
+      ctx.fillText('RINCIAN TRANSAKSI',72,curY+28);
+      ctx.textAlign='right';
+      ctx.fillText('NOMINAL',W-72,curY+28);
+
+      let rY=curY+56;
+      itemRows.forEach(item=>{
+        const isSub=item.kind==='sub',isMod=item.kind==='mod';
+        ctx.font=(isSub||isMod?'bold ':'')+'18px "Plus Jakarta Sans", Arial, sans-serif';
+        ctx.fillStyle=isSub?accentHex:(isMod?brightHex:mutedText);
+        ctx.textAlign='left';
+        ctx.fillText(item.label,72,rY);
+        const lblW=ctx.measureText(item.label).width;
+
+        ctx.fillStyle=isSub?accentHex:(isMod?brightHex:mainText);
+        ctx.font=(isSub||isMod?'bold ':'bold ')+'18px "JetBrains Mono", "Plus Jakarta Sans", Arial, sans-serif';
+        ctx.textAlign='right';
+        ctx.fillText(item.val,W-72,rY);
+        const valW=ctx.measureText(item.val).width;
+
+        const dStart=72+lblW+12,dEnd=W-72-valW-12;
+        if(dEnd>dStart+10){
+          ctx.save();
+          ctx.setLineDash([3,5]);
+          ctx.strokeStyle=`rgba(${r}, ${g}, ${b}, 0.4)`;
+          ctx.lineWidth=1.5;
+          ctx.beginPath();
+          ctx.moveTo(dStart,rY-4);
+          ctx.lineTo(dEnd,rY-4);
+          ctx.stroke();
+          ctx.restore();
+        }
+        rY+=32;
+      });
+      curY+=itemsBoxH+18;
+    }
+
+    const heroY=curY;
+    const heroH=156;
+    const grad=ctx.createRadialGradient(W/2,heroY+20,10,W/2,heroY+heroH/2,W*0.5);
+    grad.addColorStop(0,`rgba(${r}, ${g}, ${b}, 0.24)`);
+    grad.addColorStop(1,`rgba(${r}, ${g}, ${b}, 0.06)`);
+    drawRoundRect(ctx,52,heroY,W-104,heroH,18);
+    ctx.fillStyle=grad;
+    ctx.fill();
+    ctx.strokeStyle=`rgba(${r}, ${g}, ${b}, 0.85)`;
+    ctx.lineWidth=2.5;
+    ctx.stroke();
+
+    ctx.fillStyle=accentHex;
+    ctx.font='bold 18px "Plus Jakarta Sans", Arial, sans-serif';
+    ctx.textAlign='center';
+    ctx.fillText('★ GRAND TOTAL ★',W/2,heroY+42);
+
+    ctx.fillStyle=brightHex;
+    ctx.font='bold 56px "JetBrains Mono", "Plus Jakarta Sans", Arial, sans-serif';
+    ctx.fillText(totalText,W/2,heroY+112);
+
+    const activeStamp=STAMP_OPTIONS[notaStyle.stamp];
+    if(notaStyle.stamp!=='none'&&activeStamp&&activeStamp.label){
+      const stLabel=activeStamp.label;
+      const stStroke=activeStamp.color||accentHex;
+      const stFill=activeStamp.bg||`rgba(${r}, ${g}, ${b}, 0.16)`;
+      ctx.save();
+      ctx.translate(W-138,heroY+heroH-30);
+      ctx.rotate(-0.14);
+      ctx.font='900 14px "Plus Jakarta Sans", Arial, sans-serif';
+      const tw=ctx.measureText(stLabel).width;
+      const bw=tw+24,bh=28;
+      drawRoundRect(ctx,-bw/2,-bh/2,bw,bh,6);
+      ctx.fillStyle=stFill;
+      ctx.fill();
+      ctx.lineWidth=2;
+      ctx.strokeStyle=stStroke;
+      ctx.stroke();
+      ctx.fillStyle=stStroke;
+      ctx.textAlign='center';
+      ctx.textBaseline='middle';
+      ctx.fillText(stLabel,0,1);
+      ctx.restore();
+    }
+
+    let footY=heroY+heroH+32;
+    if(detailText){
+      ctx.fillStyle=mutedText;
+      ctx.font='17px "Plus Jakarta Sans", Arial, sans-serif';
+      ctx.textAlign='center';
+      ctx.fillText(detailText,W/2,footY);
+      footY+=32;
+    }
+
+    ctx.fillStyle=`rgba(${r}, ${g}, ${b}, 0.78)`;
+    ctx.font='15px "Plus Jakarta Sans", Arial, sans-serif';
+    ctx.textAlign='center';
+    ctx.fillText('Dibuat dengan '+notaTitle,W/2,H-44);
+
+    return canvas;
+  }
+
+  // Landscape (1080px)
+  const W=1080;
+  const colGap=24;
+  const innerW=W-104;
+  const leftColW=Math.round(innerW*0.44);
+  const rightColW=innerW-leftColW-colGap;
+
+  const probe=document.createElement('canvas').getContext('2d');
+  probe.font='bold 20px "Plus Jakarta Sans", Arial, sans-serif';
+  const exprLines=wrapCanvasText(probe,exprText,leftColW-36);
+  const exprBoxH=Math.max(88,48+exprLines.length*26);
+  const heroBoxH=166;
+  const leftStackH=exprBoxH+18+heroBoxH;
+
+  const hasItems=itemRows.length>0;
+  const itemsBoxH=hasItems?Math.max(leftStackH,64+itemRows.length*32):leftStackH;
+  const bodyH=hasItems?Math.max(leftStackH,itemsBoxH):leftStackH;
+  const detailH=detailText?32:0;
+  const H=188+bodyH+detailH;
+
+  const canvas=document.createElement('canvas');
+  canvas.width=W;
+  canvas.height=H;
+  const ctx=canvas.getContext('2d');
+  if(!ctx)return null;
+
+  ctx.fillStyle=outerBg;
+  ctx.fillRect(0,0,W,H);
+
+  drawRoundRect(ctx,24,24,W-48,H-48,22);
+  ctx.fillStyle=cardBg;
+  ctx.fill();
+  drawCanvasBackgroundWatermark(ctx,W,H);
+  drawCanvasCharacterDecor(ctx,notaStyle.decor||'',W,H);
+  ctx.lineWidth=3;
+  ctx.strokeStyle=`rgba(${r}, ${g}, ${b}, 0.85)`;
+  ctx.stroke();
+
+  let headerTextX=52;
+  if(hasLogo){
+    const lx=52,ly=42,ls=46;
+    ctx.save();
+    drawRoundRect(ctx,lx,ly,ls,ls,10);
+    ctx.clip();
+    ctx.drawImage(notaLogoImageObj,lx,ly,ls,ls);
+    ctx.restore();
+    ctx.lineWidth=2;
+    ctx.strokeStyle=`rgba(${r}, ${g}, ${b}, 0.85)`;
+    drawRoundRect(ctx,lx,ly,ls,ls,10);
+    ctx.stroke();
+    headerTextX=lx+ls+14;
+  }
+
+  ctx.fillStyle=accentHex;
+  ctx.font='800 22px "Plus Jakarta Sans", Arial, sans-serif';
+  ctx.textAlign='left';
+  ctx.fillText(notaTitle,headerTextX,72);
+
+  ctx.fillStyle=mutedText;
+  ctx.font='17px "Plus Jakarta Sans", Arial, sans-serif';
+  ctx.textAlign='right';
+  ctx.fillText(stampText,W-52,72);
+
+  ctx.strokeStyle=`rgba(${r}, ${g}, ${b}, 0.35)`;
+  ctx.lineWidth=1.5;
+  ctx.beginPath();
+  ctx.moveTo(52,100);
+  ctx.lineTo(W-52,100);
+  ctx.stroke();
+
+  const topY=118;
+  const leftX=52;
+  const rightX=leftX+leftColW+colGap;
+  const activeLeftW=hasItems?leftColW:innerW;
+
+  drawRoundRect(ctx,leftX,topY,activeLeftW,exprBoxH,14);
+  ctx.fillStyle=surfaceBg;
+  ctx.fill();
+  ctx.strokeStyle=`rgba(${r}, ${g}, ${b}, 0.42)`;
+  ctx.lineWidth=1.5;
+  ctx.stroke();
+
+  ctx.fillStyle=mutedText;
+  ctx.font='15px "Plus Jakarta Sans", Arial, sans-serif';
+  ctx.textAlign='left';
+  ctx.fillText('Input Perhitungan:',leftX+18,topY+27);
+
+  ctx.fillStyle=mainText;
+  ctx.font='bold 20px "Plus Jakarta Sans", Arial, sans-serif';
+  const activeExprLines=hasItems?exprLines:wrapCanvasText(probe,exprText,innerW-36);
+  activeExprLines.forEach((ln,idx)=>{
+    ctx.fillText(ln,leftX+18,topY+54+idx*26);
   });
+
+  const heroY=topY+exprBoxH+18;
+  const grad=ctx.createRadialGradient(leftX+activeLeftW/2,heroY+20,10,leftX+activeLeftW/2,heroY+heroBoxH/2,activeLeftW*0.55);
+  grad.addColorStop(0,`rgba(${r}, ${g}, ${b}, 0.24)`);
+  grad.addColorStop(1,`rgba(${r}, ${g}, ${b}, 0.06)`);
+  drawRoundRect(ctx,leftX,heroY,activeLeftW,heroBoxH,18);
+  ctx.fillStyle=grad;
+  ctx.fill();
+  ctx.strokeStyle=`rgba(${r}, ${g}, ${b}, 0.85)`;
+  ctx.lineWidth=2.5;
+  ctx.stroke();
+
+  ctx.fillStyle=accentHex;
+  ctx.font='bold 17px "Plus Jakarta Sans", Arial, sans-serif';
+  ctx.textAlign='center';
+  ctx.fillText('★ GRAND TOTAL ★',leftX+activeLeftW/2,heroY+42);
+
+  ctx.fillStyle=brightHex;
+  ctx.font='bold 52px "JetBrains Mono", "Plus Jakarta Sans", Arial, sans-serif';
+  ctx.fillText(totalText,leftX+activeLeftW/2,heroY+110);
+
+  const activeStamp=STAMP_OPTIONS[notaStyle.stamp];
+  if(notaStyle.stamp!=='none'&&activeStamp&&activeStamp.label){
+    const stLabel=activeStamp.label;
+    const stStroke=activeStamp.color||accentHex;
+    const stFill=activeStamp.bg||`rgba(${r}, ${g}, ${b}, 0.16)`;
+    ctx.save();
+    ctx.translate(leftX+activeLeftW-82,heroY+heroBoxH-26);
+    ctx.rotate(-0.14);
+    ctx.font='900 13px "Plus Jakarta Sans", Arial, sans-serif';
+    const tw=ctx.measureText(stLabel).width;
+    const bw=tw+22,bh=26;
+    drawRoundRect(ctx,-bw/2,-bh/2,bw,bh,6);
+    ctx.fillStyle=stFill;
+    ctx.fill();
+    ctx.lineWidth=2;
+    ctx.strokeStyle=stStroke;
+    ctx.stroke();
+    ctx.fillStyle=stStroke;
+    ctx.textAlign='center';
+    ctx.textBaseline='middle';
+    ctx.fillText(stLabel,0,1);
+    ctx.restore();
+  }
+
+  if(hasItems){
+    drawRoundRect(ctx,rightX,topY,rightColW,bodyH,14);
+    ctx.fillStyle=surfaceBg;
+    ctx.fill();
+    ctx.strokeStyle=`rgba(${r}, ${g}, ${b}, 0.42)`;
+    ctx.lineWidth=1.5;
+    ctx.stroke();
+
+    ctx.fillStyle=accentHex;
+    ctx.font='bold 15px "Plus Jakarta Sans", Arial, sans-serif';
+    ctx.textAlign='left';
+    ctx.fillText('RINCIAN TRANSAKSI',rightX+20,topY+28);
+    ctx.textAlign='right';
+    ctx.fillText('NOMINAL',rightX+rightColW-20,topY+28);
+
+    let rY=topY+58;
+    itemRows.forEach(item=>{
+      const isSub=item.kind==='sub',isMod=item.kind==='mod';
+      ctx.font=(isSub||isMod?'bold ':'')+'18px "Plus Jakarta Sans", Arial, sans-serif';
+      ctx.fillStyle=isSub?accentHex:(isMod?brightHex:mutedText);
+      ctx.textAlign='left';
+      ctx.fillText(item.label,rightX+20,rY);
+      const lblW=ctx.measureText(item.label).width;
+
+      ctx.fillStyle=isSub?accentHex:(isMod?brightHex:mainText);
+      ctx.font='bold 18px "JetBrains Mono", "Plus Jakarta Sans", Arial, sans-serif';
+      ctx.textAlign='right';
+      ctx.fillText(item.val,rightX+rightColW-20,rY);
+      const valW=ctx.measureText(item.val).width;
+
+      const dStart=rightX+20+lblW+12,dEnd=rightX+rightColW-20-valW-12;
+      if(dEnd>dStart+10){
+        ctx.save();
+        ctx.setLineDash([3,5]);
+        ctx.strokeStyle=`rgba(${r}, ${g}, ${b}, 0.4)`;
+        ctx.lineWidth=1.5;
+        ctx.beginPath();
+        ctx.moveTo(dStart,rY-4);
+        ctx.lineTo(dEnd,rY-4);
+        ctx.stroke();
+        ctx.restore();
+      }
+      rY+=32;
+    });
+  }
+
+  if(detailText){
+    ctx.fillStyle=mutedText;
+    ctx.font='16px "Plus Jakarta Sans", Arial, sans-serif';
+    ctx.textAlign='center';
+    ctx.fillText(detailText,W/2,topY+bodyH+26);
+  }
+
+  ctx.fillStyle=`rgba(${r}, ${g}, ${b}, 0.78)`;
+  ctx.font='15px "Plus Jakarta Sans", Arial, sans-serif';
+  ctx.textAlign='center';
+  ctx.fillText('Dibuat dengan '+notaTitle,W/2,H-38);
+
+  return canvas;
 }
-function syncUnpaidPayPreview(){
-  const info=getFormattedPayLines();
-  const btn=$('unpaidPayToggleBtn');
-  if(btn){
-    if(info){
-      const label=info.hasQris&&info.method&&info.method!=='QRIS'
-        ?(info.method+' + QRIS')
-        :(info.hasQris?'QRIS':(info.method||'Rek'));
-      btn.textContent='💳 '+label+' ✓';
-    }else{
-      btn.textContent='💳 Atur Rek / QRIS';
-    }
-  }
-  if(unpaidQrisThumb){
-    if(savedQrisDataUrl){
-      unpaidQrisThumb.src=savedQrisDataUrl;
-      unpaidQrisThumb.classList.add('show');
-    }else{
-      unpaidQrisThumb.removeAttribute('src');
-      unpaidQrisThumb.classList.remove('show');
-    }
-  }
-  if(qrisStatusTxt){
-    qrisStatusTxt.textContent=savedQrisDataUrl?'✓ Foto QRIS tersimpan':'Belum ada foto QRIS';
-  }
-  if(!unpaidPayPreview)return;
-  if(!info){
-    unpaidPayPreview.classList.remove('show');
+
+function downloadCanvasPng(canvas,filename){
+  const url=canvas.toDataURL('image/png');
+  const a=document.createElement('a');
+  a.href=url;
+  a.download=filename;
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+}
+
+function shareReceiptImage(){
+  const rawTotal=answer.textContent.trim();
+  const hasRealVal=rawTotal&&rawTotal!=='Hasil muncul di sini'&&rawTotal!=='Format belum dipahami';
+  if(!hasRealVal&&!input.value.trim()){
+    showNotice('Hitung transaksi dulu sebelum membagikan nota.',2600);
     return;
   }
-  unpaidPayPreview.classList.add('show');
-  if(unpaidPayPrevMain)unpaidPayPrevMain.textContent=info.mainLine;
-  if(unpaidPayPrevSub){
-    unpaidPayPrevSub.textContent=info.subLine;
-    unpaidPayPrevSub.style.display=info.subLine?'block':'none';
+  const canvas=buildReceiptCanvas();
+  if(!canvas){
+    showNotice('Gagal membuat gambar nota.',2600);
+    return;
   }
-}
-function savePayInfoStorage(){
-  try{localStorage.setItem(UNPAID_PAY_KEY,JSON.stringify(savedPayInfo));}catch(e){}
-  const tag=$('unpaidPaySavedTag');
-  if(tag)tag.textContent='✓ Tersimpan otomatis';
-}
-function applyQrisDataUrl(dataUrl){
-  savedQrisDataUrl=dataUrl||'';
-  if(savedQrisDataUrl){
-    const im=new Image();
-    im.onload=()=>{savedQrisImageObj=im;};
-    im.src=savedQrisDataUrl;
-  }else{
-    savedQrisImageObj=null;
-  }
-  syncUnpaidPayPreview();
-}
-function handleQrisUpload(ev){
-  const file=ev?.target?.files?.[0];
-  if(!file)return;
-  const reader=new FileReader();
-  reader.onload=()=>{
-    const rawUrl=String(reader.result||'');
-    const tmpImg=new Image();
-    tmpImg.onload=()=>{
-      const maxDim=800;
-      const ratio=Math.min(1,maxDim/Math.max(tmpImg.width||1,tmpImg.height||1));
-      const c=document.createElement('canvas');
-      c.width=Math.max(120,Math.round((tmpImg.width||240)*ratio));
-      c.height=Math.max(120,Math.round((tmpImg.height||240)*ratio));
-      const cx=c.getContext('2d');
-      if(cx){
-        cx.imageSmoothingEnabled=false;
-        cx.fillStyle='#ffffff';
-        cx.fillRect(0,0,c.width,c.height);
-        cx.drawImage(tmpImg,0,0,c.width,c.height);
-        const compressed=c.toDataURL('image/png');
-        try{localStorage.setItem(UNPAID_QRIS_KEY,compressed);}catch(e){}
-        applyQrisDataUrl(compressed);
-        showNotice('Gambar QRIS HD disimpan permanen.');
+  const fileName='nota-'+getNotaSlug()+'-'+Date.now()+'.png';
+  canvas.toBlob(async blob=>{
+    if(!blob){
+      downloadCanvasPng(canvas,fileName);
+      showNotice('Gambar nota diunduh!',2600);
+      return;
+    }
+    const file=new File([blob],fileName,{type:'image/png'});
+    if(navigator.canShare&&navigator.canShare({files:[file]})&&navigator.share){
+      try{
+        await navigator.share({
+          files:[file],
+          title:getNotaBrandTitle(),
+          text:'Nota perhitungan: '+rawTotal
+        });
+        showNotice('Nota berhasil dibagikan!',2600);
         return;
+      }catch(err){
+        if(err&&err.name==='AbortError')return;
       }
-      try{localStorage.setItem(UNPAID_QRIS_KEY,rawUrl);}catch(e){}
-      applyQrisDataUrl(rawUrl);
-    };
-    tmpImg.src=rawUrl;
-  };
-  reader.readAsDataURL(file);
-  ev.target.value='';
+    }
+    downloadCanvasPng(canvas,fileName);
+    showNotice('Gambar nota diunduh ke perangkat!',3000);
+  },'image/png');
 }
-function clearSavedQrisImage(){
-  try{localStorage.removeItem(UNPAID_QRIS_KEY);}catch(e){}
-  applyQrisDataUrl('');
-  showNotice('Gambar QRIS dihapus.');
+
+function toggleUnpaidPaySettings(){
+  const box=$('unpaidPaySettings');
+  const btn=$('unpaidPayToggleBtn');
+  if(!box)return;
+  const open=box.classList.toggle('open');
+  if(btn)btn.classList.toggle('active',open);
 }
+
+function syncPayMethodPills(){
+  const cur=(savedPayInfo.method||'').trim().toLowerCase();
+  document.querySelectorAll('.pay-pill').forEach(p=>{
+    const m=(p.dataset.method||'').toLowerCase();
+    p.classList.toggle('active',m===cur);
+  });
+}
+
 function selectPayMethod(methodName){
   savedPayInfo.method=methodName;
   if(payMethodInput)payMethodInput.value=methodName;
@@ -3233,36 +4051,105 @@ function selectPayMethod(methodName){
   savePayInfoStorage();
   syncUnpaidPayPreview();
 }
+
 function onPayInfoChange(){
   savedPayInfo={
-    method:payMethodInput?payMethodInput.value:'',
-    number:payNumberInput?payNumberInput.value:'',
-    holder:payHolderInput?payHolderInput.value:'',
-    extra:payExtraInput?payExtraInput.value:''
+    method:payMethodInput?payMethodInput.value.trim():'',
+    number:payNumberInput?payNumberInput.value.trim():'',
+    holder:payHolderInput?payHolderInput.value.trim():'',
+    extra:payExtraInput?payExtraInput.value.trim():''
   };
   syncPayMethodPills();
   savePayInfoStorage();
   syncUnpaidPayPreview();
 }
-function toggleUnpaidPaySettings(){
-  const panel=$('unpaidPaySettings');
-  const btn=$('unpaidPayToggleBtn');
-  if(!panel)return;
-  const open=panel.classList.toggle('open');
-  if(btn)btn.classList.toggle('active',open);
+
+function savePayInfoStorage(){
+  try{
+    localStorage.setItem(UNPAID_PAY_KEY,JSON.stringify(savedPayInfo));
+    const tag=$('unpaidPaySavedTag');
+    if(tag)tag.textContent='✓ Tersimpan otomatis';
+  }catch(e){}
 }
+
 function clearSavedPayInfo(){
   savedPayInfo={method:'DANA',number:'',holder:'',extra:''};
   if(payMethodInput)payMethodInput.value='DANA';
   if(payNumberInput)payNumberInput.value='';
   if(payHolderInput)payHolderInput.value='';
   if(payExtraInput)payExtraInput.value='';
-  try{localStorage.removeItem(UNPAID_PAY_KEY);}catch(e){}
   syncPayMethodPills();
+  savePayInfoStorage();
   syncUnpaidPayPreview();
-  showNotice('Teks rekening / pembayaran dihapus.');
+  showNotice('Teks rekening/e-wallet direset.',2000);
 }
-function loadSavedPayInfo(){
+
+function applyQrisDataUrl(dataUrl){
+  savedQrisDataUrl=dataUrl||'';
+  if(savedQrisDataUrl){
+    const im=new Image();
+    im.onload=()=>{
+      savedQrisImageObj=im;
+      syncUnpaidPayPreview();
+    };
+    im.src=savedQrisDataUrl;
+    if(unpaidQrisThumb){
+      unpaidQrisThumb.src=savedQrisDataUrl;
+      unpaidQrisThumb.classList.add('show');
+    }
+    if(qrisStatusTxt)qrisStatusTxt.textContent='✓ QRIS tersimpan permanen';
+  }else{
+    savedQrisImageObj=null;
+    if(unpaidQrisThumb){
+      unpaidQrisThumb.removeAttribute('src');
+      unpaidQrisThumb.classList.remove('show');
+    }
+    if(qrisStatusTxt)qrisStatusTxt.textContent='Belum ada foto QRIS';
+  }
+  syncUnpaidPayPreview();
+}
+
+function handleQrisUpload(ev){
+  const file=ev?.target?.files?.[0];
+  if(!file)return;
+  const reader=new FileReader();
+  reader.onload=()=>{
+    const rawUrl=String(reader.result||'');
+    const tmp=new Image();
+    tmp.onload=()=>{
+      const maxDim=520;
+      const ratio=Math.min(1,maxDim/Math.max(tmp.width||1,tmp.height||1));
+      const c=document.createElement('canvas');
+      c.width=Math.max(120,Math.round((tmp.width||260)*ratio));
+      c.height=Math.max(120,Math.round((tmp.height||260)*ratio));
+      const cx=c.getContext('2d');
+      if(cx){
+        cx.fillStyle='#ffffff';
+        cx.fillRect(0,0,c.width,c.height);
+        cx.drawImage(tmp,0,0,c.width,c.height);
+        const compressed=c.toDataURL('image/jpeg',0.86);
+        try{
+          localStorage.setItem(UNPAID_QRIS_KEY,compressed);
+          applyQrisDataUrl(compressed);
+          showNotice('Foto QRIS disimpan permanen!',2400);
+        }catch(e){
+          showNotice('Ukuran foto QRIS terlalu besar untuk penyimpanan browser.',3200);
+        }
+      }
+    };
+    tmp.src=rawUrl;
+  };
+  reader.readAsDataURL(file);
+  ev.target.value='';
+}
+
+function clearSavedQrisImage(){
+  try{localStorage.removeItem(UNPAID_QRIS_KEY);}catch(e){}
+  applyQrisDataUrl('');
+  showNotice('Foto QRIS dihapus.',2000);
+}
+
+function loadSavedUnpaidPayInfo(){
   try{
     const raw=localStorage.getItem(UNPAID_PAY_KEY);
     if(raw){
@@ -3286,914 +4173,965 @@ function loadSavedPayInfo(){
   try{
     const savedQris=localStorage.getItem(UNPAID_QRIS_KEY);
     if(savedQris)applyQrisDataUrl(savedQris);
-    else syncUnpaidPayPreview();
-  }catch(e){
-    syncUnpaidPayPreview();
-  }
+  }catch(e){}
+  syncUnpaidPayPreview();
 }
 
-function buildReceiptCanvas(exprText,curAns,noteTxt,overrideOpts){
-  const isPortrait=notaOrientation==='portrait';
-  const scale=2;
-  const W=isPortrait?480:680;
-  const probe=document.createElement('canvas').getContext('2d');
-  if(!probe)return null;
+function getFormattedPayLines(){
+  const m=(savedPayInfo.method||'').trim();
+  const num=(savedPayInfo.number||'').trim();
+  const holder=(savedPayInfo.holder||'').trim();
+  const extra=(savedPayInfo.extra||'').trim();
+  const hasQris=!!savedQrisDataUrl;
+  if(!num&&!holder&&!extra&&!hasQris)return null;
 
-  const isUnpaidMode=!!(overrideOpts&&overrideOpts.forceUnpaid);
-  const namesMap=(overrideOpts&&overrideOpts.itemNames)?overrideOpts.itemNames:customItemNames;
-  const buyerName=isUnpaidMode?(unpaidBuyerInput?.value.trim()||''):'';
-  const dueText=isUnpaidMode?(unpaidDueInput?.value.trim()||''):'';
-  const metaHeader=[buyerName?('Kepada: '+buyerName):'',dueText?('Ket: '+dueText):''].filter(Boolean).join('  •  ');
-  const metaOffset=metaHeader?28:0;
+  let mainLine='';
+  if(m&&num)mainLine=m+': '+num;
+  else if(num)mainLine=num;
+  else if(m)mainLine='Metode: '+m;
+  else mainLine='Scan QRIS di bawah ini';
 
-  const invRows=buildItemizedLines(exprText,namesMap);
-  const rowH=28;
-  const invBoxH=Math.max(82,invRows.length*rowH+44);
-
-  probe.font='13px Arial, sans-serif';
-  const noteLines=noteTxt?wrapCanvasText(probe,noteTxt,W-110):[];
-  const noteLineH=19;
-  const noteBlockH=noteLines.length?(noteLines.length*noteLineH+12):0;
-
-  const payInfo=isUnpaidMode?getFormattedPayLines():null;
-  const hasQrisOnCanvas=!!(payInfo&&savedQrisImageObj);
-
-  let qrDrawW=0,qrDrawH=0,qrBoxPad=12;
-  if(hasQrisOnCanvas){
-    const natW=savedQrisImageObj.width||250;
-    const natH=savedQrisImageObj.height||250;
-    const targetW=isPortrait?210:256;
-    const targetH=Math.round((natH/natW)*targetW);
-    const maxQrH=isPortrait?270:340;
-    if(targetH>maxQrH){
-      qrDrawH=maxQrH;
-      qrDrawW=Math.round((natW/natH)*maxQrH);
-    }else{
-      qrDrawW=targetW;
-      qrDrawH=Math.max(160,targetH);
-    }
-  }
-
-  const textBlockH=payInfo?(payInfo.subLine?68:48):0;
-  const qrisSectionH=hasQrisOnCanvas?(qrDrawH+qrBoxPad*2+34):0;
-  const payBoxH=payInfo?(textBlockH+qrisSectionH+14):0;
-  const payGap=payInfo?14:0;
-
-  const totalBoxH=isPortrait?118:112;
-  const rawContentH=346+metaOffset+invBoxH+noteBlockH+payBoxH+payGap+(totalBoxH-112);
-  const minPortraitH=Math.round(W*1.25);
-  const H=isPortrait?Math.max(minPortraitH,rawContentH):rawContentH;
-
-  const canvas=document.createElement('canvas');
-  canvas.width=W*scale;
-  canvas.height=H*scale;
-  const ctx=canvas.getContext('2d');
-  if(!ctx)return null;
-  ctx.scale(scale,scale);
-
-  const [r,g,b]=notaStyle.rgb;
-  const [br,bg,bb]=getEffectiveBrightRgb(notaStyle);
-  const bgCol=notaStyle.bg;
-  const surfCol=notaStyle.surface;
-  const textCol=notaStyle.text;
-  const mutedCol=notaStyle.muted;
-  const isLightTheme=notaStyle.isDark===false;
-  const accentStr=`rgb(${r}, ${g}, ${b})`;
-  const brightStr=`rgb(${br}, ${bg}, ${bb})`;
-
-  ctx.fillStyle=isLightTheme?'#d9e2ec':'#101010';
-  ctx.fillRect(0,0,W,H);
-
-  drawRoundRect(ctx,22,22,W-44,H-44,22);
-  ctx.fillStyle=bgCol;
-  ctx.fill();
-
-  if(!isUnpaidMode&&notaLogoImageObj&&notaWatermarkEnabled){
-    ctx.save();
-    drawRoundRect(ctx,22,22,W-44,H-44,22);
-    ctx.clip();
-    ctx.globalAlpha=0.14;
-    const iw=notaLogoImageObj.width||1;
-    const ih=notaLogoImageObj.height||1;
-    const cardW=W-44,cardH=H-44;
-    const scaleCover=Math.max(cardW/iw,cardH/ih);
-    const dw=iw*scaleCover,dh=ih*scaleCover;
-    const dx=22+(cardW-dw)/2,dy=22+(cardH-dh)/2;
-    ctx.drawImage(notaLogoImageObj,dx,dy,dw,dh);
-    ctx.restore();
-  }
-
-  if(notaStyle.decor){
-    drawCanvasCharacterDecor(ctx,notaStyle.decor,W,H);
-  }
-
-  ctx.lineWidth=2.5;
-  ctx.strokeStyle=accentStr;
-  drawRoundRect(ctx,22,22,W-44,H-44,22);
-  ctx.stroke();
-
-  const nowStr=new Date().toLocaleDateString('id-ID',{day:'2-digit',month:'short',year:'numeric'})+' • '+new Date().toLocaleTimeString('id-ID',{hour:'2-digit',minute:'2-digit'});
-  ctx.fillStyle=mutedCol;
-  ctx.font=isPortrait?'bold 11px Arial, sans-serif':'bold 12.5px Arial, sans-serif';
-  ctx.textAlign='right';
-  const dateWidth=ctx.measureText(nowStr).width;
-  ctx.fillText(nowStr,W-44,64);
-
-  let titleX=44;
-  if(notaLogoImageObj){
-    const logoSize=30;
-    const logoY=46;
-    ctx.save();
-    drawRoundRect(ctx,44,logoY,logoSize,logoSize,8);
-    ctx.clip();
-    ctx.drawImage(notaLogoImageObj,44,logoY,logoSize,logoSize);
-    ctx.restore();
-    ctx.lineWidth=1.5;
-    ctx.strokeStyle=accentStr;
-    drawRoundRect(ctx,44,logoY,logoSize,logoSize,8);
-    ctx.stroke();
-    titleX=82;
-  }
-
-  ctx.fillStyle=accentStr;
-  ctx.font=isPortrait?'bold 14.5px Arial, sans-serif':'bold 18px Arial, sans-serif';
-  ctx.textAlign='left';
-  const topTitle=isUnpaidMode?(getNotaTitle()+' • TAGIHAN'):getNotaTitle();
-  ctx.fillText(topTitle,titleX,66,Math.max(110,W-44-titleX-dateWidth-12));
-
-  ctx.strokeStyle=`rgba(${r}, ${g}, ${b}, 0.4)`;
-  ctx.setLineDash([7,6]);
-  ctx.beginPath();
-  ctx.moveTo(44,88);
-  ctx.lineTo(W-44,88);
-  ctx.stroke();
-  ctx.setLineDash([]);
-
-  if(metaHeader){
-    ctx.fillStyle=brightStr;
-    ctx.font='bold 12.5px Arial, sans-serif';
-    ctx.textAlign='left';
-    ctx.fillText(metaHeader,46,112,W-92);
-  }
-
-  const invTopY=106+metaOffset;
-  drawRoundRect(ctx,44,invTopY,W-88,invBoxH,12);
-  ctx.fillStyle=surfCol;
-  ctx.fill();
-  ctx.lineWidth=1.2;
-  ctx.strokeStyle=`rgba(${r}, ${g}, ${b}, 0.5)`;
-  ctx.stroke();
-
-  ctx.fillStyle=accentStr;
-  ctx.font='bold 11px Arial, sans-serif';
-  ctx.textAlign='left';
-  ctx.fillText(isUnpaidMode?'RINCIAN TAGIHAN':'RINCIAN TRANSAKSI',60,invTopY+23);
-  ctx.textAlign='right';
-  ctx.fillText('NOMINAL',W-60,invTopY+23);
-
-  ctx.strokeStyle=`rgba(${r}, ${g}, ${b}, 0.32)`;
-  ctx.setLineDash([4,4]);
-  ctx.beginPath();
-  ctx.moveTo(60,invTopY+33);
-  ctx.lineTo(W-60,invTopY+33);
-  ctx.stroke();
-  ctx.setLineDash([]);
-
-  const rowFontSize=isPortrait?13.5:15;
-  invRows.forEach((row,idx)=>{
-    const y=invTopY+56+idx*rowH;
-    const isSub=row.kind==='sub';
-    const isMod=row.kind==='mod';
-
-    if(isSub){
-      ctx.strokeStyle=`rgba(${r}, ${g}, ${b}, 0.35)`;
-      ctx.setLineDash([4,4]);
-      ctx.beginPath();
-      ctx.moveTo(60,y-17);
-      ctx.lineTo(W-60,y-17);
-      ctx.stroke();
-      ctx.setLineDash([]);
-    }
-
-    ctx.font=`bold ${rowFontSize}px Arial, sans-serif`;
-    ctx.fillStyle=isSub?accentStr:(isMod?brightStr:textCol);
-    ctx.textAlign='right';
-    ctx.fillText(row.val,W-60,y);
-    const valW=ctx.measureText(row.val).width;
-
-    const maxLblW=Math.max(100,W-120-valW-14);
-    ctx.font=(isSub||isMod||row.isCustom)?`bold ${rowFontSize}px Arial, sans-serif`:`${rowFontSize}px Arial, sans-serif`;
-    ctx.fillStyle=isSub?accentStr:(isMod?brightStr:(row.isCustom?textCol:mutedCol));
-    ctx.textAlign='left';
-    ctx.fillText(row.label,60,y,maxLblW);
-    const lblW=Math.min(maxLblW,ctx.measureText(row.label).width);
-
-    const dotStart=60+lblW+8;
-    const dotEnd=W-60-valW-8;
-    if(dotEnd>dotStart+10){
-      ctx.save();
-      ctx.strokeStyle=`rgba(${r}, ${g}, ${b}, 0.4)`;
-      ctx.setLineDash([2,5]);
-      ctx.beginPath();
-      ctx.moveTo(dotStart,y-4);
-      ctx.lineTo(dotEnd,y-4);
-      ctx.stroke();
-      ctx.restore();
-    }
-  });
-
-  const extraGap=isPortrait?Math.min(72,Math.max(18,(H-rawContentH)*0.25)):18;
-  const totalBoxY=invTopY+invBoxH+extraGap;
-  drawRoundRect(ctx,44,totalBoxY,W-88,totalBoxH,14);
-  if(isLightTheme){
-    ctx.fillStyle='#ffffff';
-    ctx.fill();
-  }
-  const totGrad=ctx.createLinearGradient(44,totalBoxY,44,totalBoxY+totalBoxH);
-  totGrad.addColorStop(0,`rgba(${r}, ${g}, ${b}, 0.22)`);
-  totGrad.addColorStop(1,`rgba(${r}, ${g}, ${b}, 0.07)`);
-  ctx.fillStyle=totGrad;
-  ctx.fill();
-  ctx.lineWidth=1.8;
-  ctx.strokeStyle=`rgba(${r}, ${g}, ${b}, 0.8)`;
-  ctx.stroke();
-
-  ctx.fillStyle=accentStr;
-  ctx.font='bold 12px Arial, sans-serif';
-  ctx.textAlign='center';
-  ctx.fillText(isUnpaidMode?'⏳ TOTAL BELUM DIBAYAR':'★ GRAND TOTAL ★',W/2,totalBoxY+26);
-
-  ctx.fillStyle=brightStr;
-  ctx.font=isPortrait?'bold 42px Arial, sans-serif':'bold 48px Arial, sans-serif';
-  ctx.fillText(curAns,W/2,totalBoxY+76,W-116);
-
-  if(isUnpaidMode){
-    const uLabel='UNPAID • BELUM BAYAR';
-    ctx.save();
-    ctx.translate(W-114,totalBoxY+totalBoxH-18);
-    ctx.rotate(-0.13);
-    ctx.font='bold 9.5px Arial, sans-serif';
-    const tw=ctx.measureText(uLabel).width;
-    const sw=tw+18,sh=22;
-    drawRoundRect(ctx,-sw/2,-sh/2,sw,sh,5);
-    ctx.fillStyle=isLightTheme?'rgba(217,48,37,0.14)':'rgba(231,76,60,0.18)';
-    ctx.fill();
-    ctx.lineWidth=1.8;
-    ctx.strokeStyle=isLightTheme?'#d93025':'#eb6b5e';
-    ctx.stroke();
-    ctx.fillStyle=isLightTheme?'#b31412':'#ffaba2';
-    ctx.textAlign='center';
-    ctx.textBaseline='middle';
-    ctx.fillText(uLabel,0,1);
-    ctx.restore();
-  }else{
-    const stKey=STAMP_OPTIONS[notaStyle.stamp]?notaStyle.stamp:'paid';
-    const st=STAMP_OPTIONS[stKey];
-    if(stKey!=='none'&&st&&st.label){
-      ctx.save();
-      ctx.translate(W-114,totalBoxY+totalBoxH-18);
-      ctx.rotate(-0.13);
-      ctx.font='bold 9.5px Arial, sans-serif';
-      const tw=ctx.measureText(st.label).width;
-      const sw=tw+18,sh=22;
-      drawRoundRect(ctx,-sw/2,-sh/2,sw,sh,5);
-      ctx.fillStyle=st.bg||`rgba(${r}, ${g}, ${b}, 0.16)`;
-      ctx.fill();
-      ctx.lineWidth=1.8;
-      ctx.strokeStyle=st.color||accentStr;
-      ctx.stroke();
-      ctx.fillStyle=st.color||brightStr;
-      ctx.textAlign='center';
-      ctx.textBaseline='middle';
-      ctx.fillText(st.label,0,1);
-      ctx.restore();
-    }
-  }
-
-  let curY=totalBoxY+totalBoxH;
-
-  if(noteLines.length){
-    ctx.fillStyle=mutedCol;
-    ctx.font='bold 12px Arial, sans-serif';
-    ctx.textAlign='center';
-    noteLines.forEach((line,idx)=>{
-      ctx.fillText(line,W/2,curY+23+idx*noteLineH,W-96);
-    });
-    curY+=noteBlockH;
-  }
-
-  if(payInfo){
-    const pBoxY=curY+payGap;
-    drawRoundRect(ctx,44,pBoxY,W-88,payBoxH,12);
-    ctx.fillStyle=surfCol;
-    ctx.fill();
-    ctx.lineWidth=1;
-    ctx.setLineDash([5,4]);
-    ctx.strokeStyle=`rgba(${r}, ${g}, ${b}, 0.65)`;
-    ctx.stroke();
-    ctx.setLineDash([]);
-
-    ctx.fillStyle=accentStr;
-    ctx.font='bold 11px Arial, sans-serif';
-    ctx.textAlign='center';
-    ctx.fillText(hasQrisOnCanvas?'💳 TUJUAN PEMBAYARAN / SCAN QRIS':'💳 TUJUAN PEMBAYARAN',W/2,pBoxY+22);
-
-    ctx.fillStyle=brightStr;
-    ctx.font='bold 15px Arial, sans-serif';
-    ctx.fillText(payInfo.mainLine,W/2,pBoxY+45,W-110);
-
-    let afterTextY=pBoxY+54;
-    if(payInfo.subLine){
-      ctx.fillStyle=textCol;
-      ctx.font='12.5px Arial, sans-serif';
-      ctx.fillText(payInfo.subLine,W/2,pBoxY+66,W-110);
-      afterTextY=pBoxY+76;
-    }
-
-    if(hasQrisOnCanvas){
-      const frameW=qrDrawW+qrBoxPad*2;
-      const frameH=qrDrawH+qrBoxPad*2;
-      const frameX=Math.round((W-frameW)/2);
-      const frameY=afterTextY+8;
-
-      ctx.save();
-      drawRoundRect(ctx,frameX,frameY,frameW,frameH,12);
-      ctx.fillStyle='#ffffff';
-      ctx.fill();
-      ctx.lineWidth=2;
-      ctx.strokeStyle=`rgba(${r}, ${g}, ${b}, 0.85)`;
-      ctx.stroke();
-
-      ctx.imageSmoothingEnabled=false;
-      ctx.drawImage(savedQrisImageObj,frameX+qrBoxPad,frameY+qrBoxPad,qrDrawW,qrDrawH);
-      ctx.restore();
-
-      ctx.fillStyle=mutedCol;
-      ctx.font='bold 10.5px Arial, sans-serif';
-      ctx.textAlign='center';
-      ctx.fillText('Scan kode QRIS di atas melalui e-wallet / m-banking',W/2,frameY+frameH+17);
-    }
-  }
-
-  const footLineY=H-58;
-  ctx.strokeStyle=`rgba(${r}, ${g}, ${b}, 0.35)`;
-  ctx.setLineDash([6,6]);
-  ctx.beginPath();
-  ctx.moveTo(44,footLineY);
-  ctx.lineTo(W-44,footLineY);
-  ctx.stroke();
-  ctx.setLineDash([]);
-
-  ctx.fillStyle=mutedCol;
-  ctx.font='bold 11.5px Arial, sans-serif';
-  ctx.textAlign='center';
-  ctx.fillText(isUnpaidMode?'Status: Belum Dibayar • Mohon Konfirmasi Pembayaran':'Nota Hitung • 100% Akurat',W/2,H-35);
-
-  return canvas;
+  const subParts=[];
+  if(holder)subParts.push(/^a\.?n\.?/i.test(holder)?holder:('a.n. '+holder));
+  if(extra)subParts.push(extra);
+  return{mainLine,subLine:subParts.join(' • '),hasQris};
 }
 
-function triggerCanvasDownload(canvas,fileName){
-  const a=document.createElement('a');
-  a.download=fileName;
-  a.href=canvas.toDataURL('image/png');
-  document.body.appendChild(a);
-  a.click();
-  document.body.removeChild(a);
-}
-
-async function shareReceiptImage(){
-  const curAns=answer.textContent.trim();
-  const exprText=lastRawExpr||input.value.trim();
-  if(!exprText||!curAns||curAns==='Hasil muncul di sini'||curAns==='Belum bisa dihitung'){
-    showNotice('Hitung dulu sebelum membagikan nota.');
+function syncUnpaidPayPreview(){
+  const info=getFormattedPayLines();
+  if(!unpaidPayPreview)return;
+  if(!info){
+    unpaidPayPreview.classList.remove('show');
     return;
   }
-  const noteTxt=(detail.textContent||'').trim();
-  const canvas=buildReceiptCanvas(exprText,curAns,noteTxt,{itemNames:customItemNames});
-  if(!canvas){showNotice('Gagal menyiapkan gambar nota.',3000);return;}
-  const customNota=notaNameInput?notaNameInput.value.trim():'';
-  const fileName='nota-'+notaOrientation+'-'+getNotaSlug()+'-'+Date.now()+'.png';
-  const shareTitle=customNota?('Nota '+customNota):'Nota Hitung';
-  const namedTag=getNamedItemsSummary(customItemNames);
-  const shareText='*'+shareTitle+'*\n'+(namedTag?('Item: '+namedTag+'\n'):'')+exprText+' = *'+curAns+'*';
-
-  try{
-    const blob=await new Promise(resolve=>canvas.toBlob(resolve,'image/png'));
-    if(blob&&navigator.share){
-      const file=new File([blob],fileName,{type:'image/png'});
-      if(navigator.canShare&&navigator.canShare({files:[file]})){
-        await navigator.share({files:[file],title:shareTitle,text:shareText});
-        showNotice('Nota ('+notaOrientation+') berhasil dibagikan.');
-        return;
-      }
-      await navigator.share({title:shareTitle,text:shareText});
-      showNotice('Rincian nota dibagikan.');
-      return;
-    }
-  }catch(e){
-    if(e&&e.name==='AbortError')return;
-  }
-
-  let copied=false;
-  try{await copyText(shareText);copied=true;}catch(e){}
-  try{triggerCanvasDownload(canvas,fileName);}catch(e){}
-  showNotice(copied?'Rincian nota otomatis tersalin & PNG ('+notaOrientation+') diunduh.':'Nota PNG ('+notaOrientation+') diunduh.',4000);
-}
-
-function syncUnpaidStatusBadge(isPaid){
-  if(unpaidCardTime){
-    unpaidCardTime.textContent=isPaid?'PAID • LUNAS':'UNPAID • BELUM BAYAR';
-    unpaidCardTime.classList.toggle('is-paid',!!isPaid);
-  }
-  if(unpaidStampBadge){
-    unpaidStampBadge.textContent=isPaid?'PAID':'UNPAID';
-    unpaidStampBadge.classList.toggle('is-paid',!!isPaid);
-  }
-  if(unpaidMarkPaidBtn){
-    unpaidMarkPaidBtn.textContent=isPaid?'✓ Sudah PAID':'✅ Tandai Lunas (PAID)';
+  unpaidPayPreview.classList.add('show');
+  if(unpaidPayPrevMain)unpaidPayPrevMain.textContent=info.mainLine;
+  if(unpaidPayPrevSub){
+    unpaidPayPrevSub.textContent=info.subLine;
+    unpaidPayPrevSub.style.display=info.subLine?'block':'none';
   }
 }
 
-function syncUnpaidPreview(){
-  syncUnpaidPayPreview();
-  if(!activeUnpaidItem)return;
-  syncUnpaidStatusBadge(!!activeUnpaidItem.paid);
-  const buyer=unpaidBuyerInput?unpaidBuyerInput.value.trim():'';
-  const due=unpaidDueInput?unpaidDueInput.value.trim():'';
-  const metaParts=[];
-  if(buyer)metaParts.push('Pembeli: '+buyer);
-  if(due)metaParts.push('Catatan: '+due);
-  if(metaParts.length){
-    unpaidCardMeta.textContent=metaParts.join(' • ');
-    unpaidCardMeta.style.display='block';
-  }else{
-    unpaidCardMeta.style.display='none';
-  }
-  const namedTag=getNamedItemsSummary(activeUnpaidItem.itemNames);
-  unpaidCardExpr.textContent=namedTag?(namedTag+' ('+activeUnpaidItem.expr+')'):activeUnpaidItem.expr;
-}
-
-function openUnpaidCard(customItem,itemIndex){
-  syncNotaTitle();
-  if(customItem){
-    const val=getItemDisplayValue(customItem);
-    const step=ROUND_STEPS[roundIndex];
-    const isPaid=!!customItem.paid;
-    const note=isPaid?'Status: PAID (Lunas)':(step?('Bulat ↑ '+step.toLocaleString('id-ID')):'Tagihan belum dibayar');
+function openUnpaidCard(historyItem){
+  const rawTotal=answer.textContent.trim();
+  const hasRealVal=rawTotal&&rawTotal!=='Hasil muncul di sini'&&rawTotal!=='Format belum dipahami';
+  if(historyItem){
     activeUnpaidItem={
-      expr:customItem.expr,
-      total:val,
-      note,
-      paid:isPaid,
-      historyIndex:typeof itemIndex==='number'?itemIndex:-1,
-      itemNames:{...(customItem.itemNames||{})}
+      expr:historyItem.expr,
+      total:getItemDisplayValue(historyItem),
+      ts:historyItem.ts,
+      paid:!!historyItem.paid,
+      itemNames:{...(historyItem.itemNames||{})}
     };
-    unpaidCardTotal.textContent=val;
-    unpaidCardNote.textContent=note;
-    syncUnpaidPreview();
+  }else if(hasRealVal||input.value.trim()){
+    const curExpr=lastRawExpr||input.value.trim()||'Tagihan';
+    const curTotal=hasRealVal?rawTotal:'0';
+    const matchedIdx=historyItems.findIndex(it=>it.expr===curExpr&&getItemDisplayValue(it)===curTotal);
+    activeUnpaidItem={
+      expr:curExpr,
+      total:curTotal,
+      ts:matchedIdx>=0?historyItems[matchedIdx].ts:Date.now(),
+      paid:matchedIdx>=0?!!historyItems[matchedIdx].paid:false,
+      itemNames:{...customItemNames}
+    };
+  }else{
+    showNotice('Hitung nominal dulu sebelum membuat Kartu Unpaid.',2600);
+    return;
+  }
+  syncUnpaidPreview();
+  if(unpaidCardBox){
     unpaidCardBox.classList.add('open');
     unpaidCardBox.scrollIntoView({behavior:'smooth',block:'nearest'});
-    return;
   }
-  const curAns=answer.textContent.trim();
-  const expr=lastRawExpr||input.value.trim();
-  if(!expr||!curAns||curAns==='Hasil muncul di sini'||curAns==='Belum bisa dihitung'){
-    showNotice('Hitung dulu sebelum membuat Kartu Unpaid.');
-    return;
-  }
-  const note=(detail.textContent||'').trim()||'Status: Belum dibayar';
-  const matchedIdx=historyItems.findIndex(it=>it.expr===expr);
-  const isPaid=matchedIdx>=0?!!historyItems[matchedIdx].paid:false;
-  activeUnpaidItem={
-    expr,
-    total:curAns,
-    note:isPaid?'Status: PAID (Lunas)':note,
-    paid:isPaid,
-    historyIndex:matchedIdx,
-    itemNames:{...customItemNames}
-  };
-  unpaidCardTotal.textContent=curAns;
-  unpaidCardNote.textContent=activeUnpaidItem.note;
-  syncUnpaidPreview();
-  unpaidCardBox.classList.add('open');
-  unpaidCardBox.scrollIntoView({behavior:'smooth',block:'nearest'});
 }
 
-function markHistoryItemPaid(index,paidState=true){
-  if(index<0||index>=historyItems.length)return;
-  historyItems[index].paid=!!paidState;
-  saveHistory();
-  renderHistory();
-  if(activeUnpaidItem&&activeUnpaidItem.historyIndex===index){
-    activeUnpaidItem.paid=!!paidState;
-    activeUnpaidItem.note=paidState?'Status: PAID (Lunas)':'Status: Belum dibayar';
-    unpaidCardNote.textContent=activeUnpaidItem.note;
-    syncUnpaidStatusBadge(!!paidState);
-  }
-  if(paidState){
-    applyNotaStamp('paid');
-    showNotice('Status ditandai LUNAS (PAID).',2200);
-  }else{
-    showNotice('Status dikembalikan ke UNPAID.',2000);
-  }
+function closeUnpaidCard(){
+  if(unpaidCardBox)unpaidCardBox.classList.remove('open');
 }
 
 function markActiveUnpaidAsPaid(){
   if(!activeUnpaidItem)return;
-  if(typeof activeUnpaidItem.historyIndex==='number'&&activeUnpaidItem.historyIndex>=0){
-    markHistoryItemPaid(activeUnpaidItem.historyIndex,true);
-    return;
-  }
-  const idx=historyItems.findIndex(it=>it.expr===activeUnpaidItem.expr);
-  if(idx>=0){
-    activeUnpaidItem.historyIndex=idx;
-    markHistoryItemPaid(idx,true);
-    return;
-  }
   activeUnpaidItem.paid=true;
-  activeUnpaidItem.note='Status: PAID (Lunas)';
-  unpaidCardNote.textContent=activeUnpaidItem.note;
-  syncUnpaidStatusBadge(true);
-  applyNotaStamp('paid');
-  showNotice('Tagihan ditandai LUNAS (PAID).',2200);
+
+  let idx=historyItems.findIndex(it=>it.ts===activeUnpaidItem.ts);
+  if(idx<0){
+    idx=historyItems.findIndex(it=>it.expr===activeUnpaidItem.expr&&getItemDisplayValue(it)===activeUnpaidItem.total);
+  }
+  if(idx>=0){
+    historyItems[idx].paid=true;
+    saveHistory();
+    renderHistory();
+  }else{
+    addHistory(activeUnpaidItem.expr,lastRawValue,activeUnpaidItem.total,true,activeUnpaidItem.itemNames);
+    if(historyItems.length)activeUnpaidItem.ts=historyItems[0].ts;
+  }
+
+  syncUnpaidPreview();
+  showNotice('✅ Status tagihan diubah menjadi PAID (Lunas)!',2600);
 }
 
-function closeUnpaidCard(){
-  unpaidCardBox.classList.remove('open');
+function syncUnpaidPreview(){
+  if(!activeUnpaidItem)return;
+  const brand=getNotaBrandTitle();
+  const isPaid=!!activeUnpaidItem.paid;
+  if(unpaidCardBrand)unpaidCardBrand.textContent=brand+' • '+(isPaid?'NOTA LUNAS':'TAGIHAN');
+
+  if(unpaidCardTime){
+    unpaidCardTime.textContent=isPaid?'PAID • LUNAS':'UNPAID • BELUM BAYAR';
+    unpaidCardTime.classList.toggle('is-paid',isPaid);
+  }
+  if(unpaidStampBadge){
+    unpaidStampBadge.textContent=isPaid?'PAID':'UNPAID';
+    unpaidStampBadge.classList.toggle('is-paid',isPaid);
+  }
+  if(unpaidMarkPaidBtn){
+    unpaidMarkPaidBtn.style.display=isPaid?'none':'inline-block';
+  }
+
+  const buyer=unpaidBuyerInput?unpaidBuyerInput.value.trim():'';
+  const due=unpaidDueInput?unpaidDueInput.value.trim():'';
+  const metaParts=[];
+  if(buyer)metaParts.push('Kepada: '+buyer);
+  if(due)metaParts.push('Ket: '+due);
+  if(unpaidCardMeta){
+    if(metaParts.length){
+      unpaidCardMeta.style.display='block';
+      unpaidCardMeta.textContent=metaParts.join('  •  ');
+    }else{
+      unpaidCardMeta.style.display='none';
+    }
+  }
+  const namedStr=getNamedItemsSummary(activeUnpaidItem.itemNames);
+  if(unpaidCardExpr){
+    unpaidCardExpr.textContent=namedStr
+      ?(namedStr+' ('+activeUnpaidItem.expr+')')
+      :('Rincian: '+activeUnpaidItem.expr);
+  }
+  if(unpaidCardTotal)unpaidCardTotal.textContent=activeUnpaidItem.total;
+  const timeStr=new Date(activeUnpaidItem.ts||Date.now()).toLocaleString('id-ID',{day:'2-digit',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit'});
+  if(unpaidCardNote)unpaidCardNote.textContent=(isPaid?'Status: Sudah Lunas • ':'Status: Menunggu Pembayaran • ')+timeStr;
+  syncUnpaidPayPreview();
 }
 
-function buildUnpaidChatText(){
-  if(!activeUnpaidItem)return'';
-  const title=getNotaTitle();
+function buildUnpaidCanvas(){
+  if(!activeUnpaidItem)return null;
+  const brand=getNotaBrandTitle();
+  const isPaid=!!activeUnpaidItem.paid;
+  const buyer=unpaidBuyerInput?unpaidBuyerInput.value.trim():'';
+  const due=unpaidDueInput?unpaidDueInput.value.trim():'';
+  const timeStr=new Date(activeUnpaidItem.ts||Date.now()).toLocaleString('id-ID',{day:'2-digit',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit'});
+  const payInfo=getFormattedPayLines();
+  const hasQris=!!(payInfo&&payInfo.hasQris&&savedQrisImageObj&&savedQrisImageObj.complete);
+
+  const [r,g,b]=notaStyle.rgb;
+  const [br,bg,bb]=getEffectiveBrightRgb(notaStyle);
+  const accentHex=`rgb(${r}, ${g}, ${b})`;
+  const brightHex=`rgb(${br}, ${bg}, ${bb})`;
+  const cardBg=notaStyle.bg||'#161410';
+  const surfaceBg=notaStyle.surface||'#1e1b15';
+  const mainText=notaStyle.text||'#f4ede0';
+  const mutedText=notaStyle.muted||'#c2b8a3';
+  const isDarkCard=notaStyle.isDark!==false;
+  const outerBg=isDarkCard?'#0d0c09':'#ebe4d8';
+
+  const statusPillBg=isPaid
+    ?(isDarkCard?'rgba(46,204,113,0.22)':'rgba(30,142,62,0.16)')
+    :(isDarkCard?'rgba(231,76,60,0.22)':'rgba(217,48,37,0.16)');
+  const statusStroke=isPaid?(isDarkCard?'#58d68d':'#1e8e3e'):(isDarkCard?'#eb6b5e':'#d93025');
+  const statusTextCol=isPaid?(isDarkCard?'#8ee6a1':'#137333'):(isDarkCard?'#ffaba2':'#b31412');
+
+  const isPortrait=notaOrientation==='portrait';
+
+  const probe=document.createElement('canvas').getContext('2d');
+  probe.font='bold 20px "Plus Jakarta Sans", Arial, sans-serif';
+  const exprDisplay=getNamedItemsSummary(activeUnpaidItem.itemNames)
+    ?(getNamedItemsSummary(activeUnpaidItem.itemNames)+' ('+activeUnpaidItem.expr+')')
+    :activeUnpaidItem.expr;
+  const exprWrapW=isPortrait?570:500;
+  const exprLines=wrapCanvasText(probe,exprDisplay,exprWrapW);
+
+  if(isPortrait){
+    const W=760;
+    const payBoxH=payInfo?(hasQris?(payInfo.subLine?306:280):(payInfo.subLine?104:78)):0;
+    const extraMetaH=(buyer?32:0)+(due?32:0);
+    const exprH=Math.max(66,34+exprLines.length*27);
+    const H=430+extraMetaH+exprH+(payInfo?payBoxH+18:0);
+
+    const canvas=document.createElement('canvas');
+    canvas.width=W;
+    canvas.height=H;
+    const ctx=canvas.getContext('2d');
+    if(!ctx)return null;
+
+    ctx.fillStyle=outerBg;
+    ctx.fillRect(0,0,W,H);
+
+    drawRoundRect(ctx,24,24,W-48,H-48,22);
+    ctx.fillStyle=cardBg;
+    ctx.fill();
+    drawCanvasBackgroundWatermark(ctx,W,H);
+    drawCanvasCharacterDecor(ctx,notaStyle.decor||'',W,H);
+    ctx.lineWidth=3;
+    ctx.strokeStyle=`rgba(${r}, ${g}, ${b}, 0.88)`;
+    ctx.stroke();
+
+    ctx.fillStyle=accentHex;
+    ctx.font='800 20px "Plus Jakarta Sans", Arial, sans-serif';
+    ctx.textAlign='left';
+    ctx.fillText(brand,52,68);
+
+    const pillLabel=isPaid?'PAID • LUNAS':'UNPAID • BELUM BAYAR';
+    drawRoundRect(ctx,W-254,44,202,34,9);
+    ctx.fillStyle=statusPillBg;
+    ctx.fill();
+    ctx.strokeStyle=statusStroke;
+    ctx.lineWidth=1.5;
+    ctx.stroke();
+    ctx.fillStyle=statusTextCol;
+    ctx.font='bold 14px "Plus Jakarta Sans", Arial, sans-serif';
+    ctx.textAlign='center';
+    ctx.fillText(pillLabel,W-153,66);
+
+    const bodyH=H-150;
+    drawRoundRect(ctx,52,96,W-104,bodyH,16);
+    ctx.fillStyle=surfaceBg;
+    ctx.fill();
+    ctx.strokeStyle=`rgba(${r}, ${g}, ${b}, 0.45)`;
+    ctx.lineWidth=1.5;
+    ctx.stroke();
+
+    let y=132;
+    if(buyer){
+      ctx.fillStyle=brightHex;
+      ctx.font='bold 20px "Plus Jakarta Sans", Arial, sans-serif';
+      ctx.textAlign='left';
+      ctx.fillText('Kepada: '+buyer,76,y);
+      y+=32;
+    }
+    if(due){
+      ctx.fillStyle=mutedText;
+      ctx.font='18px "Plus Jakarta Sans", Arial, sans-serif';
+      ctx.textAlign='left';
+      ctx.fillText('Catatan: '+due,76,y);
+      y+=32;
+    }
+
+    ctx.fillStyle=mutedText;
+    ctx.font='16px "Plus Jakarta Sans", Arial, sans-serif';
+    ctx.textAlign='left';
+    ctx.fillText('Rincian:',76,y+4);
+    y+=30;
+
+    ctx.fillStyle=mainText;
+    ctx.font='bold 20px "Plus Jakarta Sans", Arial, sans-serif';
+    exprLines.forEach(ln=>{
+      ctx.fillText(ln,76,y);
+      y+=27;
+    });
+
+    y+=14;
+    ctx.fillStyle=accentHex;
+    ctx.font='bold 16px "Plus Jakarta Sans", Arial, sans-serif';
+    ctx.fillText('TOTAL TAGIHAN',76,y);
+    y+=50;
+
+    ctx.fillStyle=brightHex;
+    ctx.font='bold 52px "JetBrains Mono", "Plus Jakarta Sans", Arial, sans-serif';
+    ctx.fillText(activeUnpaidItem.total,76,y);
+
+    if(payInfo){
+      y+=24;
+      const px=76,pw=W-152;
+      drawRoundRect(ctx,px,y,pw,payBoxH,12);
+      ctx.fillStyle=`rgba(${r}, ${g}, ${b}, 0.08)`;
+      ctx.fill();
+      ctx.save();
+      ctx.setLineDash([6,4]);
+      ctx.strokeStyle=`rgba(${r}, ${g}, ${b}, 0.65)`;
+      ctx.lineWidth=1.5;
+      ctx.stroke();
+      ctx.restore();
+
+      ctx.fillStyle=accentHex;
+      ctx.font='bold 14px "Plus Jakarta Sans", Arial, sans-serif';
+      ctx.textAlign='center';
+      ctx.fillText('TUJUAN PEMBAYARAN',px+pw/2,y+24);
+
+      ctx.fillStyle=brightHex;
+      ctx.font='bold 20px "Plus Jakarta Sans", Arial, sans-serif';
+      ctx.fillText(payInfo.mainLine,px+pw/2,y+52);
+
+      let nextPayY=y+74;
+      if(payInfo.subLine){
+        ctx.fillStyle=mutedText;
+        ctx.font='16px "Plus Jakarta Sans", Arial, sans-serif';
+        ctx.fillText(payInfo.subLine,px+pw/2,nextPayY);
+        nextPayY+=18;
+      }
+
+      if(hasQris){
+        const qBox=184;
+        const qx=px+(pw-qBox)/2;
+        const qy=nextPayY+4;
+        drawRoundRect(ctx,qx,qy,qBox,qBox,10);
+        ctx.fillStyle='#fcfbf7';
+        ctx.fill();
+        ctx.strokeStyle=`rgba(${r}, ${g}, ${b}, 0.85)`;
+        ctx.lineWidth=2;
+        ctx.stroke();
+        ctx.drawImage(savedQrisImageObj,qx+6,qy+6,qBox-12,qBox-12);
+      }
+      y+=payBoxH;
+    }
+
+    ctx.save();
+    ctx.translate(W-145,152);
+    ctx.rotate(-0.14);
+    ctx.strokeStyle=statusStroke;
+    ctx.lineWidth=3;
+    drawRoundRect(ctx,-66,-22,132,44,8);
+    ctx.stroke();
+    ctx.fillStyle=statusTextCol;
+    ctx.font='900 20px "Plus Jakarta Sans", Arial, sans-serif';
+    ctx.textAlign='center';
+    ctx.fillText(isPaid?'PAID':'UNPAID',0,7);
+    ctx.restore();
+
+    ctx.fillStyle=mutedText;
+    ctx.font='15px "Plus Jakarta Sans", Arial, sans-serif';
+    ctx.textAlign='left';
+    ctx.fillText((isPaid?'Status: Sudah Lunas • ':'Status: Menunggu Pembayaran • ')+timeStr,76,H-68);
+
+    ctx.fillStyle=`rgba(${r}, ${g}, ${b}, 0.78)`;
+    ctx.font='14px "Plus Jakarta Sans", Arial, sans-serif';
+    ctx.textAlign='center';
+    ctx.fillText('Kartu Tagihan • '+brand,W/2,H-34);
+
+    return canvas;
+  }
+
+  // Landscape (1080px)
+  const W=1080;
+  const hasPay=!!payInfo;
+  const leftW=hasPay?560:W-152;
+  const rightW=hasPay?(W-152-leftW-22):0;
+
+  const extraMetaH=(buyer?30:0)+(due?30:0);
+  const exprH=Math.max(60,30+exprLines.length*27);
+  const leftContentH=46+extraMetaH+exprH+112+34;
+  const rightContentH=hasPay?(hasQris?(payInfo.subLine?320:296):(payInfo.subLine?130:104)):0;
+  const innerBodyH=Math.max(leftContentH,rightContentH);
+  const H=168+innerBodyH;
+
+  const canvas=document.createElement('canvas');
+  canvas.width=W;
+  canvas.height=H;
+  const ctx=canvas.getContext('2d');
+  if(!ctx)return null;
+
+  ctx.fillStyle=outerBg;
+  ctx.fillRect(0,0,W,H);
+
+  drawRoundRect(ctx,24,24,W-48,H-48,22);
+  ctx.fillStyle=cardBg;
+  ctx.fill();
+  drawCanvasBackgroundWatermark(ctx,W,H);
+  drawCanvasCharacterDecor(ctx,notaStyle.decor||'',W,H);
+  ctx.lineWidth=3;
+  ctx.strokeStyle=`rgba(${r}, ${g}, ${b}, 0.88)`;
+  ctx.stroke();
+
+  ctx.fillStyle=accentHex;
+  ctx.font='800 21px "Plus Jakarta Sans", Arial, sans-serif';
+  ctx.textAlign='left';
+  ctx.fillText(brand,52,68);
+
+  const pillLabel=isPaid?'PAID • LUNAS':'UNPAID • BELUM BAYAR';
+  drawRoundRect(ctx,W-254,44,202,34,9);
+  ctx.fillStyle=statusPillBg;
+  ctx.fill();
+  ctx.strokeStyle=statusStroke;
+  ctx.lineWidth=1.5;
+  ctx.stroke();
+  ctx.fillStyle=statusTextCol;
+  ctx.font='bold 14px "Plus Jakarta Sans", Arial, sans-serif';
+  ctx.textAlign='center';
+  ctx.fillText(pillLabel,W-153,66);
+
+  const bodyY=96;
+  const bodyH=innerBodyH+24;
+  drawRoundRect(ctx,52,bodyY,W-104,bodyH,16);
+  ctx.fillStyle=surfaceBg;
+  ctx.fill();
+  ctx.strokeStyle=`rgba(${r}, ${g}, ${b}, 0.45)`;
+  ctx.lineWidth=1.5;
+  ctx.stroke();
+
+  const lx=76;
+  let y=bodyY+36;
+  if(buyer){
+    ctx.fillStyle=brightHex;
+    ctx.font='bold 20px "Plus Jakarta Sans", Arial, sans-serif';
+    ctx.textAlign='left';
+    ctx.fillText('Kepada: '+buyer,lx,y);
+    y+=30;
+  }
+  if(due){
+    ctx.fillStyle=mutedText;
+    ctx.font='18px "Plus Jakarta Sans", Arial, sans-serif';
+    ctx.textAlign='left';
+    ctx.fillText('Catatan: '+due,lx,y);
+    y+=30;
+  }
+
+  ctx.fillStyle=mutedText;
+  ctx.font='16px "Plus Jakarta Sans", Arial, sans-serif';
+  ctx.textAlign='left';
+  ctx.fillText('Rincian:',lx,y+2);
+  y+=28;
+
+  ctx.fillStyle=mainText;
+  ctx.font='bold 20px "Plus Jakarta Sans", Arial, sans-serif';
+  exprLines.forEach(ln=>{
+    ctx.fillText(ln,lx,y);
+    y+=27;
+  });
+
+  y+=14;
+  ctx.fillStyle=accentHex;
+  ctx.font='bold 16px "Plus Jakarta Sans", Arial, sans-serif';
+  ctx.fillText('TOTAL TAGIHAN',lx,y);
+  y+=50;
+
+  ctx.fillStyle=brightHex;
+  ctx.font='bold 52px "JetBrains Mono", "Plus Jakarta Sans", Arial, sans-serif';
+  ctx.fillText(activeUnpaidItem.total,lx,y);
+
+  ctx.save();
+  ctx.translate(hasPay?(lx+leftW-74):(W-145),bodyY+54);
+  ctx.rotate(-0.14);
+  ctx.strokeStyle=statusStroke;
+  ctx.lineWidth=3;
+  drawRoundRect(ctx,-66,-22,132,44,8);
+  ctx.stroke();
+  ctx.fillStyle=statusTextCol;
+  ctx.font='900 20px "Plus Jakarta Sans", Arial, sans-serif';
+  ctx.textAlign='center';
+  ctx.fillText(isPaid?'PAID':'UNPAID',0,7);
+  ctx.restore();
+
+  if(hasPay){
+    const rx=lx+leftW+22;
+    const ry=bodyY+16;
+    const rh=bodyH-32;
+    drawRoundRect(ctx,rx,ry,rightW,rh,12);
+    ctx.fillStyle=`rgba(${r}, ${g}, ${b}, 0.08)`;
+    ctx.fill();
+    ctx.save();
+    ctx.setLineDash([6,4]);
+    ctx.strokeStyle=`rgba(${r}, ${g}, ${b}, 0.65)`;
+    ctx.lineWidth=1.5;
+    ctx.stroke();
+    ctx.restore();
+
+    ctx.fillStyle=accentHex;
+    ctx.font='bold 14px "Plus Jakarta Sans", Arial, sans-serif';
+    ctx.textAlign='center';
+    ctx.fillText('TUJUAN PEMBAYARAN',rx+rightW/2,ry+28);
+
+    ctx.fillStyle=brightHex;
+    ctx.font='bold 19px "Plus Jakarta Sans", Arial, sans-serif';
+    ctx.fillText(payInfo.mainLine,rx+rightW/2,ry+56);
+
+    let nextPayY=ry+80;
+    if(payInfo.subLine){
+      ctx.fillStyle=mutedText;
+      ctx.font='15px "Plus Jakarta Sans", Arial, sans-serif';
+      ctx.fillText(payInfo.subLine,rx+rightW/2,nextPayY);
+      nextPayY+=18;
+    }
+
+    if(hasQris){
+      const qBox=Math.min(196,rightW-48);
+      const qx=rx+(rightW-qBox)/2;
+      const qy=nextPayY+6;
+      drawRoundRect(ctx,qx,qy,qBox,qBox,10);
+      ctx.fillStyle='#fcfbf7';
+      ctx.fill();
+      ctx.strokeStyle=`rgba(${r}, ${g}, ${b}, 0.85)`;
+      ctx.lineWidth=2;
+      ctx.stroke();
+      ctx.drawImage(savedQrisImageObj,qx+6,qy+6,qBox-12,qBox-12);
+    }
+  }
+
+  ctx.fillStyle=mutedText;
+  ctx.font='15px "Plus Jakarta Sans", Arial, sans-serif';
+  ctx.textAlign='left';
+  ctx.fillText((isPaid?'Status: Sudah Lunas • ':'Status: Menunggu Pembayaran • ')+timeStr,lx,bodyY+bodyH-14);
+
+  ctx.fillStyle=`rgba(${r}, ${g}, ${b}, 0.78)`;
+  ctx.font='14px "Plus Jakarta Sans", Arial, sans-serif';
+  ctx.textAlign='center';
+  ctx.fillText('Kartu Tagihan • '+brand,W/2,H-32);
+
+  return canvas;
+}
+
+function shareUnpaidCardImage(){
+  if(!activeUnpaidItem)return;
+  const isPaid=!!activeUnpaidItem.paid;
+  const canvas=buildUnpaidCanvas();
+  if(!canvas){
+    showNotice('Gagal membuat gambar kartu tagihan.',2500);
+    return;
+  }
+  const prefix=isPaid?'nota-paid-':'tagihan-unpaid-';
+  const fileName=prefix+getNotaSlug()+'-'+Date.now()+'.png';
+  canvas.toBlob(async blob=>{
+    if(!blob){
+      downloadCanvasPng(canvas,fileName);
+      showNotice('Gambar kartu diunduh!',2600);
+      return;
+    }
+    const file=new File([blob],fileName,{type:'image/png'});
+    if(navigator.canShare&&navigator.canShare({files:[file]})&&navigator.share){
+      try{
+        await navigator.share({
+          files:[file],
+          title:(isPaid?'Nota Lunas - ':'Tagihan Unpaid - ')+getNotaBrandTitle(),
+          text:(isPaid?'Nota Lunas: ':'Tagihan Unpaid: ')+activeUnpaidItem.total
+        });
+        showNotice('Gambar kartu berhasil dibagikan!',2600);
+        return;
+      }catch(err){
+        if(err&&err.name==='AbortError')return;
+      }
+    }
+    downloadCanvasPng(canvas,fileName);
+    showNotice('Gambar kartu diunduh ke perangkat!',3000);
+  },'image/png');
+}
+
+function copyUnpaidSummary(){
+  if(!activeUnpaidItem)return;
+  const isPaid=!!activeUnpaidItem.paid;
   const buyer=unpaidBuyerInput?unpaidBuyerInput.value.trim():'';
   const due=unpaidDueInput?unpaidDueInput.value.trim():'';
   const payInfo=getFormattedPayLines();
-  const isPaid=!!activeUnpaidItem.paid;
-  const namedTag=getNamedItemsSummary(activeUnpaidItem.itemNames);
+  const namedStr=getNamedItemsSummary(activeUnpaidItem.itemNames);
   const lines=[
-    isPaid?`✅ *KONFIRMASI LUNAS (PAID) - ${title}*`:`⏳ *TAGIHAN UNPAID - ${title}*`,
-    buyer?`Pembeli: ${buyer}`:null,
-    namedTag?`Item: ${namedTag}`:null,
-    `Rincian: ${activeUnpaidItem.expr}`,
-    `Total: *${activeUnpaidItem.total}*`,
-    due?`Catatan: ${due}`:null,
-    payInfo?`\n💳 *Pembayaran via ${payInfo.mainLine}*${payInfo.subLine?` (${payInfo.subLine})`:''}${payInfo.hasQris?' [QRIS terlampir pada kartu]':''}`:null,
-    isPaid?'Status: LUNAS (PAID) • Terima kasih!':'Status: Belum dibayar'
+    isPaid?'*NOTA LUNAS (PAID)*':'*TAGIHAN BELUM DIBAYAR (UNPAID)*',
+    getNotaBrandTitle(),
+    buyer?('Kepada: '+buyer):null,
+    namedStr?('Item: '+namedStr):null,
+    'Rincian: '+activeUnpaidItem.expr,
+    'Total Tagihan: *'+activeUnpaidItem.total+'*',
+    (!isPaid&&payInfo)?('Pembayaran: '+payInfo.mainLine+(payInfo.subLine?' ('+payInfo.subLine+')':'')):null,
+    due?('Catatan: '+due):null,
+    isPaid?'Status: LUNAS (PAID)':'Status: Menunggu Pembayaran'
   ].filter(Boolean);
-  return lines.join('\n');
+  copyText(lines.join('\n'),isPaid?'Teks nota lunas disalin!':'Teks tagihan Unpaid disalin!');
 }
 
-async function copyUnpaidSummary(){
-  if(!activeUnpaidItem)return;
-  try{
-    await copyText(buildUnpaidChatText());
-    showNotice('Teks tagihan Unpaid disalin.');
-  }catch(e){
-    showNotice('Gagal menyalin tagihan.');
-  }
-}
-
-async function shareUnpaidCardImage(){
-  if(!activeUnpaidItem)return;
-  const noteTxt=activeUnpaidItem.note||'Status: Belum dibayar';
-  const canvas=buildReceiptCanvas(activeUnpaidItem.expr,activeUnpaidItem.total,noteTxt,{
-    forceUnpaid:!activeUnpaidItem.paid,
-    itemNames:activeUnpaidItem.itemNames||{}
-  });
-  if(!canvas){showNotice('Gagal menyiapkan kartu tagihan.',3000);return;}
-  const statusTag=activeUnpaidItem.paid?'paid':'unpaid';
-  const fileName='tagihan-'+statusTag+'-'+notaOrientation+'-'+getNotaSlug()+'-'+Date.now()+'.png';
-  const shareText=buildUnpaidChatText();
-  const shareTitle=(activeUnpaidItem.paid?'Tagihan Lunas ':'Tagihan Unpaid ')+getNotaTitle();
-
-  try{
-    const blob=await new Promise(resolve=>canvas.toBlob(resolve,'image/png'));
-    if(blob&&navigator.share){
-      const file=new File([blob],fileName,{type:'image/png'});
-      if(navigator.canShare&&navigator.canShare({files:[file]})){
-        await navigator.share({files:[file],title:shareTitle,text:shareText});
-        showNotice('Kartu tagihan ('+notaOrientation+') dibagikan.');
-        return;
-      }
-      await navigator.share({title:shareTitle,text:shareText});
-      showNotice('Teks tagihan dibagikan.');
-      return;
-    }
-  }catch(e){
-    if(e&&e.name==='AbortError')return;
-  }
-
-  let copied=false;
-  try{await copyText(shareText);copied=true;}catch(e){}
-  try{triggerCanvasDownload(canvas,fileName);}catch(e){}
-  showNotice(copied?'Teks tagihan tersalin & kartu PNG ('+notaOrientation+') diunduh.':'Kartu PNG ('+notaOrientation+') diunduh.',4000);
-}
-
-function getDateKey(ts){
-  const d=new Date(ts||Date.now());
-  return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
-}
-function formatDateLabel(dateKey){
-  const todayKey=getDateKey(Date.now());
-  if(dateKey===todayKey)return'Hari Ini ('+dateKey+')';
-  const parts=(dateKey||'').split('-');
-  if(parts.length===3){
-    const d=new Date(Number(parts[0]),Number(parts[1])-1,Number(parts[2]));
-    if(!isNaN(d.getTime()))return d.toLocaleDateString('id-ID',{weekday:'short',day:'2-digit',month:'short',year:'numeric'});
-  }
-  return dateKey||'Riwayat';
-}
-function formatTimeShort(ts){
-  const d=new Date(ts||Date.now());
-  return d.toLocaleTimeString('id-ID',{hour:'2-digit',minute:'2-digit'});
-}
-function parseNumericFromDisplay(str){
-  if(typeof str!=='string')return NaN;
-  const cleaned=str.replace(/\./g,'').replace(/,/g,'.').replace(/[^\d.-]/g,'');
-  return Number(cleaned);
-}
-function getItemDisplayValue(item){
-  const step=ROUND_STEPS[roundIndex];
-  if(step>0&&typeof item.rawValue==='number'&&isFinite(item.rawValue)){
-    return format(Math.ceil(item.rawValue/step)*step);
-  }
-  return item.result;
-}
-function showNotice(msg,ms=2600){
-  clearTimeout(noticeTimer);
-  detail.textContent=msg;
-  if(ms>0)noticeTimer=setTimeout(()=>{
-    if(lastBaseNote){detail.textContent=lastBaseNote;}
-    else if(detail.textContent===msg){detail.textContent='';}
-  },ms);
-}
-function syncLiveInputScreen(val){
-  const str=String(val||'');
+function updateLiveTypingScreen(val){
   if(!kpLiveText)return;
-  if(!str.trim()){
+  const clean=String(val||'').trim();
+  if(!clean){
     kpLiveText.textContent='Belum ada angka...';
     kpLiveText.classList.add('empty');
   }else{
-    kpLiveText.textContent=str;
+    kpLiveText.textContent=clean;
     kpLiveText.classList.remove('empty');
     kpLiveText.scrollLeft=kpLiveText.scrollWidth;
   }
 }
+
 function updateExprPreview(val){
-  const v=String(val||'').trim();
-  exprPreview.textContent=v?('Input: '+v):'Input: belum ada hitungan';
-  syncLiveInputScreen(val);
+  const clean=(val||'').trim();
+  exprPreview.textContent=clean?('Input: '+clean):'Input: belum ada hitungan';
+  updateLiveTypingScreen(clean);
 }
-function syncLastResultButton(val){
-  if(!lastAnsBtn)return;
-  if(val&&val!=='Hasil muncul di sini'&&val!=='Belum bisa dihitung'){
-    lastResultValue=val;
-    lastAnsBtn.textContent=val;
-    lastAnsBtn.disabled=false;
-  }else{
-    lastResultValue='';
-    lastAnsBtn.textContent='-';
-    lastAnsBtn.disabled=true;
+
+function getNotaBrandTitle(){
+  const custom=notaNameInput?notaNameInput.value.trim():'';
+  return custom||'GILDA VOICE CALCULATOR';
+}
+
+function getNotaSlug(){
+  const slug=getNotaBrandTitle().toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+  return slug||'gilda-voice-calculator';
+}
+
+function onNotaNameInput(){
+  const val=notaNameInput?notaNameInput.value:'';
+  try{localStorage.setItem(NOTA_NAME_KEY,val);}catch(e){}
+  if(unpaidCardBox&&unpaidCardBox.classList.contains('open'))syncUnpaidPreview();
+}
+
+function resetNotaName(){
+  if(notaNameInput)notaNameInput.value='';
+  try{localStorage.removeItem(NOTA_NAME_KEY);}catch(e){}
+  if(unpaidCardBox&&unpaidCardBox.classList.contains('open'))syncUnpaidPreview();
+  showNotice('Nama nota dikembalikan ke default.',2000);
+}
+
+function loadSavedNotaName(){
+  if(!notaNameInput)return;
+  try{
+    const saved=localStorage.getItem(NOTA_NAME_KEY);
+    if(saved)notaNameInput.value=saved;
+  }catch(e){}
+}
+
+const UNITS={nol:0,kosong:0,satu:1,se:1,dua:2,tiga:3,empat:4,lima:5,enam:6,tujuh:7,delapan:8,sembilan:9};
+const MULTS={puluh:10,ratus:100,ribu:1000,juta:1e6,miliar:1e9,milyar:1e9};
+
+function wordsToNumbers(str){
+  return str.replace(/\b(?:nol|kosong|satu|dua|tiga|empat|lima|enam|tujuh|delapan|sembilan|sepuluh|sebelas|seratus|seribu|sejuta|semiliar|semilyar|belas|puluh|ratus|ribu|juta|miliar|milyar)(?:\s+(?:nol|kosong|satu|dua|tiga|empat|lima|enam|tujuh|delapan|sembilan|sepuluh|sebelas|seratus|seribu|sejuta|semiliar|semilyar|belas|puluh|ratus|ribu|juta|miliar|milyar))*\b/g, m=>{
+    let total=0,cur=0;
+    for(const w of m.split(/\s+/)){
+      if(w==='sepuluh')cur+=10;
+      else if(w==='sebelas')cur+=11;
+      else if(w==='seratus')cur+=100;
+      else if(w==='seribu'){total+=(cur||1)*1000;cur=0}
+      else if(w==='sejuta'){total+=(cur||1)*1e6;cur=0}
+      else if(w==='semiliar'||w==='semilyar'){total+=(cur||1)*1e9;cur=0}
+      else if(w==='belas')cur+=10;
+      else if(w in UNITS)cur+=UNITS[w];
+      else if(w in MULTS){
+        if(MULTS[w]>=1000){total+=(cur||1)*MULTS[w];cur=0}
+        else cur=(cur||1)*MULTS[w];
+      }
+    }
+    return String(total+cur);
+  });
+}
+
+function normalizeExpression(raw){
+  let s=' '+raw.toLowerCase()
+    .replace(/,/g,'.')
+    .replace(/(\d)\.(\d{3})(?!\d)/g,'$1$2')
+    .replace(/(\d)\.(\d{3})(?!\d)/g,'$1$2')+' ';
+
+  s=wordsToNumbers(s);
+
+  s=s.replace(/\b(\d+(?:\.\d+)?)\s*(rb|ribu)\b/g,(_,n)=>String(parseFloat(n)*1e3))
+     .replace(/\b(\d+(?:\.\d+)?)\s*(jt|juta)\b/g,(_,n)=>String(parseFloat(n)*1e6))
+     .replace(/\b(\d+(?:\.\d+)?)\s*(m|miliar|milyar)\b/g,(_,n)=>String(parseFloat(n)*1e9));
+
+  s=s.replace(/\b(ditambah|tambah|plus)\b/g,'+')
+     .replace(/\b(dikurangi|dikurang|kurang|minus|min)\b/g,'-')
+     .replace(/\b(dikali|kali|x|×)\b/g,'*')
+     .replace(/\b(dibagi|bagi|÷|:)\b/g,'/')
+     .replace(/\b(persen)\b/g,'%')
+     .replace(/\b(buka kurung|kurung buka)\b/g,'(')
+     .replace(/\b(tutup kurung|kurung tutup)\b/g,')')
+     .replace(/[^0-9+\-*/().%]/g,'');
+
+  s=s.replace(/\b0+(\d)/g,'$1');
+  return s;
+}
+
+function evaluate(expr){
+  const tokens=expr.match(/(\d+(?:\.\d+)?%?|[+\-*/()])/g);
+  if(!tokens)throw new Error('Kosong');
+
+  const out=[],ops=[],prec={'+':1,'-':1,'*':2,'/':2};
+  for(let i=0;i<tokens.length;i++){
+    let t=tokens[i];
+    if((t==='+'||t==='-')&&(i===0||'(+-*/'.includes(tokens[i-1]))){
+      if(t==='-')out.push({v:0,pct:false});
+      else continue;
+    }
+    if(/^\d/.test(t)){
+      const pct=t.endsWith('%');
+      out.push({v:parseFloat(t),pct});
+    }else if(t==='(')ops.push(t);
+    else if(t===')'){
+      while(ops.length&&ops[ops.length-1]!=='(')out.push(ops.pop());
+      ops.pop();
+    }else{
+      while(ops.length&&ops[ops.length-1]!=='('&&prec[ops[ops.length-1]]>=prec[t])out.push(ops.pop());
+      ops.push(t);
+    }
   }
+  while(ops.length)out.push(ops.pop());
+
+  const st=[];
+  for(const t of out){
+    if(typeof t==='object')st.push(t);
+    else{
+      const b=st.pop(),a=st.pop();
+      if(!a||!b)throw new Error('Tidak lengkap');
+      let bv=b.pct?(t==='+'||t==='-'?a.v*(b.v/100):b.v/100):b.v;
+      let av=a.pct?a.v/100:a.v;
+      if(t==='+')st.push({v:av+bv,pct:false});
+      if(t==='-')st.push({v:av-bv,pct:false});
+      if(t==='*')st.push({v:av*bv,pct:false});
+      if(t==='/'){if(bv===0)throw new Error('Bagi nol');st.push({v:av/bv,pct:false});}
+    }
+  }
+  if(st.length!==1||!Number.isFinite(st[0].v))throw new Error('Invalid');
+  return {value:st[0].v};
 }
-function insertLastResult(){
-  if(!lastResultValue)return;
-  const cur=input.value;
-  const needSpace=cur.length>0&&!/[\s+\-*/x×÷(]$/.test(cur);
-  input.value=cur+(needSpace?' ':'')+lastResultValue;
-  updateExprPreview(input.value);
-  showNotice('Hasil terakhir ('+lastResultValue+') disisipkan.');
+
+function format(n){
+  return (Math.round(n*1e6)/1e6).toLocaleString('id-ID',{maximumFractionDigits:6});
 }
+
+function applyRounding(val){
+  const step=ROUND_STEPS[roundIndex];
+  if(!step)return val;
+  return Math.ceil((val-1e-9)/step)*step;
+}
+
+function getDisplayedValue(rawVal){
+  if(rawVal===null||rawVal===undefined||!Number.isFinite(rawVal))return '';
+  return format(applyRounding(rawVal));
+}
+
+function getItemDisplayValue(item){
+  if(typeof item.rawValue==='number'&&Number.isFinite(item.rawValue)){
+    return getDisplayedValue(item.rawValue);
+  }
+  return item.result;
+}
+
 function updateRoundButton(){
   const step=ROUND_STEPS[roundIndex];
-  roundToggle.textContent=step===0?'Bulat: Off':('Bulat: ↑ '+step.toLocaleString('id-ID'));
+  roundToggle.textContent=step?('Bulat: '+step.toLocaleString('id-ID')):'Bulat: Off';
   roundToggle.classList.toggle('active',step>0);
 }
-function renderDisplayedAnswer(){
-  if(typeof lastRawValue!=='number'||!isFinite(lastRawValue))return;
+
+function renderDisplayedResult(autoCopy=false){
+  if(lastRawValue===null)return;
+  const finalVal=applyRounding(lastRawValue);
+  const formatted=format(finalVal);
   const step=ROUND_STEPS[roundIndex];
-  const shownVal=step>0?Math.ceil(lastRawValue/step)*step:lastRawValue;
-  const formatted=format(shownVal);
   answer.textContent=formatted;
+  lastResultValue=formatted;
   syncLastResultButton(formatted);
-  renderInvoiceLinesDom(buildItemizedLines(lastRawExpr,customItemNames));
-  lastBaseNote=step>0
-    ?('Asli: '+format(lastRawValue)+' • Dibulatkan ke atas kelipatan '+step.toLocaleString('id-ID')+' • Tersalin otomatis')
-    :'Tersalin otomatis ke clipboard';
-  detail.textContent=lastBaseNote;
-  renderHistory();
-  return formatted;
+
+  const notes=[];
+  if(lastBaseNote)notes.push(lastBaseNote);
+  if(step&&Math.abs(finalVal-lastRawValue)>1e-9){
+    notes.push('Asli: '+format(lastRawValue)+' → dibulatkan ke '+step.toLocaleString('id-ID'));
+  }else if(step){
+    notes.push('Pembulatan '+step.toLocaleString('id-ID')+' aktif');
+  }
+  detail.textContent=notes.join(' | ');
+  if(autoCopy)copyText(formatted);
 }
+
 function cycleRound(){
   roundIndex=(roundIndex+1)%ROUND_STEPS.length;
   updateRoundButton();
-  if(typeof lastRawValue==='number'&&isFinite(lastRawValue)){
-    const formatted=renderDisplayedAnswer();
-    if(formatted)copyText(formatted).catch(()=>{});
-  }else{
-    const step=ROUND_STEPS[roundIndex];
-    showNotice(step===0?'Pembulatan dimatikan.':'Pembulatan ke atas kelipatan '+step.toLocaleString('id-ID')+' aktif.');
+  if(lastRawValue!==null){
+    renderDisplayedResult(true);
+    renderHistory();
   }
 }
-function toggleKeypad(){
-  const hidden=keypadGrid.classList.toggle('hidden');
-  keypadToggle.textContent=hidden?'Tampilkan':'Sembunyikan';
+
+function showNotice(msg,ms=2400){
+  clearTimeout(noticeTimer);
+  detail.textContent=msg;
+  if(ms>0)noticeTimer=setTimeout(()=>{
+    if(lastRawValue!==null)renderDisplayedResult(false);
+    else detail.textContent='';
+  },ms);
 }
-function scrollToResultCard(){
-  const box=$('result');
-  if(!box)return;
-  const rect=box.getBoundingClientRect();
-  const top=window.scrollY+rect.top-12;
-  window.scrollTo({top:Math.max(0,top),behavior:'smooth'});
+
+function copyText(text,msg='Hasil disalin ke clipboard!'){
+  if(!text||text==='Hasil muncul di sini'||text==='Format belum dipahami')return;
+  if(navigator.clipboard&&window.isSecureContext){
+    navigator.clipboard.writeText(text).then(()=>showNotice(msg)).catch(()=>fallbackCopy(text,msg));
+  }else fallbackCopy(text,msg);
 }
-function kpIns(ch){
-  input.value+=ch;
-  updateExprPreview(input.value);
+
+function fallbackCopy(text,msg){
+  const ta=document.createElement('textarea');
+  ta.value=text;
+  ta.style.position='fixed';
+  ta.style.opacity='0';
+  document.body.appendChild(ta);
+  ta.select();
+  try{document.execCommand('copy');showNotice(msg);}
+  catch(e){showNotice('Gagal menyalin otomatis, tekan lama pada hasil.');}
+  ta.remove();
 }
-function kpOp(op){
-  const cur=input.value;
-  if(!cur.trim()){
-    if(op==='-'){input.value='-';updateExprPreview(input.value);}
-    return;
-  }
-  const trimmedEnd=cur.replace(/\s+$/,'');
-  if(/[+\-*/x×÷]$/.test(trimmedEnd)){
-    input.value=trimmedEnd.slice(0,-1)+op+' ';
-  }else{
-    input.value=trimmedEnd+' '+op+' ';
-  }
-  updateExprPreview(input.value);
+
+function getDateKey(ts){
+  const d=new Date(ts);
+  const y=d.getFullYear();
+  const m=String(d.getMonth()+1).padStart(2,'0');
+  const day=String(d.getDate()).padStart(2,'0');
+  return y+'-'+m+'-'+day;
 }
-function kpPkg(pkgPrefix){
-  const cur=input.value.trim();
-  const lower=pkgPrefix.trim().toLowerCase();
-  if(!cur){
-    input.value=pkgPrefix;
-  }else if(/^(permanen|30\s*day|7\s*day)\b/i.test(cur)){
-    input.value=cur.replace(/^(permanen|30\s*day|7\s*day)\b/i,lower);
-  }else{
-    input.value=pkgPrefix+cur;
-  }
-  updateExprPreview(input.value);
+
+function formatDateHeading(dateKey){
+  const todayKey=getDateKey(Date.now());
+  const yestKey=getDateKey(Date.now()-86400000);
+  const [y,m,d]=dateKey.split('-').map(Number);
+  const label=new Date(y,m-1,d).toLocaleDateString('id-ID',{weekday:'short',day:'numeric',month:'short',year:'numeric'});
+  if(dateKey===todayKey)return 'Hari Ini • '+label;
+  if(dateKey===yestKey)return 'Kemarin • '+label;
+  return label;
 }
-function kpBack(){
-  const cur=input.value;
-  if(!cur)return;
-  const trimmed=cur.replace(/\s+$/,'');
-  input.value=trimmed.slice(0,-1);
-  updateExprPreview(input.value);
-}
+
 function loadHistory(){
   try{
-    const raw=localStorage.getItem(STORAGE_KEY);
-    if(raw){
-      const parsed=JSON.parse(raw);
-      if(Array.isArray(parsed)){
-        historyItems=parsed.slice(0,MAX_HISTORY).map(it=>({
-          expr:String(it.expr||''),
-          rawValue:it.rawValue,
-          result:String(it.result||''),
-          paid:!!it.paid,
-          itemNames:(it.itemNames&&typeof it.itemNames==='object')?it.itemNames:{},
-          ts:typeof it.ts==='number'?it.ts:Date.now(),
-          dateKey:it.dateKey||getDateKey(typeof it.ts==='number'?it.ts:Date.now())
-        }));
-      }
-    }
+    const raw=JSON.parse(localStorage.getItem(STORAGE_KEY)||'[]');
+    historyItems=Array.isArray(raw)?raw.map(it=>({
+      ...it,
+      paid:!!it.paid,
+      itemNames:(it.itemNames&&typeof it.itemNames==='object')?it.itemNames:{},
+      dateKey:it.dateKey||getDateKey(it.ts||Date.now())
+    })):[];
   }catch(e){historyItems=[];}
+  loadSavedItemPresets();
+  if(historyItems.length)syncLastResultButton(getItemDisplayValue(historyItems[0]));
+  renderHistory();
 }
+
 function saveHistory(){
-  try{localStorage.setItem(STORAGE_KEY,JSON.stringify(historyItems.slice(0,MAX_HISTORY)));}catch(e){}
+  try{localStorage.setItem(STORAGE_KEY,JSON.stringify(historyItems));}catch(e){}
 }
-function pushHistory(expr,rawVal,formattedResult,namesMap){
+
+function addHistory(expr,rawValue,formattedResult,isPaid=false,itemNames=null){
   const now=Date.now();
-  const cleanExpr=String(expr||'').trim();
-  if(!cleanExpr||!formattedResult)return;
-  const itemNames=(namesMap&&typeof namesMap==='object')?{...namesMap}:{};
-  if(historyItems.length&&historyItems[0].expr===cleanExpr&&historyItems[0].result===formattedResult){
-    historyItems[0].rawValue=rawVal;
-    historyItems[0].itemNames=itemNames;
-    historyItems[0].ts=now;
-    historyItems[0].dateKey=getDateKey(now);
-  }else{
-    historyItems.unshift({expr:cleanExpr,rawValue:rawVal,result:formattedResult,paid:false,itemNames,ts:now,dateKey:getDateKey(now)});
-    if(historyItems.length>MAX_HISTORY)historyItems.length=MAX_HISTORY;
-  }
+  const namesObj=itemNames?{...itemNames}:{...customItemNames};
+  historyItems.unshift({expr,rawValue,result:formattedResult,paid:!!isPaid,itemNames:namesObj,ts:now,dateKey:getDateKey(now)});
+  if(historyItems.length>MAX_HISTORY)historyItems.length=MAX_HISTORY;
   saveHistory();
   renderHistory();
 }
-function buildDaySummaryText(dateKey){
-  const items=historyItems.filter(it=>(it.dateKey||getDateKey(it.ts))===dateKey);
-  if(!items.length)return'';
-  const lines=items.slice().reverse().map((it,idx)=>{
-    const named=getNamedItemsSummary(it.itemNames);
-    const stTag=it.paid?' [PAID]':' [UNPAID]';
-    return(idx+1)+'.'+(named?' ['+named+']':'')+' '+it.expr+' = '+getItemDisplayValue(it)+stTag;
-  });
-  let sum=0,hasNum=false;
-  items.forEach(it=>{
-    const n=parseNumericFromDisplay(getItemDisplayValue(it));
-    if(isFinite(n)){sum+=n;hasNum=true;}
-  });
-  const totalLine=hasNum?('\nTotal Akumulasi: '+format(sum)):'';
-  return'Rekap '+formatDateLabel(dateKey)+' ('+items.length+' hitungan)\n'+lines.join('\n')+totalLine;
-}
-function triggerTextFileDownload(content,fileName,mimeType){
-  const blob=new Blob([content],{type:(mimeType||'text/plain')+';charset=utf-8'});
-  const url=URL.createObjectURL(blob);
-  const a=document.createElement('a');
-  a.href=url;
-  a.download=fileName;
-  document.body.appendChild(a);
-  a.click();
-  document.body.removeChild(a);
-  setTimeout(()=>URL.revokeObjectURL(url),1500);
-}
-function downloadDayFile(dateKey,ext){
-  const items=historyItems.filter(it=>(it.dateKey||getDateKey(it.ts))===dateKey);
-  if(!items.length){showNotice('Belum ada riwayat pada tanggal tersebut.');return;}
-  if(ext==='csv'){
-    const escapeCsv=v=>'"'+String(v==null?'':v).replace(/"/g,'""')+'"';
-    const rows=[['Tanggal','Jam','Status','Nama Item','Ekspresi','Total']];
-    let sum=0;
-    items.slice().reverse().forEach(it=>{
-      const d=new Date(it.ts||Date.now());
-      const tgl=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
-      const jam=formatTimeShort(it.ts);
-      const st=it.paid?'PAID':'UNPAID';
-      const named=getNamedItemsSummary(it.itemNames)||'-';
-      const dispVal=getItemDisplayValue(it);
-      const numVal=parseNumericFromDisplay(dispVal);
-      if(isFinite(numVal))sum+=numVal;
-      rows.push([tgl,jam,st,named,it.expr,dispVal]);
-    });
-    rows.push(['','','','','Total Akumulasi',format(sum)]);
-    const csvContent='\uFEFF'+rows.map(r=>r.map(escapeCsv).join(',')).join('\r\n');
-    triggerTextFileDownload(csvContent,'rekap-'+dateKey+'.csv','text/csv');
-    showNotice('File .csv ('+dateKey+') diunduh.');
-    return;
-  }
-  const txt=buildDaySummaryText(dateKey);
-  triggerTextFileDownload(txt,'rekap-'+dateKey+'.txt','text/plain');
-  showNotice('File .txt ('+dateKey+') diunduh.');
-}
-function downloadTodayFile(ext){
-  downloadDayFile(getDateKey(Date.now()),ext);
-}
-async function copyDaySummary(dateKey){
-  const txt=buildDaySummaryText(dateKey);
-  if(!txt){showNotice('Belum ada riwayat pada tanggal tersebut.');return;}
-  try{
-    await copyText(txt);
-    showNotice('Rekap '+formatDateLabel(dateKey)+' disalin.');
-  }catch(e){
-    showNotice('Gagal menyalin rekap.');
-  }
-}
-async function exportTodayText(){
-  await copyDaySummary(getDateKey(Date.now()));
-}
-function deleteHistoryItem(index){
-  if(index<0||index>=historyItems.length)return;
-  historyItems.splice(index,1);
+
+function toggleHistoryItemPaid(idx){
+  if(!historyItems[idx])return;
+  historyItems[idx].paid=!historyItems[idx].paid;
   saveHistory();
   renderHistory();
-  showNotice('1 item riwayat dihapus.');
+
+  const item=historyItems[idx];
+  if(activeUnpaidItem&&(activeUnpaidItem.ts===item.ts||(activeUnpaidItem.expr===item.expr&&activeUnpaidItem.total===getItemDisplayValue(item)))){
+    activeUnpaidItem.paid=item.paid;
+    syncUnpaidPreview();
+  }
+  showNotice(item.paid?'✅ Transaksi ditandai PAID (Lunas).':'⏳ Status dikembalikan ke UNPAID.',2200);
 }
+
 function clearHistoryItems(){
   if(!historyItems.length)return;
-  if(!confirm('Hapus semua riwayat hitungan?'))return;
+  if(!confirm('Hapus semua riwayat transaksi?'))return;
   historyItems=[];
   saveHistory();
   renderHistory();
-  showNotice('Semua riwayat dihapus.');
+  showNotice('Semua riwayat telah dihapus.',2200);
 }
-function useHistoryItem(index){
-  const item=historyItems[index];
-  if(!item)return;
-  input.value=item.expr;
-  lastRawExpr=item.expr;
-  customItemNames=(item.itemNames&&typeof item.itemNames==='object')?{...item.itemNames}:{};
-  updateExprPreview(item.expr);
-  const shown=getItemDisplayValue(item);
-  answer.textContent=shown;
-  syncLastResultButton(shown);
-  renderInvoiceLinesDom(buildItemizedLines(item.expr,customItemNames));
-  lastBaseNote='Dimuat dari riwayat ('+formatTimeShort(item.ts)+')';
-  detail.textContent=lastBaseNote;
-  copyText(shown).catch(()=>{});
-  triggerResultSparkle();
-  scrollToResultCard();
+
+function exportDayText(dateKey){
+  const items=historyItems.filter(it=>it.dateKey===dateKey);
+  if(!items.length){showNotice('Belum ada riwayat pada tanggal ini.');return;}
+  const header=formatDateHeading(dateKey);
+  const lines=items.slice().reverse().map((it,i)=>{
+    const t=new Date(it.ts).toLocaleTimeString('id-ID',{hour:'2-digit',minute:'2-digit'});
+    const st=it.paid?'[PAID] ':'[UNPAID] ';
+    const named=getNamedItemsSummary(it.itemNames);
+    return (i+1)+'. ['+t+'] '+st+(named?(named+' | '):'')+it.expr+' = '+getItemDisplayValue(it);
+  });
+  copyText(header+'\n'+lines.join('\n'),'Rekap '+header+' disalin!');
 }
+
+function exportTodayText(){
+  const todayKey=getDateKey(Date.now());
+  const todayItems=historyItems.filter(it=>it.dateKey===todayKey);
+  if(todayItems.length)exportDayText(todayKey);
+  else if(historyItems.length)exportDayText(historyItems[0].dateKey);
+  else showNotice('Belum ada riwayat untuk diekspor.');
+}
+
+function triggerTextFileDownload(content,filename,mimeType){
+  const blob=new Blob([content],{type:mimeType});
+  const url=URL.createObjectURL(blob);
+  const a=document.createElement('a');
+  a.href=url;
+  a.download=filename;
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  setTimeout(()=>URL.revokeObjectURL(url),1500);
+}
+
+function parseItemNumericValue(it){
+  if(typeof it.rawValue==='number'&&Number.isFinite(it.rawValue)){
+    return Math.round(applyRounding(it.rawValue)*1e6)/1e6;
+  }
+  const clean=String(it.result||'0').replace(/\./g,'').replace(/,/g,'.').replace(/[^0-9.-]/g,'');
+  const num=parseFloat(clean);
+  return Number.isFinite(num)?num:0;
+}
+
+function downloadDayFile(dateKey,ext){
+  const items=historyItems.filter(it=>it.dateKey===dateKey);
+  if(!items.length){showNotice('Belum ada riwayat pada tanggal ini.');return;}
+  const ordered=items.slice().reverse();
+  const brand=getNotaBrandTitle();
+  const slug=getNotaSlug();
+  const grandSum=ordered.reduce((acc,it)=>acc+parseItemNumericValue(it),0);
+
+  if(ext==='csv'){
+    const sep=';';
+    const esc=v=>'"'+String(v??'').replace(/"/g,'""')+'"';
+    const rows=[
+      ['Tanggal','Jam','Status','Nama Item','Ekspresi','Total','Nominal Angka'].map(esc).join(sep)
+    ];
+    ordered.forEach(it=>{
+      const d=new Date(it.ts);
+      const tgl=d.toLocaleDateString('id-ID',{day:'2-digit',month:'2-digit',year:'numeric'});
+      const jam=d.toLocaleTimeString('id-ID',{hour:'2-digit',minute:'2-digit'});
+      const status=it.paid?'PAID':'UNPAID';
+      const named=getNamedItemsSummary(it.itemNames);
+      const totalStr=getItemDisplayValue(it);
+      const rawNum=parseItemNumericValue(it);
+      rows.push([tgl,jam,status,named,it.expr,totalStr,rawNum].map(esc).join(sep));
+    });
+    rows.push(['','','','','TOTAL AKUMULASI',format(grandSum),grandSum].map(esc).join(sep));
+    triggerTextFileDownload('\uFEFF'+rows.join('\r\n'),'rekap-'+slug+'-'+dateKey+'.csv','text/csv;charset=utf-8');
+    showNotice('File .csv diunduh ('+ordered.length+' transaksi • Total '+format(grandSum)+').',3000);
+  }else{
+    const header=brand+' — '+formatDateHeading(dateKey);
+    const lines=ordered.map((it,i)=>{
+      const t=new Date(it.ts).toLocaleTimeString('id-ID',{hour:'2-digit',minute:'2-digit'});
+      const st=it.paid?'[PAID] ':'[UNPAID] ';
+      const named=getNamedItemsSummary(it.itemNames);
+      return (i+1)+'. ['+t+'] '+st+(named?(named+' | '):'')+it.expr+' = '+getItemDisplayValue(it);
+    });
+    const footer='\n----------------------------------------\nTotal Akumulasi ('+ordered.length+' transaksi): '+format(grandSum);
+    triggerTextFileDownload(header+'\n'+lines.join('\n')+footer,'rekap-'+slug+'-'+dateKey+'.txt','text/plain;charset=utf-8');
+    showNotice('File .txt diunduh ('+ordered.length+' transaksi).',2600);
+  }
+}
+
+function downloadTodayFile(ext){
+  const todayKey=getDateKey(Date.now());
+  const todayItems=historyItems.filter(it=>it.dateKey===todayKey);
+  if(todayItems.length)downloadDayFile(todayKey,ext);
+  else if(historyItems.length)downloadDayFile(historyItems[0].dateKey,ext);
+  else showNotice('Belum ada riwayat untuk diunduh.');
+}
+
 function renderHistory(){
+  historyList.innerHTML='';
   if(!historyItems.length){
-    historyList.innerHTML='<div class="history-empty">Belum ada riwayat. Tekan = atau Hitung ↑ untuk menyimpan otomatis.</div>';
+    historyList.innerHTML='<div class="history-empty">Belum ada riwayat hitungan.</div>';
     return;
   }
+
   const groups=[];
   const map=new Map();
   historyItems.forEach((item,idx)=>{
-    const dk=item.dateKey||getDateKey(item.ts);
+    const dk=item.dateKey||getDateKey(item.ts||Date.now());
     if(!map.has(dk)){
       const g={dateKey:dk,entries:[]};
       map.set(dk,g);
@@ -4201,414 +5139,351 @@ function renderHistory(){
     }
     map.get(dk).entries.push({item,idx});
   });
-  historyList.innerHTML='';
-  groups.forEach(g=>{
-    const grpEl=document.createElement('div');
-    grpEl.className='history-day-group';
+
+  groups.forEach(group=>{
+    const wrap=document.createElement('div');
+    wrap.className='history-day-group';
 
     const head=document.createElement('div');
     head.className='history-day-head';
 
-    const lbl=document.createElement('span');
-    lbl.textContent=formatDateLabel(g.dateKey)+' • '+g.entries.length+'x';
+    const titleSpan=document.createElement('span');
+    titleSpan.textContent=formatDateHeading(group.dateKey)+' ('+group.entries.length+')';
 
-    const btns=document.createElement('div');
-    btns.className='history-day-btns';
+    const btnWrap=document.createElement('div');
+    btnWrap.className='history-day-btns';
 
-    const copyBtn=document.createElement('button');
-    copyBtn.type='button';
-    copyBtn.className='history-day-copy';
-    copyBtn.textContent='📋 Rekap';
-    copyBtn.onclick=()=>copyDaySummary(g.dateKey);
+    const copyDayBtn=document.createElement('button');
+    copyDayBtn.type='button';
+    copyDayBtn.className='history-day-copy';
+    copyDayBtn.textContent='Salin';
+    copyDayBtn.title='Salin rekap tanggal ini';
+    copyDayBtn.onclick=()=>exportDayText(group.dateKey);
 
-    const txtBtn=document.createElement('button');
-    txtBtn.type='button';
-    txtBtn.className='history-day-copy';
-    txtBtn.textContent='.TXT';
-    txtBtn.onclick=()=>downloadDayFile(g.dateKey,'txt');
+    const txtDayBtn=document.createElement('button');
+    txtDayBtn.type='button';
+    txtDayBtn.className='history-day-copy';
+    txtDayBtn.textContent='.TXT';
+    txtDayBtn.title='Unduh rekap tanggal ini (.txt)';
+    txtDayBtn.onclick=()=>downloadDayFile(group.dateKey,'txt');
 
-    const csvBtn=document.createElement('button');
-    csvBtn.type='button';
-    csvBtn.className='history-day-copy';
-    csvBtn.textContent='.CSV';
-    csvBtn.onclick=()=>downloadDayFile(g.dateKey,'csv');
+    const csvDayBtn=document.createElement('button');
+    csvDayBtn.type='button';
+    csvDayBtn.className='history-day-copy';
+    csvDayBtn.textContent='.CSV';
+    csvDayBtn.title='Unduh rekap tanggal ini (.csv)';
+    csvDayBtn.onclick=()=>downloadDayFile(group.dateKey,'csv');
 
-    btns.append(copyBtn,txtBtn,csvBtn);
-    head.append(lbl,btns);
-    grpEl.appendChild(head);
+    btnWrap.append(copyDayBtn,txtDayBtn,csvDayBtn);
+    head.append(titleSpan,btnWrap);
+    wrap.appendChild(head);
 
-    g.entries.forEach(({item,idx})=>{
+    group.entries.forEach(({item,idx})=>{
+      const shownVal=getItemDisplayValue(item);
+      const isPaid=!!item.paid;
+      const namedSummary=getNamedItemsSummary(item.itemNames);
       const row=document.createElement('div');
       row.className='history-item';
 
-      const textBox=document.createElement('div');
-      textBox.className='history-text';
-      textBox.style.cursor='pointer';
-      textBox.title='Klik untuk memuat kembali ke kalkulator';
-      textBox.onclick=()=>useHistoryItem(idx);
+      const info=document.createElement('div');
+      info.className='history-text';
+      info.title='Ketuk untuk memakai ulang perhitungan ini';
+      info.style.cursor='pointer';
+      info.onclick=()=>{
+        input.value=item.expr;
+        customItemNames={...(item.itemNames||{})};
+        updateExprPreview(item.expr);
+        doCalc(false);
+      };
 
       const exprEl=document.createElement('div');
       exprEl.className='history-expr';
       exprEl.textContent=item.expr;
 
+      const metaEl=document.createElement('div');
+      metaEl.className='history-meta';
+      const timeTxt=document.createElement('span');
+      timeTxt.textContent='Pukul '+new Date(item.ts).toLocaleTimeString('id-ID',{hour:'2-digit',minute:'2-digit'});
+      const badgeEl=document.createElement('span');
+      badgeEl.className='status-badge '+(isPaid?'paid':'unpaid');
+      badgeEl.textContent=isPaid?'PAID':'UNPAID';
+      metaEl.append(timeTxt,badgeEl);
+
       const valEl=document.createElement('div');
       valEl.className='history-val';
-      valEl.textContent=getItemDisplayValue(item);
+      valEl.textContent='= '+shownVal;
 
-      textBox.append(exprEl,valEl);
-
-      const namedSummary=getNamedItemsSummary(item.itemNames);
+      info.append(exprEl);
       if(namedSummary){
         const tagsEl=document.createElement('div');
         tagsEl.className='history-tags';
         tagsEl.textContent='🏷️ '+namedSummary;
-        textBox.appendChild(tagsEl);
+        info.append(tagsEl);
       }
+      info.append(metaEl,valEl);
 
-      const metaEl=document.createElement('div');
-      metaEl.className='history-meta';
-      const badge=document.createElement('span');
-      badge.className='status-badge '+(item.paid?'paid':'unpaid');
-      badge.textContent=item.paid?'PAID':'UNPAID';
-      const tm=document.createElement('span');
-      tm.textContent=formatTimeShort(item.ts);
-      metaEl.append(badge,tm);
-      textBox.appendChild(metaEl);
+      const btnGroup=document.createElement('div');
+      btnGroup.className='history-item-btns';
 
-      const itemBtns=document.createElement('div');
-      itemBtns.className='history-item-btns';
-
-      if(!item.paid){
-        const paidBtn=document.createElement('button');
-        paidBtn.type='button';
-        paidBtn.className='history-paid-btn';
-        paidBtn.textContent='✓ PAID';
-        paidBtn.title='Tandai transaksi ini sudah lunas (PAID)';
-        paidBtn.onclick=e=>{e.stopPropagation();markHistoryItemPaid(idx,true);};
-        itemBtns.appendChild(paidBtn);
-      }
-
-      const cpBtn=document.createElement('button');
-      cpBtn.type='button';
-      cpBtn.className='history-copy-btn';
-      cpBtn.textContent='Salin';
-      cpBtn.onclick=e=>{
+      const paidBtn=document.createElement('button');
+      paidBtn.type='button';
+      paidBtn.className='history-paid-btn';
+      paidBtn.textContent=isPaid?'↩ Unpaid':'✅ Paid';
+      paidBtn.title=isPaid?'Ubah status kembali ke Unpaid':'Tandai transaksi ini Lunas (Paid)';
+      paidBtn.onclick=e=>{
         e.stopPropagation();
-        const v=getItemDisplayValue(item);
-        copyText(v).then(()=>showNotice('Tersalin: '+v)).catch(()=>showNotice('Gagal menyalin'));
+        toggleHistoryItemPaid(idx);
+      };
+
+      const copyBtn=document.createElement('button');
+      copyBtn.type='button';
+      copyBtn.className='history-copy-btn';
+      copyBtn.textContent='Salin';
+      copyBtn.title='Salin angka total transaksi ini';
+      copyBtn.onclick=e=>{
+        e.stopPropagation();
+        copyText(shownVal);
       };
 
       const delBtn=document.createElement('button');
       delBtn.type='button';
       delBtn.className='history-del-btn';
-      delBtn.textContent='✕';
-      delBtn.title='Hapus item ini';
-      delBtn.onclick=e=>{e.stopPropagation();deleteHistoryItem(idx);};
+      delBtn.textContent='Hapus';
+      delBtn.title='Hapus satu item riwayat ini';
+      delBtn.onclick=e=>{
+        e.stopPropagation();
+        historyItems.splice(idx,1);
+        saveHistory();
+        renderHistory();
+      };
 
-      itemBtns.append(cpBtn,delBtn);
-      row.append(textBox,itemBtns);
-      grpEl.appendChild(row);
+      btnGroup.append(paidBtn,copyBtn,delBtn);
+      row.append(info,btnGroup);
+      wrap.appendChild(row);
     });
 
-    historyList.appendChild(grpEl);
+    historyList.appendChild(wrap);
   });
 }
 
-const WORDS={
-  nol:0,kosong:0,satu:1,se:1,dua:2,tiga:3,empat:4,lima:5,enam:6,tujuh:7,delapan:8,sembilan:9,
-  sepuluh:10,sebelas:11,dua_belas:12,tiga_belas:13,empat_belas:14,lima_belas:15,
-  enam_belas:16,tujuh_belas:17,delapan_belas:18,sembilan_belas:19,
-  dua_puluh:20,tiga_puluh:30,empat_puluh:40,lima_puluh:50,
-  enam_puluh:60,tujuh_puluh:70,delapan_puluh:80,sembilan_puluh:90
-};
-const SCALES={ribu:1000,seribu:1000,juta:1000000,sejuta:1000000,miliar:1000000000,semiliar:1000000000};
-
-function wordsToNumber(tokens){
-  let total=0,current=0,hasAny=false;
-  for(const t of tokens){
-    if(t==='dan')continue;
-    if(t in WORDS){current+=WORDS[t];hasAny=true;}
-    else if(t==='belas'){current=(current||1)+10;hasAny=true;}
-    else if(t==='puluh'){current=(current||1)*10;hasAny=true;}
-    else if(t==='ratus'){current=(current||1)*100;hasAny=true;}
-    else if(t==='seratus'){current+=100;hasAny=true;}
-    else if(t in SCALES){
-      const base=current||1;
-      total+=base*SCALES[t];
-      current=0;
-      hasAny=true;
-    }else if(/^\d+(?:\.\d+)?$/.test(t)){
-      current+=Number(t);
-      hasAny=true;
-    }else{return null;}
-  }
-  return hasAny?(total+current):null;
-}
-
-function voiceToExpression(raw){
-  let s=raw.toLowerCase()
-    .replace(/\brp\.?\b|\brupiah\b/g,' ')
-    .replace(/\bditambah\b|\btambah\b|\bplus\b/g,' + ')
-    .replace(/\bdikurangi\b|\bkurang\b|\bminus\b/g,' - ')
-    .replace(/\bdikali\b|\bkali\b|\bx\b/g,' * ')
-    .replace(/\bdibagi\b|\bbagi\b/g,' / ')
-    .replace(/\bpersen\b/g,'%')
-    .replace(/(\d+)\.(\d{3})(?=\D|$)/g,'$1$2')
-    .replace(/(\d+),(\d+)/g,'$1.$2')
-    .replace(/[^a-z0-9+\-*/%.()\s]/g,' ')
-    .replace(/\s+/g,' ').trim();
-
-  s=s.replace(/\b(dua|tiga|empat|lima|enam|tujuh|delapan|sembilan)\s+belas\b/g,(_,a)=>a+'_belas')
-     .replace(/\b(dua|tiga|empat|lima|enam|tujuh|delapan|sembilan)\s+puluh\b/g,(_,a)=>a+'_puluh');
-
-  const parts=s.split(/(\s*[+\-*/%()]\s*)/);
-  return parts.map(p=>{
-    const t=p.trim();
-    if(!t)return'';
-    if(/^[+\-*/%()]$/.test(t))return' '+t+' ';
-    const ws=t.split(/\s+/);
-    const num=wordsToNumber(ws);
-    return num!==null?String(num):t;
-  }).join('').replace(/\s+/g,' ').trim();
-}
-
-function normalizeExpression(raw){
-  let expr=String(raw||'').trim()
-    .replace(/×/g,'*').replace(/÷/g,'/')
-    .replace(/(^|[^\d.])\s*[xX]\s*(?=[\d(])/g,'$1*')
-    .replace(/(\d+(?:[.,]\d+)?)\s*%/g,'($1/100)');
-
-  expr=expr.replace(/(\d{1,3}(?:\.\d{3})+)(?:,(\d+))?/g,(_,intPart,decPart)=>{
-    const cleanInt=intPart.replace(/\./g,'');
-    return decPart?`${cleanInt}.${decPart}`:cleanInt;
-  });
-
-  expr=expr.replace(/(\d+),(\d+)/g,'$1.$2');
-  expr=expr.replace(/(\d)\s*\(/g,'$1*(').replace(/\)\s*(\d)/g,')*$1').replace(/\)\s*\(/g,')*(');
-  return expr;
-}
-
-function tokenize(expr){
-  const tokens=[];
-  let i=0;
-  while(i<expr.length){
-    const ch=expr[i];
-    if(/\s/.test(ch)){i++;continue;}
-    if(/[0-9.]/.test(ch)){
-      let num='';
-      let dots=0;
-      while(i<expr.length&&/[0-9.]/.test(expr[i])){
-        if(expr[i]==='.'){dots++;if(dots>1)throw new Error('Angka tidak valid');}
-        num+=expr[i++];
-      }
-      if(num==='.')throw new Error('Angka tidak valid');
-      tokens.push({type:'num',value:Number(num)});
-      continue;
-    }
-    if('+-*/()'.includes(ch)){tokens.push({type:'op',value:ch});i++;continue;}
-    throw new Error('Karakter tidak dikenali: '+ch);
-  }
-  const fixed=[];
-  for(let j=0;j<tokens.length;j++){
-    const tk=tokens[j];
-    const prev=fixed[fixed.length-1];
-    if(tk.type==='op'&&(tk.value==='+'||tk.value==='-')&&(!prev||(prev.type==='op'&&prev.value!==')'))){
-      fixed.push({type:'num',value:0});
-    }
-    fixed.push(tk);
-  }
-  return fixed;
-}
-
-function toRpn(tokens){
-  const prec={'+':1,'-':1,'*':2,'/':2};
-  const out=[],stack=[];
-  for(const tk of tokens){
-    if(tk.type==='num')out.push(tk);
-    else if(tk.type==='op'&&tk.value in prec){
-      while(stack.length){
-        const top=stack[stack.length-1];
-        if(top.type==='op'&&top.value in prec&&prec[top.value]>=prec[tk.value])out.push(stack.pop());
-        else break;
-      }
-      stack.push(tk);
-    }else if(tk.type==='op'&&tk.value==='(')stack.push(tk);
-    else if(tk.type==='op'&&tk.value===')'){
-      let found=false;
-      while(stack.length){
-        const pop=stack.pop();
-        if(pop.type==='op'&&pop.value==='('){found=true;break;}
-        out.push(pop);
-      }
-      if(!found)throw new Error('Kurung tutup berlebih');
-    }
-  }
-  while(stack.length){
-    const pop=stack.pop();
-    if(pop.type==='op'&&pop.value==='(')throw new Error('Kurung buka belum ditutup');
-    out.push(pop);
-  }
-  return out;
-}
-
-function evalRpn(rpn){
-  const st=[];
-  for(const tk of rpn){
-    if(tk.type==='num')st.push(tk.value);
-    else{
-      if(st.length<2)throw new Error('Ekspresi belum lengkap');
-      const b=st.pop(),a=st.pop();
-      let res;
-      if(tk.value==='+')res=a+b;
-      else if(tk.value==='-')res=a-b;
-      else if(tk.value==='*')res=a*b;
-      else if(tk.value==='/'){
-        if(b===0)throw new Error('Tidak bisa dibagi nol');
-        res=a/b;
-      }
-      if(!isFinite(res))throw new Error('Hasil di luar batas');
-      st.push(res);
-    }
-  }
-  if(st.length!==1)throw new Error('Ekspresi tidak valid');
-  return st[0];
-}
-
-function evaluate(raw){
-  let s=String(raw||'').trim();
-  if(!s)throw new Error('Masukkan angka atau hitungan');
-  let multiplier=1;
-  const pkgMatch=s.match(/^\s*(permanen|30\s*day|7\s*day)\s*(.+)$/i);
-  if(pkgMatch){
-    const kind=pkgMatch[1].toLowerCase();
-    multiplier=kind==='permanen'?6:(kind.startsWith('30')?2:1);
-    s=pkgMatch[2].trim();
-    if(!s)throw new Error('Masukkan harga setelah '+pkgMatch[1]);
-  }
-  const norm=normalizeExpression(s);
-  const val=evalRpn(toRpn(tokenize(norm)))*multiplier;
-  return{value:val,multiplier};
-}
-
-function format(num){
-  const rounded=Math.round(num*1e6)/1e6;
-  const parts=String(rounded).split('.');
-  parts[0]=parts[0].replace(/\B(?=(\d{3})+(?!\d))/g,'.');
-  return parts.join(',');
-}
-
-function copyText(text){
-  if(navigator.clipboard&&window.isSecureContext){
-    return navigator.clipboard.writeText(text).catch(()=>fallbackCopy(text));
-  }
-  return Promise.resolve(fallbackCopy(text));
-}
-function fallbackCopy(text){
-  const ta=document.createElement('textarea');
-  ta.value=text;ta.style.position='fixed';ta.style.opacity='0';
-  document.body.appendChild(ta);ta.select();
-  try{document.execCommand('copy');}finally{document.body.removeChild(ta);}
-}
-
-function doCalc(){
+function doCalc(saveToHistory=true){
   const raw=input.value.trim();
   updateExprPreview(raw);
   if(!raw){
-    answer.textContent='Masukkan angka dulu';
+    lastRawValue=null;
+    lastBaseNote='';
+    lastRawExpr='';
+    customItemNames={};
+    answer.textContent='Hasil muncul di sini';
     detail.textContent='';
-    lastRawValue=null;lastBaseNote='';lastRawExpr='';lastInvoiceRows=[];customItemNames={};
     renderInvoiceLinesDom([]);
     return;
   }
   try{
-    const {value:res}=evaluate(raw);
-    lastRawValue=res;
+    let exprToEval=raw,note='';
+    const pkg=raw.match(/^\s*(permanen|30\s*day|7\s*day)\s*(.+)$/i);
+    if(pkg){
+      const jenis=pkg[1].toLowerCase();
+      const mult=jenis==='permanen'?6:jenis.startsWith('30')?2:1;
+      const body=pkg[2];
+      const topOps=[...body.matchAll(/[+\-]/g)].filter(m=>{
+        const sub=body.slice(0,m.index);
+        return (sub.match(/\(/g)||[]).length===(sub.match(/\)/g)||[]).length;
+      });
+      if(topOps.length){
+        const idx=topOps[topOps.length-1].index;
+        exprToEval='('+body.slice(0,idx)+')*'+mult+body.slice(idx);
+      }else{
+        exprToEval='('+body+')*'+mult;
+      }
+      note='Paket '+jenis.toUpperCase()+' (×'+mult+') → '+exprToEval;
+    }
+
+    const norm=normalizeExpression(exprToEval);
+    const res=evaluate(norm);
+    if(saveToHistory&&raw!==lastRawExpr)customItemNames={};
+    lastRawValue=res.value;
+    lastBaseNote=note;
     lastRawExpr=raw;
-    customItemNames={};
-    const formatted=renderDisplayedAnswer();
-    pushHistory(raw,res,formatted,customItemNames);
-    copyText(formatted).catch(()=>{});
+    renderInvoiceLinesDom(buildItemizedLines(raw,customItemNames));
+    renderDisplayedResult(true);
     triggerResultSparkle();
-    scrollToResultCard();
-  }catch(err){
-    lastRawValue=null;lastBaseNote='';lastRawExpr='';lastInvoiceRows=[];customItemNames={};
+    const resBox=$('result');
+    if(resBox&&typeof resBox.scrollIntoView==='function'){
+      requestAnimationFrame(()=>{
+        resBox.scrollIntoView({behavior:'smooth',block:'start'});
+      });
+    }
+    if(saveToHistory)addHistory(raw,res.value,format(applyRounding(res.value)),false,customItemNames);
+  }catch(e){
+    lastRawValue=null;
+    lastBaseNote='';
+    lastRawExpr='';
+    customItemNames={};
+    answer.textContent='Format belum dipahami';
+    detail.textContent='Contoh: 59400 + 61200 x 60% atau permanen 9000 x 60%';
     renderInvoiceLinesDom([]);
-    answer.textContent='Belum bisa dihitung';
-    showNotice(err.message||'Format tidak dikenali',3500);
   }
 }
 
 function copyAnswer(){
-  const txt=answer.textContent.trim();
-  if(!txt||txt==='Hasil muncul di sini'||txt==='Belum bisa dihitung'){showNotice('Belum ada hasil untuk disalin');return;}
-  copyText(txt).then(()=>showNotice('Tersalin: '+txt)).catch(()=>showNotice('Gagal menyalin'));
+  copyText(answer.textContent.trim());
 }
 
 function clearAll(){
-  if(activeRecognition){try{activeRecognition.stop();}catch(e){}}
   input.value='';
+  lastRawValue=null;
+  lastBaseNote='';
+  lastRawExpr='';
+  customItemNames={};
+  updateExprPreview('');
   answer.textContent='Hasil muncul di sini';
   detail.textContent='';
-  lastRawValue=null;lastBaseNote='';lastRawExpr='';lastInvoiceRows=[];customItemNames={};
   renderInvoiceLinesDom([]);
-  updateExprPreview('');
-  if(unpaidCardBox)unpaidCardBox.classList.remove('open');
+}
+
+function syncLastResultButton(formatted){
+  if(!lastAnsBtn)return;
+  if(formatted){
+    lastAnsBtn.textContent=formatted;
+    lastAnsBtn.disabled=false;
+  }else{
+    lastAnsBtn.textContent='-';
+    lastAnsBtn.disabled=true;
+  }
+}
+
+function toggleKeypad(){
+  const hidden=keypadGrid.classList.toggle('hidden');
+  keypadToggle.textContent=hidden?'Tampilkan':'Sembunyikan';
+}
+
+function replaceSelection(val,focusInput=false){
+  const start=input.selectionStart??input.value.length;
+  const end=input.selectionEnd??input.value.length;
+  input.value=input.value.slice(0,start)+val+input.value.slice(end);
+  const pos=start+val.length;
+  if(focusInput){
+    input.focus();
+    input.setSelectionRange(pos,pos);
+  }
+  updateExprPreview(input.value);
+}
+
+function kpIns(ch){replaceSelection(ch,false);}
+function kpOp(op){
+  const cur=input.value;
+  const needSpace=cur.length>0&&!/\s$/.test(cur);
+  replaceSelection((needSpace?' ':'')+op+' ',false);
+}
+function kpPkg(prefix){
+  const cur=input.value;
+  if(!cur.trim()){input.value=prefix;updateExprPreview(input.value);}
+  else replaceSelection(' '+prefix,false);
+}
+function kpBack(){
+  const start=input.selectionStart??input.value.length;
+  const end=input.selectionEnd??input.value.length;
+  if(start!==end){replaceSelection('',false);return;}
+  if(start>0){
+    input.value=input.value.slice(0,start-1)+input.value.slice(end);
+    updateExprPreview(input.value);
+  }
+}
+function insertLastResult(){
+  if(!lastResultValue)return;
+  const cur=input.value;
+  const needSpace=cur.length>0&&!/[\s(]$/.test(cur);
+  replaceSelection((needSpace?' ':'')+lastResultValue,false);
+}
+
+function setVoiceIdle(){
+  activeRecognition=null;
+  if(!voiceBtn)return;
+  voiceBtn.classList.remove('listening');
+  voiceBtn.innerHTML='<span class="btn-main">🎤 SUARA</span><span class="btn-sub">Bicara</span>';
 }
 
 function startVoice(){
   const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
-  if(!SR){showNotice('Gunakan Chrome di Android / HP untuk fitur suara.',4000);return;}
+  if(!SR){detail.textContent='Browser belum mendukung suara. Gunakan Chrome/Edge.';return;}
   if(activeRecognition){
     try{activeRecognition.stop();}catch(e){}
+    setVoiceIdle();
+    detail.textContent='Rekaman suara dihentikan.';
+    return;
+  }
+  if(!window.isSecureContext){
+    detail.textContent='Mikrofon butuh HTTPS. Gunakan link GitHub Pages / server aman.';
     return;
   }
   const rec=new SR();
   activeRecognition=rec;
-  rec.lang='id-ID';rec.interimResults=false;rec.maxAlternatives=1;
-  voiceBtn.classList.add('listening');
-  voiceBtn.innerHTML='<span class="btn-main">🛑 STOP</span><span class="btn-sub">Mendengar...</span>';
-  showNotice('Silakan bicara (contoh: 59400 tambah 61200 kali 60 persen)...',5000);
-  rec.onresult=e=>{
-    const spoken=e.results[0][0].transcript;
-    const expr=voiceToExpression(spoken);
-    input.value=expr||spoken;
-    updateExprPreview(input.value);
-    doCalc();
+  rec.lang='id-ID';
+  rec.interimResults=true;
+  rec.continuous=false;
+  rec.maxAlternatives=1;
+  let finalTranscript='';
+
+  rec.onstart=()=>{
+    voiceBtn.classList.add('listening');
+    voiceBtn.innerHTML='<span class="btn-main">🔴 DENGAR</span><span class="btn-sub">Ketuk stop</span>';
+    detail.textContent='Silakan bicara... (ketuk lagi untuk berhenti)';
   };
-  rec.onerror=ev=>{
-    showNotice(ev.error==='not-allowed'?'Izin mikrofon ditolak di browser.':'Suara belum tertangkap, coba lagi.',3500);
+  rec.onresult=e=>{
+    let interim='';
+    for(let i=e.resultIndex;i<e.results.length;i++){
+      const tr=e.results[i][0].transcript;
+      if(e.results[i].isFinal)finalTranscript+=tr+' ';
+      else interim+=tr;
+    }
+    const combined=(finalTranscript+interim).trim();
+    if(combined){
+      input.value=combined;
+      updateExprPreview(combined);
+    }
+  };
+  rec.onerror=e=>{
+    const map={
+      'not-allowed':'Izin mikrofon ditolak. Aktifkan izin mic di pengaturan browser.',
+      'service-not-allowed':'Layanan suara diblokir browser. Coba buka langsung di Chrome.',
+      'no-speech':'Suara tidak terdengar. Coba ucapkan lebih dekat ke mikrofon.',
+      'audio-capture':'Mikrofon tidak ditemukan pada perangkat ini.',
+      'network':'Koneksi internet dibutuhkan untuk pengenalan suara.'
+    };
+    detail.textContent=map[e.error]||('Gagal mendengar ('+e.error+'). Coba lagi.');
   };
   rec.onend=()=>{
-    activeRecognition=null;
-    voiceBtn.classList.remove('listening');
-    voiceBtn.innerHTML='<span class="btn-main">🎤 SUARA</span><span class="btn-sub">Bicara</span>';
+    setVoiceIdle();
+    if(input.value.trim())doCalc();
   };
-  try{rec.start();}catch(e){rec.onend();}
+  try{
+    rec.start();
+  }catch(err){
+    setVoiceIdle();
+    detail.textContent='Tidak dapat memulai mikrofon. Coba ketuk ulang tombol Suara.';
+  }
 }
 
 input.addEventListener('keydown',e=>{
   if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();doCalc();}
 });
 
-const b=$('jsBadge');
-if(b){b.textContent='JS Aktif';b.classList.add('ok');}
+const badge=$('jsBadge');
+badge.textContent='JS Aktif';
+badge.classList.add('ok');
 loadSavedAppTheme();
-loadHistory();
-loadSavedItemPresets();
 loadSavedNotaName();
 loadNotaOrientation();
 loadKeypadTouchStyle();
 loadKeypadMarimbaState();
 setupKeypadTouchEffects();
 loadSavedNotaStyleAndLogo();
-loadSavedPayInfo();
+loadSavedUnpaidPayInfo();
 updateRoundButton();
-updateExprPreview(input.value);
-renderHistory();
+loadHistory();
 renderTopSupporters();
-if(historyItems.length){
-  syncLastResultButton(getItemDisplayValue(historyItems[0]));
-}
+updateExprPreview(input.value);
 </script>
 </body>
 </html>
