@@ -3825,7 +3825,7 @@ function renderHistoryStats(){
 
   let paidSum=0,paidCount=0;
   let unpaidSum=0,unpaidCount=0;
-  const methodSums={BCA:0,QRIS:0,DANA:0,GoPay:0,Lainnya:0};
+  const methodSums={BCA:0,QRIS:0,DANA:0,GoPay:0,Shopee:0,OVO:0,SeaBank:0,Mandiri:0,BSI:0,BRI:0,BNI:0,Lainnya:0};
 
   scoped.forEach(it=>{
     const val=getItemNumericValue(it);
@@ -3837,6 +3837,13 @@ function renderHistoryStats(){
       else if(m==='QRIS')methodSums.QRIS+=val;
       else if(m==='DANA')methodSums.DANA+=val;
       else if(m==='GOPAY')methodSums.GoPay+=val;
+        else if(m==='SHOPEE')methodSums.Shopee+=val;
+      else if(m==='OVO')methodSums.OVO+=val;
+      else if(m==='SEABANK')methodSums.SeaBank+=val;
+      else if(m==='MANDIRI')methodSums.Mandiri+=val;
+      else if(m==='BSI')methodSums.BSI+=val;
+      else if(m==='BRI')methodSums.BRI+=val;
+      else if(m==='BNI')methodSums.BNI+=val;
       else methodSums.Lainnya+=val;
     }else{
       unpaidSum+=val;
@@ -3855,6 +3862,13 @@ function renderHistoryStats(){
       `GoPay: <b>${format(methodSums.GoPay)}</b>`
     ];
     if(methodSums.Lainnya>0)parts.push(`Lainnya: <b>${format(methodSums.Lainnya)}</b>`);
+    if(methodSums.Shopee>0)parts.push(`Shopee: <b>${format(methodSums.Shopee)}</b>`);
+    if(methodSums.OVO>0)parts.push(`OVO: <b>${format(methodSums.OVO)}</b>`);
+    if(methodSums.SeaBank>0)parts.push(`SeaBank: <b>${format(methodSums.SeaBank)}</b>`);
+    if(methodSums.Mandiri>0)parts.push(`Mandiri: <b>${format(methodSums.Mandiri)}</b>`);
+    if(methodSums.BSI>0)parts.push(`BSI: <b>${format(methodSums.BSI)}</b>`);
+    if(methodSums.BRI>0)parts.push(`BRI: <b>${format(methodSums.BRI)}</b>`);
+    if(methodSums.BNI>0)parts.push(`BNI: <b>${format(methodSums.BNI)}</b>`);
     $('statMethodBreakdown').innerHTML=parts.join(' &bull; ');
   }
   if($('statUnpaidVal'))$('statUnpaidVal').textContent=format(unpaidSum);
@@ -4522,6 +4536,13 @@ function pickPaymentMethodQuick(callback){
         <button type="button" data-m="QRIS" style="padding:10px;border-radius:10px;border:none;background:#d32f2f;color:#fff;font-weight:700;cursor:pointer">QRIS</button>
         <button type="button" data-m="DANA" style="padding:10px;border-radius:10px;border:none;background:#0288d1;color:#fff;font-weight:700;cursor:pointer">DANA</button>
         <button type="button" data-m="GoPay" style="padding:10px;border-radius:10px;border:none;background:#2e7d32;color:#fff;font-weight:700;cursor:pointer">GoPay</button>
+        <button type="button" data-m="Shopee" style="padding:10px;border-radius:10px;border:none;background:#ee4d2d;color:#fff;font-weight:700;cursor:pointer">Shopee</button>
+<button type="button" data-m="OVO" style="padding:10px;border-radius:10px;border:none;background:#4c3494;color:#fff;font-weight:700;cursor:pointer">OVO</button>
+<button type="button" data-m="SeaBank" style="padding:10px;border-radius:10px;border:none;background:#ff6600;color:#fff;font-weight:700;cursor:pointer">SeaBank</button>
+<button type="button" data-m="Mandiri" style="padding:10px;border-radius:10px;border:none;background:#003d79;color:#fff;font-weight:700;cursor:pointer">Mandiri</button>
+<button type="button" data-m="BSI" style="padding:10px;border-radius:10px;border:none;background:#00a39d;color:#fff;font-weight:700;cursor:pointer">BSI</button>
+<button type="button" data-m="BRI" style="padding:10px;border-radius:10px;border:none;background:#00529c;color:#fff;font-weight:700;cursor:pointer">BRI</button>
+<button type="button" data-m="BNI" style="padding:10px;border-radius:10px;border:none;background:#f15a23;color:#fff;font-weight:700;cursor:pointer">BNI</button>
       </div>
       <button type="button" id="cancelPayMethodBtn" style="width:100%;padding:8px;border-radius:10px;border:1px solid rgba(255,255,255,.2);background:transparent;color:#ccc;font-size:12px;cursor:pointer">Batal</button>
     </div>`;
