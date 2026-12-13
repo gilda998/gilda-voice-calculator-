@@ -5300,5 +5300,56 @@ loadHistory();
 renderTopSupporters();
 input.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();doCalc();}});
 </script>
+  <script>
+(function(){
+  const CURRENT_VER = 'v10.2'; // Samakan dengan version.json saat upload index.html baru
+
+  function showUpdateBanner(ver, notes) {
+    if (document.getElementById('gildaAutoUpdateBar')) return;
+    const bar = document.createElement('div');
+    bar.id = 'gildaAutoUpdateBar';
+    bar.style.cssText = 'position:fixed;top:12px;left:12px;right:12px;z-index:99999;background:#1e222a;color:#fff;border:1px solid #f59e0b;border-radius:14px;padding:12px 14px;box-shadow:0 10px 28px rgba(0,0,0,.45);font-family:sans-serif;font-size:12.5px;line-height:1.4';
+    bar.innerHTML = `
+      <div style="font-weight:700;color:#fbbf24;margin-bottom:3px">✨ Update Baru Tersedia (${ver})</div>
+      <div style="opacity:.9;margin-bottom:10px">${notes || 'Pembaruan fitur dan perbaikan tampilan siap dipakai.'}</div>
+      <div style="display:flex;gap:8px">
+        <button id="btnForceUpdateNow" type="button" style="flex:1;padding:8px 10px;border:none;border-radius:9px;background:#f59e0b;color:#111;font-weight:700;cursor:pointer">Update Sekarang</button>
+        <button id="btnDismissUpdate" type="button" style="padding:8px 12px;border:1px solid rgba(255,255,255,.25);border-radius:9px;background:transparent;color:#ccc;cursor:pointer">Nanti</button>
+      </div>
+    `;
+    document.body.appendChild(bar);
+
+    document.getElementById('btnForceUpdateNow').onclick = async () => {
+      if ('caches' in window) {
+        const keys = await caches.keys();
+        await Promise.all(keys.map(k => caches.delete(k)));
+      }
+      if ('serviceWorker' in navigator) {
+        const regs = await navigator.serviceWorker.getRegistrations();
+        await Promise.all(regs.map(r => r.unregister()));
+      }
+      location.reload();
+    };
+
+    document.getElementById('btnDismissUpdate').onclick = () => bar.remove();
+  }
+
+  async function checkRemoteVersion() {
+    try {
+      const res = await fetch('./version.json?t=' + Date.now(), { cache: 'no-store' });
+      if (!res.ok) return;
+      const data = await res.json();
+      if (data && data.version && data.version !== CURRENT_VER) {
+        showUpdateBanner(data.version, data.notes);
+      }
+    } catch (e) {}
+  }
+
+  checkRemoteVersion();
+  document.addEventListener('visibilitychange', () => {
+    if (document.visibilityState === 'visible') checkRemoteVersion();
+  });
+})();
+</script>
 </body>
 </html>
