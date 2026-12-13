@@ -1349,9 +1349,10 @@ body:not(.app-light) main{
   <div class="history-stats-grid">
     <div class="stat-mini-card paid">
       <div class="stat-mini-title">✅ Omzet Lunas</div>
-      <div id="statPaidVal" class="stat-mini-val">0</div>
-      <div id="statPaidSub" class="stat-mini-sub">0 transaksi</div>
-    </div>
+        <div id="statPaidVal" class="stat-mini-val">0</div>
+        <div id="statPaidSub" class="stat-mini-sub">0 transaksi</div>
+        <div id="statMethodBreakdown" style="margin-top:6px;padding-top:5px;border-top:1px dashed rgba(255,255,255,.15);font-size:10.5px;line-height:1.45;opacity:.92"></div>
+        </div>
     <div class="stat-mini-card unpaid">
       <div class="stat-mini-title">⏳ Piutang (Unpaid)</div>
       <div id="statUnpaidVal" class="stat-mini-val">0</div>
@@ -3758,15 +3759,23 @@ function addHistory(expr,rawVal,result){
   if(historyItems.length>MAX_HISTORY)historyItems.length=MAX_HISTORY;
   saveHistory();renderHistory();
 }
-function toggleItemPaidStatus(targetItem){
-  if(!targetItem)return;
-  targetItem.paid=!targetItem.paid;
+function toggleItemPaidStatus(it){
+  if(!it)return;
+  if(!it.paid){
+    pickPaymentMethodQuick((chosenMethod)=>{
+      it.paid=true;
+      it.payMethod=chosenMethod;
+      saveHistory();
+      renderHistory();
+      showNotice(`✅ Transaksi ditandai LUNAS (${chosenMethod})!`,2000);
+    });
+    return;
+  }
+  it.paid=false;
+  it.payMethod='';
   saveHistory();
   renderHistory();
-  if(activeUnpaidItem===targetItem){
-    syncUnpaidStatusDom();
-  }
-  showNotice(targetItem.paid?'✅ Status diubah menjadi LUNAS (PAID).':'⏳ Status dikembalikan menjadi UNPAID.',2200);
+  showNotice('⏳ Status dikembalikan ke UNPAID.',2000);
 }
 function deleteHistoryItem(targetItem){
   const idx=historyItems.indexOf(targetItem);
@@ -3816,11 +3825,19 @@ function renderHistoryStats(){
 
   let paidSum=0,paidCount=0;
   let unpaidSum=0,unpaidCount=0;
+  const methodSums={BCA:0,QRIS:0,DANA:0,GoPay:0,Lainnya:0};
+
   scoped.forEach(it=>{
     const val=getItemNumericValue(it);
     if(it.paid){
       paidSum+=val;
       paidCount++;
+      const m=(it.payMethod||'').toUpperCase();
+      if(m==='BCA')methodSums.BCA+=val;
+      else if(m==='QRIS')methodSums.QRIS+=val;
+      else if(m==='DANA')methodSums.DANA+=val;
+      else if(m==='GOPAY')methodSums.GoPay+=val;
+      else methodSums.Lainnya+=val;
     }else{
       unpaidSum+=val;
       unpaidCount++;
@@ -3830,13 +3847,23 @@ function renderHistoryStats(){
   const totalSum=paidSum+unpaidSum;
   if($('statPaidVal'))$('statPaidVal').textContent=format(paidSum);
   if($('statPaidSub'))$('statPaidSub').textContent=`${paidCount} transaksi lunas`;
+  if($('statMethodBreakdown')){
+    const parts=[
+      `BCA: <b>${format(methodSums.BCA)}</b>`,
+      `QRIS: <b>${format(methodSums.QRIS)}</b>`,
+      `DANA: <b>${format(methodSums.DANA)}</b>`,
+      `GoPay: <b>${format(methodSums.GoPay)}</b>`
+    ];
+    if(methodSums.Lainnya>0)parts.push(`Lainnya: <b>${format(methodSums.Lainnya)}</b>`);
+    $('statMethodBreakdown').innerHTML=parts.join(' &bull; ');
+  }
   if($('statUnpaidVal'))$('statUnpaidVal').textContent=format(unpaidSum);
   if($('statUnpaidSub'))$('statUnpaidSub').textContent=`${unpaidCount} belum lunas`;
-  if($('statCountTitle'))$('statCountTitle').textContent=statsPeriodMode==='month'?'🧾 Transaksi Bulan Ini':'🧾 Transaksi Hari Ini';
+  if($('statCountTitle'))$('statCountTitle').textContent=statsPeriodMode==='month'?'📊 Transaksi Bulan Ini':'📊 Transaksi Hari Ini';
   if($('statTotalCount'))$('statTotalCount').textContent=`${scoped.length}x`;
   if($('statTotalSum'))$('statTotalSum').textContent=`Total: ${format(totalSum)}`;
 }
-
+  
 function onHistorySearchInput(){
   const inp=$('historySearchInput');
   const clr=$('historySearchClearBtn');
@@ -4010,7 +4037,7 @@ function renderHistory(){
       const meta=document.createElement('div');meta.className='history-meta';
       const stBadge=document.createElement('span');
       stBadge.className='status-badge '+(it.paid?'paid':'unpaid');
-      stBadge.textContent=it.paid?'PAID':'UNPAID';
+      stBadge.textContent=it.paid?(it.payMethod?`PAID • ${it.payMethod}`:'PAID'):'UNPAID';
       meta.appendChild(stBadge);
       if(it.ts){
         const tm=document.createElement('span');
@@ -4026,7 +4053,7 @@ function renderHistory(){
       bPaid.title=it.paid?'Kembalikan ke status Unpaid':'Tandai transaksi ini sudah lunas (PAID)';
       bPaid.onclick=()=>toggleItemPaidStatus(it);
 
-      const bUnpaid=document.createElement('button');bUnpaid.type='button';bUnpaid.className='history-copy-btn';bUnpaid.textContent='Unpaid';
+      const bUnpaid=document.createElement('button');bUnpaid.type='button';bUnpaid.className='history-copy-btn';bUnpaid.textContent='Kartu';
       bUnpaid.title='Buka kartu tagihan untuk transaksi ini';
       bUnpaid.onclick=()=>openUnpaidCard({expr:it.expr,total:displayVal,note:'',ts:it.ts,itemNames:it.itemNames||{},refItem:it});
 
@@ -4480,24 +4507,64 @@ function syncUnpaidStatusDom(){
   }
 }
 
+function pickPaymentMethodQuick(callback){
+  const old=document.getElementById('quickPayMethodOverlay');
+  if(old)old.remove();
+  const wrap=document.createElement('div');
+  wrap.id='quickPayMethodOverlay';
+  wrap.style.cssText='position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:99999;display:flex;align-items:center;justify-content:center;padding:16px';
+  wrap.innerHTML=`
+    <div style="background:#1e222a;color:#fff;border:1px solid rgba(255,255,255,.15);border-radius:16px;padding:16px;width:100%;max-width:300px;text-align:center;box-shadow:0 12px 30px rgba(0,0,0,.4)">
+      <div style="font-weight:700;font-size:15px;margin-bottom:4px">Dana Masuk Ke Mana?</div>
+      <div style="font-size:12px;opacity:.75;margin-bottom:12px">Pilih rekening / e-wallet pelunasan</div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px">
+        <button type="button" data-m="BCA" style="padding:10px;border-radius:10px;border:none;background:#1976d2;color:#fff;font-weight:700;cursor:pointer">BCA</button>
+        <button type="button" data-m="QRIS" style="padding:10px;border-radius:10px;border:none;background:#d32f2f;color:#fff;font-weight:700;cursor:pointer">QRIS</button>
+        <button type="button" data-m="DANA" style="padding:10px;border-radius:10px;border:none;background:#0288d1;color:#fff;font-weight:700;cursor:pointer">DANA</button>
+        <button type="button" data-m="GoPay" style="padding:10px;border-radius:10px;border:none;background:#2e7d32;color:#fff;font-weight:700;cursor:pointer">GoPay</button>
+      </div>
+      <button type="button" id="cancelPayMethodBtn" style="width:100%;padding:8px;border-radius:10px;border:1px solid rgba(255,255,255,.2);background:transparent;color:#ccc;font-size:12px;cursor:pointer">Batal</button>
+    </div>`;
+  document.body.appendChild(wrap);
+  wrap.querySelectorAll('button[data-m]').forEach(btn=>{
+    btn.onclick=()=>{const m=btn.getAttribute('data-m');wrap.remove();callback(m);};
+  });
+  wrap.querySelector('#cancelPayMethodBtn').onclick=()=>wrap.remove();
+}
+
 function markActiveUnpaidAsPaid(){
   if(!activeUnpaidItem)return;
-  activeUnpaidItem.paid=!activeUnpaidItem.paid;
+  if(!activeUnpaidItem.paid){
+    pickPaymentMethodQuick((chosenMethod)=>{
+      activeUnpaidItem.paid=true;
+      activeUnpaidItem.payMethod=chosenMethod;
+      finishMarkActiveUnpaid();
+    });
+    return;
+  }
+  activeUnpaidItem.paid=false;
+  activeUnpaidItem.payMethod='';
+  finishMarkActiveUnpaid();
+}
+
+function finishMarkActiveUnpaid(){
   const buyerVal=unpaidBuyerInput?unpaidBuyerInput.value.trim():'';
   if(buyerVal)activeUnpaidItem.buyer=buyerVal;
 
   if(activeUnpaidItem.refItem){
     activeUnpaidItem.refItem.paid=activeUnpaidItem.paid;
+    activeUnpaidItem.refItem.payMethod=activeUnpaidItem.payMethod||'';
     if(buyerVal)activeUnpaidItem.refItem.buyer=buyerVal;
   }else if(historyItems.length&&historyItems[0].expr===activeUnpaidItem.expr){
     historyItems[0].paid=activeUnpaidItem.paid;
+    historyItems[0].payMethod=activeUnpaidItem.payMethod||'';
     if(buyerVal)historyItems[0].buyer=buyerVal;
     activeUnpaidItem.refItem=historyItems[0];
   }
   saveHistory();
   renderHistory();
   syncUnpaidStatusDom();
-  showNotice(activeUnpaidItem.paid?'✅ Tagihan ditandai LUNAS (PAID)!':'⏳ Status tagihan dikembalikan ke UNPAID.',2400);
+  showNotice(activeUnpaidItem.paid?`✅ Tagihan ditandai LUNAS (${activeUnpaidItem.payMethod})!`:'⏳ Status tagihan dikembalikan ke UNPAID.',2400);
 }
 
 function openUnpaidCard(customData){
