@@ -2661,25 +2661,45 @@ function buildItemizedLines(rawExpr,namesMap){
     const isLast=gIdx===groups.length-1;
     const tks=grp.tokens;
 
-    const lastTk=tks[tks.length-1];
-    const prevOp=tks.length>=2?tks[tks.length-2]:null;
-    const hasTrailingModifier=isLast&&groups.length>1&&tks.length>=3&&(prevOp==='*'||prevOp==='/')&&/^\d+(?:\.\d+)?%?$/.test(lastTk);
+    let modStart=tks.length;
+    let hasPctAtTail=false;
+    if(isLast&&groups.length>1){
+      while(modStart>=3){
+        const op=tks[modStart-2];
+        const num=tks[modStart-1];
+        if((op==='*'||op==='/')&&/^\d+(?:\.\d+)?%?$/.test(num)){
+          if(num.endsWith('%'))hasPctAtTail=true;
+          modStart-=2;
+        }else{
+          break;
+        }
+      }
+      if(!hasPctAtTail&&modStart<tks.length){
+        modStart=tks.length-2;
+      }
+    }
+    const hasTrailingModifier=isLast&&groups.length>1&&modStart>=1&&modStart<tks.length;
 
     if(hasTrailingModifier){
-      const baseTks=tks.slice(0,-2);
+      const baseTks=tks.slice(0,modStart);
       const baseVal=evaluate(baseTks.join('')).value;
       const signPrefix=grp.op==='-'?'- ':'';
       const key=itemIdx-1;
-      const defLabel='Item '+itemIdx++;
+      const prettyBase=baseTks.length>1?' ('+baseTks.join(' ').replace(/\*/g,'×').replace(/\//g,'÷')+')':'';
+      const defLabel='Item '+itemIdx++ +prettyBase;
       const custom=names[key]?names[key].trim():'';
-      rows.push({label:custom||defLabel,defaultLabel:defLabel,val:signPrefix+format(baseVal),kind:'item',itemKey:key,isCustom:!!custom});
+      rows.push({label:custom?(custom+prettyBase):defLabel,defaultLabel:defLabel,val:signPrefix+format(baseVal),kind:'item',itemKey:key,isCustom:!!custom});
       runningSum=(grp.op==='+')?(runningSum+baseVal):(runningSum-baseVal);
 
       if(rows.length>1){
         rows.push({label:'Subtotal',val:format(runningSum),kind:'sub'});
       }
-      const opSym=prevOp==='*'?'×':'÷';
-      rows.push({label:lastTk.endsWith('%')?'Rate / Diskon':'Pengali',val:opSym+' '+lastTk.replace('.',','),kind:'mod'});
+      for(let m=modStart;m<tks.length;m+=2){
+        const mOp=tks[m];
+        const mNum=tks[m+1];
+        const opSym=mOp==='*'?'×':'÷';
+        rows.push({label:mNum.endsWith('%')?'Rate / Diskon':'Pengali',val:opSym+' '+mNum.replace('.',','),kind:'mod'});
+      }
     }else{
       const key=itemIdx-1;
       try{
@@ -4833,7 +4853,7 @@ function normalizeExpression(raw){
   return s;
 }
 
-function evaluate(expr){
+function evaluateStandard(expr){
   const tokens=expr.match(/(\d+(?:\.\d+)?%?|[+\-*/()])/g);
   if(!tokens)throw new Error('Kosong');
 
@@ -4874,6 +4894,44 @@ function evaluate(expr){
   }
   if(st.length!==1||!Number.isFinite(st[0].v))throw new Error('Invalid');
   return {value:st[0].v};
+}
+
+function evaluate(expr){
+  const tokens=expr.match(/(\d+(?:\.\d+)?%?|[+\-*/()])/g);
+  if(!tokens)throw new Error('Kosong');
+
+  if(!tokens.includes('(')&&!tokens.includes(')')){
+    let splitIdx=tokens.length;
+    let hasPercentMod=false;
+    while(splitIdx>=3){
+      const op=tokens[splitIdx-2];
+      const num=tokens[splitIdx-1];
+      if((op==='*'||op==='/')&&/^\d+(?:\.\d+)?%?$/.test(num)){
+        if(num.endsWith('%'))hasPercentMod=true;
+        splitIdx-=2;
+      }else{
+        break;
+      }
+    }
+    if(hasPercentMod&&splitIdx>0&&splitIdx<tokens.length){
+      const baseTokens=tokens.slice(0,splitIdx);
+      let val=evaluateStandard(baseTokens.join('')).value;
+      for(let i=splitIdx;i<tokens.length;i+=2){
+        const op=tokens[i];
+        const numStr=tokens[i+1];
+        const isPct=numStr.endsWith('%');
+        const numVal=isPct?(parseFloat(numStr)/100):parseFloat(numStr);
+        if(op==='*')val*=numVal;
+        else if(op==='/'){
+          if(numVal===0)throw new Error('Bagi nol');
+          val/=numVal;
+        }
+      }
+      if(!Number.isFinite(val))throw new Error('Invalid');
+      return {value:val};
+    }
+  }
+  return evaluateStandard(expr);
 }
 
 function format(n){
