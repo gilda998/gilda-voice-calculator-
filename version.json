@@ -1,4 +1,5 @@
 {
-  "version": "v10.2",
-  "notes": "Rekap saldo otomatis BCA, QRIS, DANA, GoPay & tampilan tombol riwayat lebih rapi."
+  "version": "v10.3",
+  "notes": "Tambah metode bayar Shopee, OVO, SeaBank, Mandiri, BSI, BRI, dan BNI."
 }
+
