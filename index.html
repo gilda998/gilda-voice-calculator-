@@ -1009,6 +1009,9 @@ body:not(.app-light) main{
   font-weight: 700;
 }
 
+
+.history-title{font-size:15px}.stat-mini-title{font-size:11px}.stat-mini-val{font-size:14px}.history-actions button,.history-filter-tabs button{min-height:36px}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
 </style>
 </head>
 <body>
@@ -1531,7 +1534,7 @@ body:not(.app-light) main{
 <!-- Kolom Pencarian & Tab Filter Riwayat -->
 <div class="history-filter-bar">
   <div class="history-search-wrap">
-    <input id="historySearchInput" class="history-search-input" type="search" oninput="onHistorySearchInput()" placeholder="🔍 Cari nama pembeli, item (Svip, Ava...), atau nominal...">
+    <input id="historySearchInput" class="history-search-input" type="search" oninput="onHistorySearchInput()" placeholder="🔍 Cari invoice, pembeli, item, atau nominal...">
     <button type="button" id="historySearchClearBtn" class="history-search-clear" onclick="clearHistorySearch()" title="Hapus pencarian">✕</button>
   </div>
   <div class="history-filter-tabs" role="tablist" aria-label="Filter status riwayat">
@@ -1821,10 +1824,34 @@ const ITEM_HIDDEN_KEY='gilda_voice_calc_item_hidden_v1';
 const KEYPAD_TOUCH_KEY='gilda_voice_calc_keypad_touch_v2';
 const KP_MARIMBA_KEY='gilda_voice_calc_kp_marimba_on_v1';
 const DEFAULT_ITEM_PRESETS=['Dj','Svip','Hairstyle','Ava','Emoticon','Shoes','Outfit','Brownies'];
-const MAX_HISTORY=60,ROUND_STEPS=[0,100,500,1000];
+const MAX_HISTORY=Infinity,ROUND_STEPS=[0,100,500,1000];
 let roundIndex=0,lastRawValue=null,lastBaseNote='',lastRawExpr='',lastInvoiceRows=[],customItemNames={},savedItemPresets=[],hiddenItemPresets=[],historyItems=[],noticeTimer=null,lastResultValue='';
 let justCalculated=false;
 let activeUnpaidItem=null;
+let currentTransactionId=null;
+function newTransactionId(){return globalThis.crypto?.randomUUID?.() || Date.now().toString(36)+Math.random().toString(36).slice(2);}
+const INVOICE_COUNTER_KEY='gilda_invoice_sequences_v1';
+let invoiceLedger;
+function invoiceNumber(it){
+  if(!it?.id)return '';
+  if(invoiceLedger===undefined){
+    try{invoiceLedger=JSON.parse(localStorage.getItem(INVOICE_COUNTER_KEY)||'{}')||{};}catch(e){invoiceLedger={};}
+  }
+  const date=(it.dateKey||getDateKey(it.ts||Date.now())).replace(/-/g,'');
+  const day=invoiceLedger[date]||(invoiceLedger[date]={next:1,ids:{}});
+  const id=String(it.id);
+  const saved=String(it.invoiceNo||'').match(/^INV-(\d{8})-(\d{4,})$/);
+  if(saved&&saved[1]===date&&!Object.values(day.ids).includes(Number(saved[2]))&&!Object.prototype.hasOwnProperty.call(day.ids,id)){day.ids[id]=Number(saved[2]);day.next=Math.max(day.next,Number(saved[2])+1);try{localStorage.setItem(INVOICE_COUNTER_KEY,JSON.stringify(invoiceLedger));}catch(e){console.warn(e);}}
+  if(!Object.prototype.hasOwnProperty.call(day.ids,id)){
+    day.ids[id]=day.next++;
+    try{localStorage.setItem(INVOICE_COUNTER_KEY,JSON.stringify(invoiceLedger));}catch(e){console.warn('Nomor invoice gagal disimpan',e);}
+  }
+  return 'INV-'+date+'-'+String(day.ids[id]).padStart(4,'0');
+}
+function assignInvoiceNumbers(){
+  [...historyItems].sort((a,b)=>(a.ts||0)-(b.ts||0)).forEach(it=>{it.invoiceNo=invoiceNumber(it);});
+}
+function ensureTransactionIds(items){const seen=new Set(); for(const it of items){if(!it.id||seen.has(it.id))it.id=newTransactionId();seen.add(it.id);}return items;}
 let activeRecognition=null;
 let notaOrientation='landscape';
 let appThemeKey='soft_cream';
@@ -2722,7 +2749,8 @@ function importBackupJson(ev){
       if(!confirm('Pulihkan data dari file cadangan ini? Data saat ini pada perangkat ini akan ditimpa.'))return;
 
       if(Array.isArray(data.historyItems)){
-        historyItems=data.historyItems.slice(0,MAX_HISTORY).map(it=>({
+        historyItems=data.historyItems.map(it=>({
+          id:it.id, payMethod:it.payMethod||'', due:it.due||'', paidAt:it.paidAt||null,
           expr:String(it.expr||''),
           rawValue:it.rawValue,
           result:String(it.result||''),
@@ -2732,6 +2760,7 @@ function importBackupJson(ev){
           ts:typeof it.ts==='number'?it.ts:Date.now(),
           dateKey:it.dateKey||getDateKey(typeof it.ts==='number'?it.ts:Date.now())
         }));
+        ensureTransactionIds(historyItems); currentTransactionId=null; activeUnpaidItem=null; closeUnpaidCard();
         saveHistory();
       }
 
@@ -3027,8 +3056,9 @@ function getNamedItemsSummary(namesMap){
 
 function syncLatestHistoryNames(){
   if(!historyItems.length||!lastRawExpr)return;
-  if(historyItems[0].expr===lastRawExpr){
-    historyItems[0].itemNames={...customItemNames};
+  const item=historyItems.find(it=>it.id===currentTransactionId);
+  if(item){
+    item.itemNames={...customItemNames};
     saveHistory();
     renderHistory();
   }
@@ -3155,7 +3185,7 @@ function startInlineItemRename(rowEl,itemKey,defaultLabel){
     }
     renderInvoiceLinesDom(buildItemizedLines(lastRawExpr,customItemNames));
     syncLatestHistoryNames();
-    if(unpaidCardBox&&unpaidCardBox.classList.contains('open')&&activeUnpaidItem&&activeUnpaidItem.expr===lastRawExpr){
+    if(unpaidCardBox&&unpaidCardBox.classList.contains('open')&&activeUnpaidItem&&activeUnpaidItem.id===currentTransactionId){
       activeUnpaidItem.itemNames={...customItemNames};
       syncUnpaidPreview();
     }
@@ -3891,16 +3921,18 @@ function loadHistory(){
       dateKey:it.dateKey||getDateKey(it.ts||Date.now())
     })):[];
   }catch(e){historyItems=[];}
+  ensureTransactionIds(historyItems);
+  if(historyItems.length)saveHistory();
   loadSavedItemPresets();
   if(historyItems.length)syncLastResultButton(getItemDisplayValue(historyItems[0]));
   renderHistory();
 }
-function saveHistory(){try{localStorage.setItem(STORAGE_KEY,JSON.stringify(historyItems.slice(0,MAX_HISTORY)));}catch(e){}}
+function saveHistory(){assignInvoiceNumbers();try{localStorage.setItem(STORAGE_KEY,JSON.stringify(historyItems));return true;}catch(e){alert('Riwayat gagal disimpan. Penyimpanan mungkin penuh atau diblokir. Segera ekspor backup agar data tidak hilang.');return false;}}
 function addHistory(expr,rawVal,result){
   const clean=expr.trim();if(!clean||result==='Error')return;
   const now=Date.now(),dateKey=getDateKey(now);
-  historyItems=historyItems.filter(it=>!(it.expr===clean&&it.dateKey===dateKey));
-  historyItems.unshift({expr:clean,rawValue:rawVal,result,paid:false,buyer:'',itemNames:{...customItemNames},ts:now,dateKey});
+  currentTransactionId=newTransactionId();
+  historyItems.unshift({id:currentTransactionId,expr:clean,rawValue:rawVal,result,paid:false,buyer:'',itemNames:{...customItemNames},ts:now,dateKey});
   if(historyItems.length>MAX_HISTORY)historyItems.length=MAX_HISTORY;
   saveHistory();renderHistory();
 }
@@ -3909,8 +3941,9 @@ function toggleItemPaidStatus(it){
   if(!it.paid){
     pickPaymentMethodQuick((chosenMethod)=>{
       it.paid=true;
+      it.paidAt=Date.now();
       it.payMethod=chosenMethod;
-      if(activeUnpaidItem&&(activeUnpaidItem.refItem===it||activeUnpaidItem.ts===it.ts)){
+      if(activeUnpaidItem&&(activeUnpaidItem.id===it.id)){
         activeUnpaidItem.paid=true;
         activeUnpaidItem.payMethod=chosenMethod;
         activeUnpaidItem.refItem=it;
@@ -3923,8 +3956,9 @@ function toggleItemPaidStatus(it){
     return;
   }
   it.paid=false;
+  it.paidAt=null;
   it.payMethod='';
-  if(activeUnpaidItem&&(activeUnpaidItem.refItem===it||activeUnpaidItem.ts===it.ts)){
+  if(activeUnpaidItem&&(activeUnpaidItem.id===it.id)){
     activeUnpaidItem.paid=false;
     activeUnpaidItem.payMethod='';
     activeUnpaidItem.refItem=it;
@@ -4073,7 +4107,7 @@ function getFilteredHistoryItems(){
       const expr=(it.expr||'').toLowerCase();
       const disp=getItemDisplayValue(it).toLowerCase();
       const tags=getNamedItemsSummary(it.itemNames).toLowerCase();
-      if(!buyer.includes(q)&&!expr.includes(q)&&!disp.includes(q)&&!tags.includes(q)){
+      if(!buyer.includes(q)&&!expr.includes(q)&&!disp.includes(q)&&!tags.includes(q)&&!invoiceNumber(it).toLowerCase().includes(q)){
         return false;
       }
     }
@@ -4197,6 +4231,7 @@ function renderHistory(){
       ex.textContent=(it.buyer?`👤 ${it.buyer} • `:'')+it.expr;
       const val=document.createElement('div');val.className='history-val';val.textContent=displayVal;
       txt.append(ex,val);
+      const inv=document.createElement('div');inv.className='history-tags';inv.style.overflowWrap='anywhere';inv.textContent=invoiceNumber(it);txt.appendChild(inv);
 
       const tags=getNamedItemsSummary(it.itemNames);
       if(tags){
@@ -4235,6 +4270,7 @@ function renderHistory(){
         lastRawValue=typeof it.rawValue==='number'?it.rawValue:null;
         lastBaseNote='';
         lastRawExpr=it.expr;
+        currentTransactionId=it.id;
         customItemNames={...(it.itemNames||{})};
         renderInvoiceLinesDom(buildItemizedLines(lastRawExpr,customItemNames));
         answer.textContent=displayVal;
@@ -4373,7 +4409,7 @@ function evaluate(raw){
 function doCalc(){
   const raw=input.value.trim();
   if(!raw){
-    lastRawValue=null;lastBaseNote='';lastRawExpr='';customItemNames={};
+    currentTransactionId=null;lastRawValue=null;lastBaseNote='';lastRawExpr='';customItemNames={};
     renderInvoiceLinesDom([]);
     answer.textContent='Masukkan hitungan dulu';detail.textContent='';
     scrollSmoothToResult();
@@ -4390,7 +4426,7 @@ function doCalc(){
     }
     scrollSmoothToResult();
   }catch(err){
-    lastRawValue=null;lastBaseNote='';lastRawExpr=raw;customItemNames={};
+    currentTransactionId=null;lastRawValue=null;lastBaseNote='';lastRawExpr=raw;customItemNames={};
     renderInvoiceLinesDom([]);
     answer.textContent='Error';detail.textContent=err.message;
     scrollSmoothToResult();
@@ -4399,7 +4435,7 @@ function doCalc(){
 
 function clearAll(){
   justCalculated=false;
-  input.value='';lastRawValue=null;lastBaseNote='';lastRawExpr='';customItemNames={};
+  input.value='';currentTransactionId=null;lastRawValue=null;lastBaseNote='';lastRawExpr='';customItemNames={};
   renderInvoiceLinesDom([]);
   updateExprPreview('');answer.textContent='Hasil muncul di sini';detail.textContent='';
 }
@@ -4966,21 +5002,8 @@ function markActiveUnpaidAsPaid(){
 }
 
 function findMatchingHistoryItem(target){
-  if(!target||!Array.isArray(historyItems)||!historyItems.length)return null;
-  if(target.refItem&&historyItems.includes(target.refItem))return target.refItem;
-  if(typeof target.ts==='number'){
-    const byTs=historyItems.find(it=>it.ts===target.ts);
-    if(byTs)return byTs;
-  }
-  const cleanExpr=String(target.expr||'').trim();
-  const cleanTotal=String(target.total||'').trim();
-  if(cleanExpr){
-    const byExprAndTotal=historyItems.find(it=>it.expr===cleanExpr&&getItemDisplayValue(it)===cleanTotal);
-    if(byExprAndTotal)return byExprAndTotal;
-    const byExpr=historyItems.find(it=>it.expr===cleanExpr);
-    if(byExpr)return byExpr;
-  }
-  return null;
+  const id=target?.id||target?.refItem?.id;
+  return id?historyItems.find(it=>it.id===id)||null:null;
 }
 
 function finishMarkActiveUnpaid(){
@@ -4990,6 +5013,8 @@ function finishMarkActiveUnpaid(){
   const matchedItem=findMatchingHistoryItem(activeUnpaidItem);
   if(matchedItem){
     matchedItem.paid=activeUnpaidItem.paid;
+    matchedItem.paidAt=matchedItem.paid?Date.now():null;
+    matchedItem.due=unpaidDueInput.value.trim();
     matchedItem.payMethod=activeUnpaidItem.payMethod||'';
     if(buyerVal)matchedItem.buyer=buyerVal;
     activeUnpaidItem.refItem=matchedItem;
@@ -4997,10 +5022,13 @@ function finishMarkActiveUnpaid(){
     const rawNum=typeof lastRawValue==='number'?lastRawValue:parseFloat(String(activeUnpaidItem.total||'0').replace(/\./g,'').replace(',','.'));
     const now=activeUnpaidItem.ts||Date.now();
     const newItem={
+      id:activeUnpaidItem.id,
+      due:unpaidDueInput.value.trim(),
       expr:String(activeUnpaidItem.expr).trim(),
       rawValue:Number.isFinite(rawNum)?rawNum:0,
       result:String(activeUnpaidItem.total||'0'),
       paid:activeUnpaidItem.paid,
+      paidAt:activeUnpaidItem.paid?Date.now():null,
       payMethod:activeUnpaidItem.payMethod||'',
       buyer:buyerVal,
       itemNames:{...(activeUnpaidItem.itemNames||{})},
@@ -5022,6 +5050,7 @@ function openUnpaidCard(customData){
   if(customData){
     const matched=findMatchingHistoryItem(customData);
     activeUnpaidItem={
+      id:matched?.id||newTransactionId(),
       expr:customData.expr,
       total:customData.total,
       note:customData.note||'',
@@ -5032,9 +5061,8 @@ function openUnpaidCard(customData){
       refItem:matched||customData.refItem||null
     };
     const savedBuyer=(matched&&matched.buyer)||(customData.refItem&&customData.refItem.buyer)||'';
-    if(savedBuyer&&unpaidBuyerInput&&!unpaidBuyerInput.value){
-      unpaidBuyerInput.value=savedBuyer;
-    }
+    unpaidBuyerInput.value=savedBuyer;
+    unpaidDueInput.value=matched?.due||'';
   }else{
     const curTotal=answer.textContent.trim();
     if(!curTotal||curTotal==='Hasil muncul di sini'||curTotal==='Masukkan hitungan dulu'||curTotal==='Error'){
@@ -5042,8 +5070,9 @@ function openUnpaidCard(customData){
       return;
     }
     const targetExpr=lastRawExpr||input.value.trim()||exprPreview.textContent.replace(/^Input:\s*/,'');
-    const matched=findMatchingHistoryItem({expr:targetExpr,total:curTotal});
+    const matched=findMatchingHistoryItem({id:currentTransactionId});
     activeUnpaidItem={
+      id:matched?.id||currentTransactionId||newTransactionId(),
       expr:targetExpr,
       total:curTotal,
       note:lastBaseNote||'',
@@ -5053,9 +5082,8 @@ function openUnpaidCard(customData){
       payMethod:matched?(matched.payMethod||''):'',
       refItem:matched||null
     };
-    if(matched&&matched.buyer&&unpaidBuyerInput&&!unpaidBuyerInput.value){
-      unpaidBuyerInput.value=matched.buyer;
-    }
+    unpaidBuyerInput.value=matched?.buyer||'';
+    unpaidDueInput.value=matched?.due||'';
   }
   syncBrandLabels();
   syncUnpaidPreview();
@@ -5068,13 +5096,9 @@ function syncUnpaidPreview(){
   if(!activeUnpaidItem)return;
   const buyer=unpaidBuyerInput.value.trim();
   const due=unpaidDueInput.value.trim();
-  if(buyer){
-    activeUnpaidItem.buyer=buyer;
-    if(activeUnpaidItem.refItem){
-      activeUnpaidItem.refItem.buyer=buyer;
-      saveHistory();
-    }
-  }
+  activeUnpaidItem.buyer=buyer;
+  const linked=findMatchingHistoryItem(activeUnpaidItem);
+  if(linked&&(linked.buyer!==buyer||linked.due!==due)){linked.buyer=buyer;linked.due=due;saveHistory();renderHistory();}
   const metaParts=[];
   if(buyer)metaParts.push(`Pembeli: ${buyer}`);
   if(due)metaParts.push(`Keterangan: ${due}`);
@@ -5212,7 +5236,13 @@ function drawReceiptCardCanvas(opts){
   const isPortrait=notaOrientation==='portrait';
   const hasQris=Boolean(opts.isUnpaid&&opts.payInfo&&opts.payInfo.hasQris&&savedQrisImageObj);
   const W=isPortrait?720:1060;
-  const H=isPortrait?(hasQris?1140:960):(hasQris?730:610);
+  const rowCount=Array.isArray(opts.rows)?opts.rows.length:0;
+  const detailHeight=rowCount?38+38+rowCount*29:38+26+4*27;
+  const portraitBodyH=detailHeight+(opts.invoiceNo?26:0)+(opts.metaText?32:0)+(opts.noteText?124:102)+36;
+  const portraitFooter=76+(opts.payInfo?(hasQris?476:144):0);
+  const landscapeRows=36+(opts.invoiceNo?26:0)+(opts.metaText?28:0)+(rowCount?36+rowCount*27:26+8*25)+24;
+  const landscapeMin=opts.payInfo?(hasQris?156+14+320:220+14+130):150;
+  const H=isPortrait?138+portraitBodyH+portraitFooter:186+Math.max(landscapeRows,landscapeMin);
   const c=document.createElement('canvas');
   c.width=W;c.height=H;
   const ctx=c.getContext('2d');
@@ -5275,7 +5305,7 @@ function drawReceiptCardCanvas(opts){
     titleX=106;
   }
 
-  const maxTitleW=Math.max(180,badgeX-titleX-16);
+  const maxTitleW=Math.max(40,badgeX-titleX-16);
   let titleStr=getNotaTitle().toUpperCase();
   ctx.fillStyle=accentHex;
   ctx.font='bold 20px Arial, sans-serif';
@@ -5294,6 +5324,7 @@ function drawReceiptCardCanvas(opts){
   ctx.lineWidth=2;
   ctx.stroke();
   ctx.fillStyle=opts.isUnpaid?(isDark?'#ffaba2':'#b31412'):brightHex;
+  ctx.font='bold 14px Arial, sans-serif';
   ctx.textAlign='center';
   ctx.fillText(badgeText,badgeX+badgeW/2,badgeY+23);
   ctx.textAlign='left';
@@ -5409,7 +5440,7 @@ function drawReceiptCardCanvas(opts){
   if(isPortrait){
     const bodyX=32,bodyY=138,bodyW=W-64;
     let footerReserve=76;
-    if(opts.payInfo)footerReserve+=hasQris?456:124;
+    if(opts.payInfo)footerReserve+=hasQris?476:144;
     const bodyH=H-bodyY-footerReserve;
 
     ctx.fillStyle=surfaceHex;
@@ -5420,6 +5451,13 @@ function drawReceiptCardCanvas(opts){
     ctx.stroke();
 
     let y=bodyY+38;
+    if(opts.invoiceNo){
+      ctx.fillStyle=mutedHex;
+      let fs=14;ctx.font=`bold ${fs}px Arial, sans-serif`;
+      while(ctx.measureText(opts.invoiceNo).width>bodyW-48&&fs>8){fs--;ctx.font=`bold ${fs}px Arial, sans-serif`;}
+      ctx.fillText(opts.invoiceNo,bodyX+24,y,bodyW-48);
+      y+=26;
+    }
     if(opts.metaText){
       ctx.fillStyle=brightHex;
       ctx.font='bold 17px Arial, sans-serif';
@@ -5438,7 +5476,7 @@ function drawReceiptCardCanvas(opts){
       ctx.beginPath();ctx.moveTo(bodyX+24,y);ctx.lineTo(bodyX+bodyW-24,y);ctx.stroke();
       y+=26;
 
-      const maxRows=hasQris?7:9;
+      const maxRows=rows.length;
       const shownRows=rows.slice(0,maxRows);
       shownRows.forEach(rw=>{
         ctx.font='bold 17.5px Arial, sans-serif';
@@ -5499,7 +5537,7 @@ function drawReceiptCardCanvas(opts){
 
     let totalSize=42;
     ctx.font=`bold ${totalSize}px Arial, sans-serif`;
-    const maxTotalW=bodyW-240;
+    const maxTotalW=bodyW-(opts.totalLabel==='TOTAL TAGIHAN'?76:240);
     while(ctx.measureText(opts.totalText||'-').width>maxTotalW&&totalSize>22){
       totalSize-=2;ctx.font=`bold ${totalSize}px Arial, sans-serif`;
     }
@@ -5515,11 +5553,11 @@ function drawReceiptCardCanvas(opts){
     const stampCfg=opts.isUnpaid
       ?{label:'UNPAID',color:isDark?'#eb6b5e':'#d93025',bg:isDark?'rgba(231,76,60,0.16)':'rgba(217,48,37,0.14)'}
       :STAMP_OPTIONS[notaStyle.stamp];
-    drawStampBadge(bodyX+bodyW-108,boxTop+boxH/2,stampCfg);
+    if(opts.totalLabel!=='TOTAL TAGIHAN')drawStampBadge(bodyX+bodyW-108,boxTop+boxH/2,stampCfg);
 
     if(opts.payInfo){
       const payY=bodyY+bodyH+14;
-      const payH=hasQris?440:108;
+      const payH=hasQris?460:128;
       ctx.fillStyle=`rgba(${r},${g},${b},0.10)`;
       drawRoundedRect(ctx,bodyX,payY,bodyW,payH,16);
       ctx.fill();
@@ -5571,6 +5609,13 @@ function drawReceiptCardCanvas(opts){
     ctx.stroke();
 
     let ly=leftY+36;
+    if(opts.invoiceNo){
+      ctx.fillStyle=mutedHex;
+      let fs=14;ctx.font=`bold ${fs}px Arial, sans-serif`;
+      while(ctx.measureText(opts.invoiceNo).width>leftW-40&&fs>8){fs--;ctx.font=`bold ${fs}px Arial, sans-serif`;}
+      ctx.fillText(opts.invoiceNo,leftX+20,ly,leftW-40);
+      ly+=26;
+    }
     if(opts.metaText){
       ctx.fillStyle=brightHex;
       ctx.font='bold 15.5px Arial, sans-serif';
@@ -5589,7 +5634,7 @@ function drawReceiptCardCanvas(opts){
       ctx.beginPath();ctx.moveTo(leftX+20,ly);ctx.lineTo(leftX+leftW-20,ly);ctx.stroke();
       ly+=24;
 
-      const maxRows=hasQris?11:9;
+      const maxRows=rows.length;
       const shownRows=rows.slice(0,maxRows);
       shownRows.forEach(rw=>{
         ctx.font='bold 15.5px Arial, sans-serif';
@@ -5649,7 +5694,7 @@ function drawReceiptCardCanvas(opts){
 
     let totalSize=46;
     ctx.font=`bold ${totalSize}px Arial, sans-serif`;
-    const maxTotalW=rightW-215;
+    const maxTotalW=rightW-(opts.totalLabel==='TOTAL TAGIHAN'?44:240);
     while(ctx.measureText(opts.totalText||'-').width>maxTotalW&&totalSize>22){
       totalSize-=2;ctx.font=`bold ${totalSize}px Arial, sans-serif`;
     }
@@ -5665,7 +5710,7 @@ function drawReceiptCardCanvas(opts){
     const stampCfg=opts.isUnpaid
       ?{label:'UNPAID',color:isDark?'#eb6b5e':'#d93025',bg:isDark?'rgba(231,76,60,0.16)':'rgba(217,48,37,0.14)'}
       :STAMP_OPTIONS[notaStyle.stamp];
-    drawStampBadge(rightX+rightW-92,rightY+Math.round(totalCardH*0.52),stampCfg);
+    if(opts.totalLabel!=='TOTAL TAGIHAN')drawStampBadge(rightX+rightW-108,rightY+65,stampCfg);
 
     if(opts.payInfo){
       const payY=rightY+totalCardH+14;
@@ -5772,6 +5817,7 @@ function shareReceiptImage(){
   const title=getNotaTitle();
   const canvas=drawReceiptCardCanvas({
     badgeText:'INVOICE & NOTA',
+    invoiceNo:invoiceNumber(historyItems.find(it=>it.id===currentTransactionId)),
     isUnpaid:false,
     rows:lastInvoiceRows,
     exprText:exprTxt,
@@ -5800,6 +5846,7 @@ function shareUnpaidCardImage(){
   const isPaid=Boolean(activeUnpaidItem.paid);
     const canvas=drawReceiptCardCanvas({
     badgeText:isPaid?'PAID • LUNAS':'UNPAID • BELUM BAYAR',
+    invoiceNo:invoiceNumber(activeUnpaidItem),
     isUnpaid:!isPaid,
     metaText:metaParts.join('  •  '),
     rows:buildItemizedLines(activeUnpaidItem.expr,activeUnpaidItem.itemNames),
@@ -5837,7 +5884,7 @@ input.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventD
 </script>
   <script>
 (function(){
-  const CURRENT_VER = 'v10.10'; // Samakan dengan version.json saat upload index.html baru
+  const CURRENT_VER = 'v10.11'; // Samakan dengan version.json saat upload index.html baru
 
   function showUpdateBanner(ver, notes) {
     if (document.getElementById('gildaAutoUpdateBar')) return;
