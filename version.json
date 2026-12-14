@@ -1,5 +1,4 @@
 {
   "version": "v10.4",
-  "notes": "Tambah efek suara lunas kustom (lunas.mp3) + tombol saklar On/Off Suara Lunas di header keypad"
+  "notes": "Perbaikan tampilan rincian transaksi pada gambar nota agar angka persentase & rumus panjang tampil utuh tanpa terpotong"
 }
-
