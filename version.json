@@ -1,5 +1,5 @@
 {
-  "version": "v10.3",
-  "notes": "Tambah metode bayar Shopee, OVO, SeaBank, Mandiri, BSI, BRI, dan BNI."
+  "version": "v10.4",
+  "notes": "Tambah efek suara lunas kustom (lunas.mp3) + tombol saklar On/Off Suara Lunas di header keypad"
 }
 
