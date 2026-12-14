@@ -1274,6 +1274,7 @@ body:not(.app-light) main{
 <span class="keypad-title">Keypad Cepat</span>
 <div class="keypad-head-actions">
 <button id="kpMarimbaToggle" class="kp-music-toggle" type="button" onclick="toggleKeypadMarimba()" title="Nyalakan/matikan suara Piano Akustik (1=F#4 s/d 6=D5) saat mengetuk keypad">🎹 Piano: OFF</button>
+  <button id="lunasSoundToggleBtn" class="kp-music-toggle" type="button" onclick="toggleLunasSound()" title="Nyalakan/matikan efek suara lunas saat transaksi ditandai PAID">🔔 Lunas: ON</button>
 <button id="keypadToggle" class="keypad-toggle" type="button" onclick="toggleKeypad()">Sembunyikan</button>
 </div>
 </div>
@@ -4520,7 +4521,35 @@ function syncUnpaidStatusDom(){
     unpaidMarkPaidBtn.textContent=isPaid?'↩ Kembalikan Unpaid':'✅ Tandai Lunas (PAID)';
   }
 }
+const LUNAS_SOUND_KEY = 'gilda_lunas_sound_enabled';
+let lunasSoundEnabled = localStorage.getItem(LUNAS_SOUND_KEY) !== 'false';
+const lunasCashAudio = new Audio('lunas.mp3');
+lunasCashAudio.preload = 'auto';
 
+function playLunasSound() {
+  if (!lunasSoundEnabled) return;
+  try {
+    lunasCashAudio.pause();
+    lunasCashAudio.currentTime = 0;
+    const p = lunasCashAudio.play();
+    if (p && typeof p.catch === 'function') p.catch(() => {});
+  } catch (e) {}
+}
+
+function toggleLunasSound() {
+  lunasSoundEnabled = !lunasSoundEnabled;
+  localStorage.setItem(LUNAS_SOUND_KEY, String(lunasSoundEnabled));
+  updateLunasSoundBtn();
+  if (lunasSoundEnabled) playLunasSound();
+}
+
+function updateLunasSoundBtn() {
+  const btn = document.getElementById('lunasSoundToggleBtn');
+  if (!btn) return;
+  btn.textContent = lunasSoundEnabled ? '🔔 Suara Lunas: ON' : '🔕 Suara Lunas: OFF';
+}
+updateLunasSoundBtn();
+  
 function pickPaymentMethodQuick(callback){
   const old=document.getElementById('quickPayMethodOverlay');
   if(old)old.remove();
@@ -4548,7 +4577,7 @@ function pickPaymentMethodQuick(callback){
     </div>`;
   document.body.appendChild(wrap);
   wrap.querySelectorAll('button[data-m]').forEach(btn=>{
-    btn.onclick=()=>{const m=btn.getAttribute('data-m');wrap.remove();callback(m);};
+    btn.onclick=()=>{const m=btn.getAttribute('data-m');wrap.remove();playLunasSound();callback(m);};
   });
   wrap.querySelector('#cancelPayMethodBtn').onclick=()=>wrap.remove();
 }
@@ -5323,7 +5352,7 @@ input.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventD
 </script>
   <script>
 (function(){
-  const CURRENT_VER = 'v10.3'; // Samakan dengan version.json saat upload index.html baru
+  const CURRENT_VER = 'v10.4'; // Samakan dengan version.json saat upload index.html baru
 
   function showUpdateBanner(ver, notes) {
     if (document.getElementById('gildaAutoUpdateBar')) return;
