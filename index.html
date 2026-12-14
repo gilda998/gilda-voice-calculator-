@@ -5124,11 +5124,19 @@ function drawReceiptCardCanvas(opts){
           ctx.font='16px Arial, sans-serif';
         }
         ctx.textAlign='left';
-        const lblMaxW=leftW-180;
-        let lblTxt=rw.label;
-        while(ctx.measureText(lblTxt).width>lblMaxW&&lblTxt.length>4)lblTxt=lblTxt.slice(0,-1);
-        if(lblTxt!==rw.label)lblTxt+='…';
-        ctx.fillText(lblTxt,leftX+20,ly);
+        const lblMaxW=leftW-135;
+        const words=String(rw.label||'').split(' ');
+        let line1='',line2='';
+        for(const w of words){
+        const test=line1?line1+' '+w:w;
+        if(ctx.measureText(test).width<=lblMaxW) line1=test;
+        else line2=line2?line2+' '+w:w;
+        }
+        ctx.fillText(line1,leftX+20,ly);
+        if(line2){
+        ly+=20;
+        ctx.fillText(line2,leftX+20,ly);
+        }
 
         ctx.fillStyle=rw.kind==='sub'?accentHex:(rw.kind==='mod'?brightHex:textHex);
         ctx.font='bold 16px Arial, sans-serif';
@@ -5352,7 +5360,7 @@ input.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventD
 </script>
   <script>
 (function(){
-  const CURRENT_VER = 'v10.4'; // Samakan dengan version.json saat upload index.html baru
+  const CURRENT_VER = 'v10.5'; // Samakan dengan version.json saat upload index.html baru
 
   function showUpdateBanner(ver, notes) {
     if (document.getElementById('gildaAutoUpdateBar')) return;
