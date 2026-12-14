@@ -421,7 +421,7 @@ button{border:0;border-radius:9px;padding:9px 6px;font-size:12px;font-weight:bol
 .unpaid-pay-prev-head{font-size:9.5px;font-weight:bold;letter-spacing:.6px;color:var(--nota-accent);text-transform:uppercase;margin-bottom:3px}
 .unpaid-pay-prev-main{font-size:12px;font-weight:bold;color:var(--nota-bright);line-height:1.35;word-break:break-word}
 .unpaid-pay-prev-sub{font-size:10.5px;color:var(--nota-muted);margin-top:2px;line-height:1.3;word-break:break-word}
-.unpaid-qris-thumb{width:min(340px,100%);max-width:100%;height:auto;max-height:420px;object-fit:contain;background:#ffffff;padding:12px;border-radius:12px;border:1.5px solid rgba(var(--nota-accent-rgb),0.8);image-rendering:crisp-edges;display:none;margin:10px auto 4px;box-shadow:0 3px 10px rgba(0,0,0,0.12)}
+.unpaid-qris-thumb{width:min(340px,100%);max-width:100%;height:auto;max-height:420px;object-fit:contain;background:#ffffff;padding:16px;border-radius:12px;border:1.5px solid rgba(var(--nota-accent-rgb),0.8);image-rendering:pixelated;image-rendering:crisp-edges;display:none;margin:10px auto 4px;box-shadow:0 3px 10px rgba(0,0,0,0.12)}
 .unpaid-qris-thumb.show{display:block}
 .unpaid-stamp-badge{position:absolute;right:10px;top:10px;transform:rotate(-8deg);padding:3px 8px;border:1.5px double #d93025;border-radius:5px;color:#b31412;background:rgba(217,48,37,0.14);font-size:9.5px;font-weight:900;letter-spacing:1px}
 .unpaid-card-box.nota-dark .unpaid-stamp-badge{border-color:#eb6b5e;color:#ff9e94;background:rgba(231,76,60,0.16)}
@@ -1565,11 +1565,11 @@ GILDA VOICE CALCULATOR • Gratis Digunakan • Bisa di Browser &amp; Layar Depa
 </main>
 
 <script>
-const APP_BUILD_VERSION = '2026-12-update-52';
+const APP_BUILD_VERSION = '2026-12-update-55';
 const BROADCAST_CONFIG = {
-  active: true,
+  active: false,
   version: APP_BUILD_VERSION,
-  message: 'Update Baru! QRIS lebih lebar & tajam + aplikasi terpasang di layar depan otomatis ikut ter-update.'
+  message: ''
 };
 
 (function initBroadcastBar(){
@@ -2912,7 +2912,9 @@ function extractTrailingGlobalModifiers(tks, earlierGroupsHaveMul=false){
       break;
     }
   }
-  const getPctStart=()=>{
+  if(modStart<=1)return modStart;
+  const baseVal=evaluateStandard(tks.slice(0,modStart).join('')).value;
+  if(earlierGroupsHaveMul||baseVal>=100){
     let pctStart=tks.length;
     while(pctStart>=3){
       const op=tks[pctStart-2];
@@ -2924,19 +2926,6 @@ function extractTrailingGlobalModifiers(tks, earlierGroupsHaveMul=false){
       }
     }
     return pctStart;
-  };
-  if(modStart>1){
-    return getPctStart();
-  }
-  if(modStart===1&&earlierGroupsHaveMul){
-    const lastTok=tks[tks.length-1];
-    let hasNonPctMultiplier=false;
-    for(let i=modStart+1;i<tks.length-1;i+=2){
-      if(!tks[i].endsWith('%')){hasNonPctMultiplier=true;break;}
-    }
-    if(hasNonPctMultiplier&&lastTok.endsWith('%')&&tks.length>=5){
-      return getPctStart();
-    }
   }
   return modStart;
 }
@@ -5135,12 +5124,13 @@ function copyUnpaidSummary(){
 }
 
 function drawRoundedRect(ctx,x,y,w,h,r){
+  const safeR=Math.max(0,Math.min(r,w/2,h/2));
   ctx.beginPath();
-  ctx.moveTo(x+r,y);
-  ctx.arcTo(x+w,y,x+w,y+h,r);
-  ctx.arcTo(x+w,y+h,x,y+h,r);
-  ctx.arcTo(x,y+h,x,y,r);
-  ctx.arcTo(x,y,x+w,y,r);
+  ctx.moveTo(x+safeR,y);
+  ctx.arcTo(x+w,y,x+w,y+h,safeR);
+  ctx.arcTo(x+w,y+h,x,y+h,safeR);
+  ctx.arcTo(x,y+h,x,y,safeR);
+  ctx.arcTo(x,y,x+w,y,safeR);
   ctx.closePath();
 }
 
@@ -5565,9 +5555,12 @@ function drawReceiptCardCanvas(opts){
         const qrX=bodyX+(bodyW-qrSize)/2;
         const qrY=payY+114;
         ctx.fillStyle='#ffffff';
-        drawRoundedRect(ctx,qrX-10,qrY-10,qrSize+20,qrSize+20,14);
+        drawRoundedRect(ctx,qrX-16,qrY-16,qrSize+32,qrSize+32,14);
         ctx.fill();
+        ctx.save();
+        ctx.imageSmoothingEnabled=false;
         ctx.drawImage(savedQrisImageObj,qrX,qrY,qrSize,qrSize);
+        ctx.restore();
       }
     }
   }else{
@@ -5722,9 +5715,12 @@ function drawReceiptCardCanvas(opts){
         }
 
         ctx.fillStyle='#ffffff';
-        drawRoundedRect(ctx,qrX-8,qrY-8,qrSize+16,qrSize+16,12);
+        drawRoundedRect(ctx,qrX-14,qrY-14,qrSize+28,qrSize+28,12);
         ctx.fill();
+        ctx.save();
+        ctx.imageSmoothingEnabled=false;
         ctx.drawImage(savedQrisImageObj,qrX,qrY,qrSize,qrSize);
+        ctx.restore();
       }else{
         ctx.fillStyle=accentHex;
         ctx.font='bold 14px Arial, sans-serif';
@@ -5849,7 +5845,7 @@ input.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventD
 </script>
   <script>
 (function(){
-  const CURRENT_VER = 'v10.8'; // Samakan dengan version.json saat upload index.html baru
+  const CURRENT_VER = 'v10.9'; // Samakan dengan version.json saat upload index.html baru
 
   function showUpdateBanner(ver, notes) {
     if (document.getElementById('gildaAutoUpdateBar')) return;
