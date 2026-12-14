@@ -1057,7 +1057,7 @@ body:not(.app-light) main{
 .focus-control strong{font-size:11px;line-height:1.2}.focus-control small{font-size:10px;line-height:1.25;margin-top:2px}
 .focus-control #focusPro{width:auto;min-width:36px;min-height:26px;padding:3px 8px!important;font-size:10px!important;line-height:1.2;border-radius:6px}
 </style>
-</head>
+<style>#voiceRecovery{margin:8px 0;padding:9px;border:1px solid var(--app-border-soft);border-radius:12px;background:var(--app-section-bg);font-size:12px;color:var(--accent-bright)}#voiceRepairMessage,#voiceRepairPreview{margin:4px 0;overflow-wrap:anywhere}#voiceRepairPreview{font-weight:700}.voice-repair-actions{display:flex;flex-wrap:wrap;gap:6px}.voice-repair-actions button{flex:1 1 auto;margin:0;padding:7px;font-size:12px;min-height:34px;background:var(--app-input-bg);color:var(--accent-bright);border:1px solid var(--app-border-soft);border-radius:8px}#voiceRepairApply{background:var(--accent-color);color:var(--accent-contrast)}#voiceRecovery[hidden],#voiceRecovery button[hidden]{display:none!important}</style></head>
 <body>
 
 <div id="welcomeModal" class="welcome-modal-overlay" role="dialog" aria-modal="true" aria-labelledby="welcomeModalTitle">
@@ -1162,7 +1162,64 @@ body:not(.app-light) main{
 </button>
 </div>
 
+<div style="display:flex;align-items:center;gap:8px;margin:6px 0;font-size:12px;color:var(--accent-bright)"><label for="voiceModeSelect">Mode suara</label><select id="voiceModeSelect" style="font:inherit;color:var(--accent-bright);background:var(--app-input-bg);border:1px solid var(--app-border-soft);border-radius:8px;padding:5px" onchange="try{localStorage.setItem('gildaVoiceMode',this.value)}catch(e){}"><option value="quick">Cepat</option><option value="long">Panjang</option></select><span id="voiceModeHint">Panjang: STOP atau ucapkan selesai.</span></div><script>try{document.getElementById('voiceModeSelect').value=localStorage.getItem('gildaVoiceMode')==='long'?'long':'quick'}catch(e){}</script>
+<div id="voiceRecovery" hidden role="status"><strong>✨ Smart Correction</strong><div id="voiceRepairMessage"></div><div id="voiceRepairPreview"></div><div class="voice-repair-actions"><button type="button" id="voiceRepairApply">✓ Perbaiki & Hitung</button><button type="button" id="voiceRepairContinue" onclick="startVoice(true)">🎤 Lanjutkan Suara</button><button type="button" onclick="startVoice(false)">🎤 Ulangi Suara</button><button type="button" id="voiceRepairEdit" onclick="document.getElementById('voiceRecovery').hidden=true;input.focus()">Edit Rumus</button></div></div>
 <details class="history-stats-wrap seller-panel" id="ratePanel"><summary>📊 Simulasi Rate</summary><div style="display:grid;gap:10px;margin-top:10px"><div class="seller-rate-note">Bandingkan harga jual tanpa membuat transaksi atau mengubah input utama.</div><label>Harga dasar<input id="rateCash" type="number" min="0" step="1" inputmode="numeric" placeholder="9000"></label><label>Durasi item<select id="rateDuration"><option value="1">7 Day ×1</option><option value="2">30 Day ×2</option><option value="6" selected>Permanent ×6</option></select></label><label>Rate (%) — pisahkan dengan titik koma<input id="rateList" type="text" value="38; 39; 55; 60; 65" maxlength="120"></label><button type="button" onclick="gildaRateCompare()">Bandingkan harga</button><div id="rateOutput" aria-live="polite"></div></div></details>
+<section class="keypad-box">
+<div class="keypad-head">
+<span class="keypad-title">Keypad Cepat</span>
+<div class="keypad-head-actions">
+<button id="kpMarimbaToggle" class="kp-music-toggle" type="button" onclick="toggleKeypadMarimba()" title="Nyalakan/matikan suara Piano Akustik (1=F#4 s/d 6=D5) saat mengetuk keypad">🎹 Piano: OFF</button>
+  <button id="lunasSoundToggleBtn" class="kp-music-toggle" type="button" onclick="toggleLunasSound()" title="Nyalakan/matikan efek suara lunas saat transaksi ditandai PAID">🔔 Lunas: ON</button>
+<button id="keypadToggle" class="keypad-toggle" type="button" onclick="toggleKeypad()">Sembunyikan</button>
+</div>
+</div>
+
+<div class="kp-live-screen" aria-live="polite">
+<div class="kp-live-left">
+<div class="kp-live-tag">⌨️ Layar Ketikan</div>
+<div id="kpLiveText" class="kp-live-text empty">Belum ada angka...</div>
+</div>
+<button type="button" class="kp-live-calc-btn" onclick="doCalc()" title="Hitung & naik otomatis ke nota">Hitung ↑</button>
+</div>
+
+<div class="last-ans-bar">
+<span class="last-ans-label">Sisipkan hasil terakhir:</span>
+<button id="lastAnsBtn" class="last-ans-btn" type="button" onclick="insertLastResult()" disabled title="Masukkan kembali angka total terakhir ke kolom hitung">-</button>
+</div>
+<details class="pro-panel pro-keypad-settings"><summary>🎛️ Personalisasi Keypad</summary><label>Ukuran <input id="proSize" type="range" min="38" max="85" value="52" oninput="proKeys()"></label><label>Bentuk <select id="proShape" onchange="proKeys()"><option value="12">Rounded</option><option value="0">Kotak</option><option value="40">Bulat</option></select></label><label>Efek <select id="proEffect" onchange="proKeys()"><option value="neon">Neon</option><option value="oneui">OneUI</option></select></label></details><details class="pro-panel pro-memory-settings"><summary>🧠 Simpan Angka (Memory)</summary><p class="memory-help">Simpan hasil hitungan agar tidak perlu menghitung ulang.<br><b>Contoh:</b> Hitung 9.000 × 60% = 5.400, lalu klik <b>Simpan Hasil</b>. Angka akan muncul di bawah tombol.</p><button type="button" onclick="proMemSave()">＋ Simpan Hasil</button><p class="memory-help">Klik angka untuk digunakan kembali atau × untuk menghapus.</p><div id="proMem"></div><p class="memory-help" id="proMemCount">Tersimpan: 0/20 angka</p></details><div id="keypadGrid" class="keypad-grid touch-neon">
+<button type="button" class="kp-btn clr" onclick="clearAll()" title="Hapus semua input"><span>C</span></button>
+<button type="button" class="kp-btn del" onclick="kpBack()" title="Hapus 1 karakter terakhir"><span>⌫</span></button>
+<button type="button" class="kp-btn op" onclick="kpIns('%')" title="Persen"><span>%</span></button>
+<button type="button" class="kp-btn op" onclick="kpOp('/')" title="Bagi"><span>÷</span></button>
+
+<button type="button" class="kp-btn" onclick="kpIns('7')"><span>7</span></button>
+<button type="button" class="kp-btn" onclick="kpIns('8')"><span>8</span></button>
+<button type="button" class="kp-btn" onclick="kpIns('9')"><span>9</span></button>
+<button type="button" class="kp-btn op" onclick="kpOp('x')" title="Kali"><span>×</span></button>
+
+<button type="button" class="kp-btn" onclick="kpIns('4')"><span>4</span></button>
+<button type="button" class="kp-btn" onclick="kpIns('5')"><span>5</span></button>
+<button type="button" class="kp-btn" onclick="kpIns('6')"><span>6</span></button>
+<button type="button" class="kp-btn op" onclick="kpOp('-')" title="Kurang"><span>-</span></button>
+
+<button type="button" class="kp-btn" onclick="kpIns('1')"><span>1</span></button>
+<button type="button" class="kp-btn" onclick="kpIns('2')"><span>2</span></button>
+<button type="button" class="kp-btn" onclick="kpIns('3')"><span>3</span></button>
+<button type="button" class="kp-btn op" onclick="kpOp('+')" title="Tambah"><span>+</span></button>
+
+<button type="button" class="kp-btn" onclick="kpIns('000')" title="Tambah tiga nol (ribuan)"><span>000</span></button>
+<button type="button" class="kp-btn" onclick="kpIns('0')"><span>0</span></button>
+<button type="button" class="kp-btn" onclick="kpIns(',')" title="Koma desimal"><span>,</span></button>
+<button type="button" class="kp-btn eq" onclick="doCalc()" title="Hitung hasil & tampilkan nota"><span>=</span></button>
+
+<button type="button" class="kp-btn pkg" onclick="kpPkg('permanen ')" title="Rumus paket Permanen (otomatis kali 6)"><span>Permanen</span><small>×6</small></button>
+<button type="button" class="kp-btn pkg" onclick="kpPkg('30day ')" title="Rumus paket 30 hari (otomatis kali 2)"><span>30day</span><small>×2</small></button>
+<button type="button" class="kp-btn pkg" onclick="kpPkg('7day ')" title="Rumus paket 7 hari (otomatis kali 1)"><span>7day</span><small>×1</small></button>
+<button type="button" class="kp-btn pkg" onclick="kpIns('00')" title="Tambah dua nol (ratusan)"><span>00</span><small>ratus</small></button>
+</div>
+</section>
+
 <div id="result" class="nota-dark">
 <img id="notaBgWatermark" class="nota-bg-watermark" alt="Watermark Profil Nota">
 <div id="notaThemeDecor" class="nota-theme-decor" aria-hidden="true"></div>
@@ -1194,6 +1251,7 @@ body:not(.app-light) main{
 <button type="button" id="invoiceStampBtn" class="invoice-stamp stamp-paid" onclick="cycleNotaStamp()" title="Ketuk untuk mengganti stempel status nota">PAID • LUNAS</button>
 </div>
 <div id="detail"></div>
+<div id="focusShareActions" hidden><button type="button" class="share-mini-btn unpaid-trigger" onclick="openUnpaidCard()">⏳ Bagikan Unpaid</button><button type="button" class="share-mini-btn" onclick="shareReceiptImage()">📤 Bagikan Nota Paid</button></div>
 
 <div class="nota-edit-box">
 <label for="notaNameInput" class="nota-edit-label">✏️ Nama Nota / Judul Header (tampil saat nota dibagikan):</label>
@@ -1475,60 +1533,7 @@ body:not(.app-light) main{
 </div>
 </section>
 
-<section class="keypad-box">
-<div class="keypad-head">
-<span class="keypad-title">Keypad Cepat</span>
-<div class="keypad-head-actions">
-<button id="kpMarimbaToggle" class="kp-music-toggle" type="button" onclick="toggleKeypadMarimba()" title="Nyalakan/matikan suara Piano Akustik (1=F#4 s/d 6=D5) saat mengetuk keypad">🎹 Piano: OFF</button>
-  <button id="lunasSoundToggleBtn" class="kp-music-toggle" type="button" onclick="toggleLunasSound()" title="Nyalakan/matikan efek suara lunas saat transaksi ditandai PAID">🔔 Lunas: ON</button>
-<button id="keypadToggle" class="keypad-toggle" type="button" onclick="toggleKeypad()">Sembunyikan</button>
-</div>
-</div>
 
-<div class="kp-live-screen" aria-live="polite">
-<div class="kp-live-left">
-<div class="kp-live-tag">⌨️ Layar Ketikan</div>
-<div id="kpLiveText" class="kp-live-text empty">Belum ada angka...</div>
-</div>
-<button type="button" class="kp-live-calc-btn" onclick="doCalc()" title="Hitung & naik otomatis ke nota">Hitung ↑</button>
-</div>
-
-<div class="last-ans-bar">
-<span class="last-ans-label">Sisipkan hasil terakhir:</span>
-<button id="lastAnsBtn" class="last-ans-btn" type="button" onclick="insertLastResult()" disabled title="Masukkan kembali angka total terakhir ke kolom hitung">-</button>
-</div>
-<details class="pro-panel pro-keypad-settings"><summary>🎛️ Personalisasi Keypad</summary><label>Ukuran <input id="proSize" type="range" min="38" max="85" value="52" oninput="proKeys()"></label><label>Bentuk <select id="proShape" onchange="proKeys()"><option value="12">Rounded</option><option value="0">Kotak</option><option value="40">Bulat</option></select></label><label>Efek <select id="proEffect" onchange="proKeys()"><option value="neon">Neon</option><option value="oneui">OneUI</option></select></label></details><details class="pro-panel pro-memory-settings"><summary>🧠 Simpan Angka (Memory)</summary><p class="memory-help">Simpan hasil hitungan agar tidak perlu menghitung ulang.<br><b>Contoh:</b> Hitung 9.000 × 60% = 5.400, lalu klik <b>Simpan Hasil</b>. Angka akan muncul di bawah tombol.</p><button type="button" onclick="proMemSave()">＋ Simpan Hasil</button><p class="memory-help">Klik angka untuk digunakan kembali atau × untuk menghapus.</p><div id="proMem"></div><p class="memory-help" id="proMemCount">Tersimpan: 0/20 angka</p></details><div id="keypadGrid" class="keypad-grid touch-neon">
-<button type="button" class="kp-btn clr" onclick="clearAll()" title="Hapus semua input"><span>C</span></button>
-<button type="button" class="kp-btn del" onclick="kpBack()" title="Hapus 1 karakter terakhir"><span>⌫</span></button>
-<button type="button" class="kp-btn op" onclick="kpIns('%')" title="Persen"><span>%</span></button>
-<button type="button" class="kp-btn op" onclick="kpOp('/')" title="Bagi"><span>÷</span></button>
-
-<button type="button" class="kp-btn" onclick="kpIns('7')"><span>7</span></button>
-<button type="button" class="kp-btn" onclick="kpIns('8')"><span>8</span></button>
-<button type="button" class="kp-btn" onclick="kpIns('9')"><span>9</span></button>
-<button type="button" class="kp-btn op" onclick="kpOp('x')" title="Kali"><span>×</span></button>
-
-<button type="button" class="kp-btn" onclick="kpIns('4')"><span>4</span></button>
-<button type="button" class="kp-btn" onclick="kpIns('5')"><span>5</span></button>
-<button type="button" class="kp-btn" onclick="kpIns('6')"><span>6</span></button>
-<button type="button" class="kp-btn op" onclick="kpOp('-')" title="Kurang"><span>-</span></button>
-
-<button type="button" class="kp-btn" onclick="kpIns('1')"><span>1</span></button>
-<button type="button" class="kp-btn" onclick="kpIns('2')"><span>2</span></button>
-<button type="button" class="kp-btn" onclick="kpIns('3')"><span>3</span></button>
-<button type="button" class="kp-btn op" onclick="kpOp('+')" title="Tambah"><span>+</span></button>
-
-<button type="button" class="kp-btn" onclick="kpIns('000')" title="Tambah tiga nol (ribuan)"><span>000</span></button>
-<button type="button" class="kp-btn" onclick="kpIns('0')"><span>0</span></button>
-<button type="button" class="kp-btn" onclick="kpIns(',')" title="Koma desimal"><span>,</span></button>
-<button type="button" class="kp-btn eq" onclick="doCalc()" title="Hitung hasil & naik otomatis ke nota"><span>=</span></button>
-
-<button type="button" class="kp-btn pkg" onclick="kpPkg('permanen ')" title="Rumus paket Permanen (otomatis kali 6)"><span>Permanen</span><small>×6</small></button>
-<button type="button" class="kp-btn pkg" onclick="kpPkg('30day ')" title="Rumus paket 30 hari (otomatis kali 2)"><span>30day</span><small>×2</small></button>
-<button type="button" class="kp-btn pkg" onclick="kpPkg('7day ')" title="Rumus paket 7 hari (otomatis kali 1)"><span>7day</span><small>×1</small></button>
-<button type="button" class="kp-btn pkg" onclick="kpIns('00')" title="Tambah dua nol (ratusan)"><span>00</span><small>ratus</small></button>
-</div>
-</section>
 
 <section class="history-box">
 <div class="history-header">
@@ -5042,6 +5047,7 @@ function renderResult(rawVal,baseNote='',save=true,rawExpr=''){
   lastBaseNote=fullNote;
   detail.textContent=fullNote;
   if(save&&rawExpr)addHistory(rawExpr,rawVal,formatted);
+  syncFocusShare();
   copyText(formatted,ok=>{
     if(ok)showNotice(fullNote?`${fullNote} • Tersalin!`:'Tersalin otomatis!',2400);
   });
@@ -5612,11 +5618,12 @@ function evaluate(raw){
 }
 
 function doCalc(){
+  document.getElementById("voiceRecovery").hidden=true;
   const raw=input.value.trim();
   if(!raw){
     currentTransactionId=null;lastRawValue=null;lastBaseNote='';lastRawExpr='';customItemNames={};
     renderInvoiceLinesDom([]);
-    answer.textContent='Masukkan hitungan dulu';detail.textContent='';
+    answer.textContent='Masukkan hitungan dulu';detail.textContent='';syncFocusShare();
     scrollSmoothToResult();
     return;
   }
@@ -5633,16 +5640,17 @@ function doCalc(){
   }catch(err){
     currentTransactionId=null;lastRawValue=null;lastBaseNote='';lastRawExpr=raw;customItemNames={};
     renderInvoiceLinesDom([]);
-    answer.textContent='Error';detail.textContent=err.message;
+    answer.textContent='Error';detail.textContent=err.message;syncFocusShare();
     scrollSmoothToResult();
   }
 }
 
 function clearAll(){
+  document.getElementById("voiceRecovery").hidden=true;
   justCalculated=false;
   input.value='';currentTransactionId=null;lastRawValue=null;lastBaseNote='';lastRawExpr='';customItemNames={};
   renderInvoiceLinesDom([]);
-  updateExprPreview('');answer.textContent='Hasil muncul di sini';detail.textContent='';
+  updateExprPreview('');answer.textContent='Hasil muncul di sini';detail.textContent='';syncFocusShare();
 }
 
 function copyAnswer(){
@@ -5662,86 +5670,77 @@ function setVoiceBtnListening(){
   voiceBtn.innerHTML='<span class="btn-main">🔴 STOP</span><span class="btn-sub">Mendengar...</span>';
 }
 
-function startVoice(){
+function finishVoiceCalculation(){
+  doCalc();
+  if(lastRawValue!==null && document.body.classList.contains('pro-focus')){
+    syncFocusShare();setTimeout(()=>{const actions=document.getElementById('focusShareActions');if(actions&&!actions.hidden)actions.scrollIntoView({behavior:'smooth',block:'nearest'});},350);
+  }
+}
+function showVoiceRepair(message,preview,repaired,continuing){
+  lastRawValue=null;currentTransactionId=null;syncFocusShare();renderInvoiceLinesDom([]);
+  answer.textContent='Periksa hitungan';detail.textContent='';
+  const panel=document.getElementById('voiceRecovery');
+  document.getElementById('voiceRepairMessage').textContent=message;
+  document.getElementById('voiceRepairPreview').textContent=preview;
+  const apply=document.getElementById('voiceRepairApply');apply.hidden=repaired===null;
+  document.getElementById('voiceRepairContinue').hidden=!continuing;
+  const original=input.value;
+  apply.onclick=()=>{if(input.value!==original){panel.hidden=true;return;}input.value=repaired;updateExprPreview(repaired);finishVoiceCalculation();};
+  panel.hidden=false;
+}
+let longVoiceSession=null;
+function startVoice(continuing=false){
   const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
-  if(!SR){
-    showNotice('Browser tidak mendukung suara. Gunakan ketikan atau keypad.',4000);
-    return;
-  }
-  if(activeRecognition){
-    try{activeRecognition.stop();}catch(e){}
-    activeRecognition=null;
-    setVoiceBtnIdle();
-    showNotice('Rekaman suara dihentikan.',1800);
-    return;
-  }
-
+  if(!SR){showNotice('Browser tidak mendukung suara.');return;}
+  if(longVoiceSession){longVoiceSession.stop();return;}
+  if(activeRecognition){showNotice('Mikrofon sedang digunakan.');return;}
   const proPreviousInput=input.value;
-  let heardText='';
-  let gotError=false;
-  const rec=new SR();
-  activeRecognition=rec;
-  rec.lang='id-ID';
-  rec.interimResults=true;
-  rec.continuous=false;
-  rec.maxAlternatives=1;
-  let voiceConfidence=null;
-
-  rec.onstart=()=>{
-    setVoiceBtnListening();
-    detail.textContent='Silakan ucapkan angka & hitungan (misal: "50 ribu tambah 25 ribu")...';
-  };
-  rec.onresult=e=>{
-    let transcript='';
-    for(let i=0;i<e.results.length;i++){
-      transcript+=e.results[i][0].transcript;
-    }
-    voiceConfidence=e.results[0]?.[0]?.confidence;
-    heardText=transcript.trim();
-    if(heardText){
-      justCalculated=false;
-      input.value=heardText;
-      updateExprPreview(heardText);
-    }
-  };
-  rec.onerror=e=>{
-    gotError=true;
-    activeRecognition=null;
-    setVoiceBtnIdle();
-    const errMap={
-      'not-allowed':'Izin mikrofon ditolak. Aktifkan izin mikrofon di pengaturan browser.',
-      'service-not-allowed':'Layanan suara diblokir browser ini. Coba buka di Google Chrome.',
-      'no-speech':'Suara tidak terdengar. Coba ucapkan lebih dekat ke mikrofon.',
-      'audio-capture':'Mikrofon tidak ditemukan atau sedang dipakai aplikasi lain.',
-      'network':'Koneksi internet diperlukan untuk pengenalan suara.'
-    };
-    showNotice(errMap[e.error]||('Gagal merekam suara ('+(e.error||'error')+').'),4000);
-  };
-  rec.onend=()=>{
-    activeRecognition=null;
-    setVoiceBtnIdle();
-    if(heardText){
+  const prefix=continuing?proPreviousInput.trim()+' ':'';
+  const recovery=document.getElementById('voiceRecovery');recovery.hidden=true;
+  const long=document.getElementById('voiceModeSelect').value==='long';
+  let chunks=[], rec=null, stopping=false, ended=false, fatal=false, empty=0, timer=null, restart=null;
+  const session={stop(){stopping=true;clearTimeout(restart);clearTimeout(timer);if(rec){try{rec.stop();}catch(e){finish();}}else finish();}};
+  longVoiceSession=session;
+  const display=t=>{input.value=(prefix+t).trim();justCalculated=false;updateExprPreview(input.value);};
+  function finish(){
+    if(ended)return;ended=true;clearTimeout(timer);clearTimeout(restart);activeRecognition=null;longVoiceSession=null;setVoiceBtnIdle();
+    let heardText=chunks.join(' ').trim();
+    if(!heardText){input.value=proPreviousInput;updateExprPreview(input.value);if(continuing)recovery.hidden=false;showNotice('Tidak ada suara yang tertangkap.');return;}
+    if(fatal){display(heardText);showVoiceRepair('Rekaman terhenti. Periksa rumus sebelum menghitung.',input.value,null,true);return;}
       const cmd=heardText.toLowerCase().replace(/[.!?]/g,'').trim();
-      if(['buat nota','salin hasil','hapus input'].includes(cmd)){
+      if(!continuing&&['buat nota','salin hasil','hapus input'].includes(cmd)){
         input.value=proPreviousInput;updateExprPreview(input.value);
         if(cmd==='buat nota')shareReceiptImage();else if(cmd==='salin hasil')copyAnswer();else clearAll();return;
       }
-      let valid=true;try{evaluate(heardText);}catch(e){valid=false;}
-      const suspicious=!valid||(voiceConfidence>0&&voiceConfidence<0.75)||/\d\s+\d/.test(heardText);
-      if(suspicious&&!confirm("Smart Correction: periksa hasil suara berikut sebelum menghitung:\n"+heardText+"\n\nLanjutkan?")){showNotice("Periksa dan edit input, lalu tekan HITUNG.",4000);return;}
-      doCalc();
-    }else if(!gotError){
-      showNotice('Tidak ada suara yang tertangkap. Ketuk 🎤 SUARA untuk coba lagi.',3000);
-    }
-  };
+      heardText=(prefix+heardText).trim().replace(/[×]/g,"*").replace(/(\d)\s*x\s*(?=\d|x|$)/gi,"$1*").replace(/÷/g,"/");
+      input.value=heardText;updateExprPreview(heardText);
+      const normalized=normalizeExpression(heardText);
+      const repaired=heardText.replace(/([*×x/÷+])(?:\s*\1)+/gi,'$1');
+      const duplicate=repaired!==heardText && !/\d\s+\d/.test(heardText);
+      const validExpression=v=>{try{evaluate(v);return true;}catch(e){return false;}};
+      const incomplete=/[+\-*/x×÷:(]\s*$/i.test(normalized);
+      const mixed=/[+*/-]{2,}/.test(normalized);
+      if(duplicate && validExpression(repaired) && !/[+*/-]{2,}/.test(normalizeExpression(repaired))){
+        showVoiceRepair('Terdeteksi operator ganda.',heardText+' → '+repaired,repaired,false);return;
+      }
+      if(incomplete && !mixed){showVoiceRepair('Hitungan belum lengkap. Ucapkan bagian terakhir yang kurang.','',null,true);return;}
+      if(mixed || !validExpression(heardText) || /\d\s+\d/.test(heardText)){
+        showVoiceRepair('Periksa rumus atau ulangi suara.',heardText,null,false);return;
+      }
+      finishVoiceCalculation();
 
-  try{
-    rec.start();
-  }catch(err){
-    activeRecognition=null;
-    setVoiceBtnIdle();
-    showNotice('Tidak dapat memulai mikrofon: '+(err&&err.message?err.message:'coba muat ulang halaman.'),3500);
   }
+  function begin(){
+    if(stopping||ended){finish();return;}
+    const r=new SR();rec=r;activeRecognition=r;r.lang='id-ID';r.interimResults=true;r.continuous=long;r.maxAlternatives=1;
+    const finals=new Map();let failed=false;
+    r.onstart=()=>{if(ended||rec!==r)return;setVoiceBtnListening();if(long)voiceBtn.innerHTML='<span class="btn-main">🔴 STOP</span><span class="btn-sub">& Hitung</span>';detail.textContent=long?'Bicara terus atau ucapkan selesai.':'Silakan ucapkan angka & hitungan...';if(!long)timer=setTimeout(()=>session.stop(),8000);};
+    r.onresult=e=>{if(ended||rec!==r)return;let interim=[];for(let i=0;i<e.results.length;i++){const v=e.results[i];if(!v[0])continue;if(v.isFinal)finals.set(i,v[0].transcript.trim());else interim.push(v[0].transcript.trim());}let text=[...finals.values()].join(' ');if(long&&/\bselesai[.!?]?\s*$/i.test(text)){const cleaned=text.replace(/\bselesai[.!?]?\s*$/i,'').trim();finals.clear();if(cleaned)finals.set(0,cleaned);display([...chunks,cleaned].join(' '));session.stop();return;}display([...chunks,text,...interim].join(' '));if(!long){clearTimeout(timer);timer=setTimeout(()=>session.stop(),1800);}};
+    r.onerror=e=>{if(ended||rec!==r)return;if(e.error==='no-speech'&&long&&!stopping)return;failed=true;fatal=true;stopping=true;showNotice('Pengenalan suara terhenti: '+e.error);};
+    r.onend=()=>{if(ended||rec!==r)return;clearTimeout(timer);rec=null;const text=[...finals.values()].join(' ').trim();if(text){chunks.push(text);empty=0;}else empty++;if(long&&!stopping&&!failed&&empty<3){display(chunks.join(' '));restart=setTimeout(begin,250);}else{if(long&&!stopping&&empty>=3)fatal=true;finish();}};
+    try{r.start();}catch(e){fatal=true;finish();}
+  }
+  begin();
 }
 
 function toggleUnpaidPaySettings(){
@@ -7114,7 +7113,7 @@ input.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventD
 </script>
   <script>
 (function(){
-  const CURRENT_VER = 'v10.12'; // Samakan dengan version.json saat upload index.html baru
+  const CURRENT_VER = 'v10.13'; // Samakan dengan version.json saat upload index.html baru
 
   function showUpdateBanner(ver, notes) {
     if (document.getElementById('gildaAutoUpdateBar')) return;
@@ -7214,10 +7213,10 @@ function saveVisualPrefs(){visualWrite('gilda_app_font',Number($('appFontChoice'
 function resetVisualWM(){[50,50,100,0,14].forEach((v,i)=>$(wmIds()[i]).value=v);saveVisualPrefs();}
 function toggleScreenPrivacy(){const on=document.body.classList.toggle('screen-private');const b=$('screenPrivacyBtn');b.textContent='🔒 Privacy Screenshot: '+(on?'ON':'OFF');b.setAttribute('aria-pressed',String(on));if(on)$('unpaidPaySettings').classList.remove('show');syncUnpaidPayPreview();showNotice(on?'Informasi pembayaran disembunyikan.':'Informasi pembayaran ditampilkan kembali.',2200);}
 $('appFontChoice').value=String(visualRead('gilda_app_font',12));$('receiptFontChoice').value=String(visualRead('gilda_receipt_font',8));visualWM().forEach((v,i)=>{const id=wmIds()[i];$(id).value=v;$(id+'Val').textContent=v;});applyVisualFonts();syncWatermarkDom();
-</script><style>.pro-panel{margin:8px 0;padding:8px;border:1px solid currentColor;border-radius:10px}.pro-panel label{display:block;margin:6px 0}.pro-panel button,#proMem button{margin:4px;padding:6px}.pro-focus .guide-bar,.pro-focus #ratePanel,.pro-focus .nota-edit-box,.pro-focus .result-share-row,.pro-focus #notaCustomPanel,.pro-focus #unpaidCardBox,.pro-focus .history-box,.pro-focus .support-box,.pro-focus .footer-note,.pro-focus .pro-panel{display:none!important}.pro-focus .keypad-box{display:block!important}#keypadGrid button{min-height:var(--pro-size,unset);border-radius:var(--pro-radius,unset)}#proStudioDialog{max-width:95vw;width:650px;background:#171717;color:white;border:1px solid #ad925b;border-radius:12px}#proStudioCanvas{width:100%;height:auto;touch-action:none}</style>
+</script><style>.pro-panel{margin:8px 0;padding:8px;border:1px solid currentColor;border-radius:10px}.pro-panel label{display:block;margin:6px 0}.pro-panel button,#proMem button{margin:4px;padding:6px}.pro-focus .guide-bar,.pro-focus #ratePanel,.pro-focus .nota-edit-box,.pro-focus .result-share-row,.pro-focus #notaCustomPanel,.pro-focus .history-box,.pro-focus .support-box,.pro-focus .footer-note,.pro-focus .pro-panel{display:none!important}.pro-focus .keypad-box{display:block!important}#keypadGrid button{min-height:var(--pro-size,unset);border-radius:var(--pro-radius,unset)}#proStudioDialog{max-width:95vw;width:650px;background:#171717;color:white;border:1px solid #ad925b;border-radius:12px}#proStudioCanvas{width:100%;height:auto;touch-action:none}</style>
 <dialog id="proStudioDialog"><p>Pilih area nota, lalu geser pada gambar. Gunakan area kosong agar teks tidak bertumpuk.</p><select id="proPart"><option value="0">Bagian atas</option><option value="1">Bagian tengah</option><option value="2">Bagian bawah</option></select><canvas id="proStudioCanvas"></canvas><button onclick="proResetStudio()">Reset posisi</button><button onclick="document.getElementById('proStudioDialog').close()">Selesai</button></dialog>
 <script>
-function proFocus(){const b=document.body.classList.toggle('pro-focus');$('focusPro').textContent=b?'ON':'OFF';$('focusPro').setAttribute('aria-pressed',String(b));$('focusHint').textContent=b?'Mode Fokus aktif. Tekan OFF untuk kembali.':'Sembunyikan menu tambahan saat menghitung.';}
+function proFocus(){const b=document.body.classList.toggle('pro-focus');$('focusPro').textContent=b?'ON':'OFF';$('focusPro').setAttribute('aria-pressed',String(b));syncFocusShare();$('focusHint').textContent=b?'Mode Fokus aktif. Tekan OFF untuk kembali.':'Sembunyikan menu tambahan saat menghitung.';}
 function proKeys(){const g=$('keypadGrid');g.style.setProperty('--pro-size',$('proSize').value+'px');g.style.setProperty('--pro-radius',$('proShape').value+'px');applyKeypadTouchStyle($('proEffect').value);visualWrite('proKeys',[$('proSize').value,$('proShape').value,$('proEffect').value]);}
 function proMemRender(){const box=$('proMem');box.replaceChildren();const entries=visualRead('proMemory',[]);$('proMemCount').textContent='Tersimpan: '+entries.length+'/20 angka';entries.forEach((v,i)=>{const b=document.createElement('button');b.textContent=v;b.onclick=()=>{input.value=v;justCalculated=false;updateExprPreview(v);};const x=document.createElement('button');x.textContent='×';x.onclick=()=>{const a=visualRead('proMemory',[]);a.splice(i,1);visualWrite('proMemory',a);proMemRender();};box.append(b,x);});}
 function proMemSave(){if(lastRawValue===null)return showNotice('Hitung dahulu.');const v=answer.textContent.trim();const a=visualRead('proMemory',[]);a.unshift(v);visualWrite('proMemory',a.slice(0,20));proMemRender();}
@@ -7278,5 +7277,33 @@ function proResetStudio(){visualWrite('proStudioOffsets',[[0,0],[0,0],[0,0]]);pr
 .stats-methods #statMethodBreakdown{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px;padding:5px 2px;border-top:1px solid var(--app-border-soft);overflow-wrap:anywhere}
 body.gilda-private .stats-methods #statMethodBreakdown{display:none}
 </style>
-</body>
+<style>
+#notaNameInput,.nota-edit-box .nota-name-clear{background:var(--app-input-bg);color:var(--app-text);border-color:var(--app-border-soft)}
+#notaNameInput::placeholder{color:var(--app-muted)}
+.nota-edit-box .nota-name-clear{background:var(--app-section-bg);color:var(--accent-bright)}
+body.app-light .share-mini-btn.unpaid-trigger{background:#fee8e8;color:#9f3038;border-color:#e4a0a5}
+#focusShareActions{display:none;gap:6px;margin:6px 0;grid-template-columns:repeat(2,minmax(0,1fr))}
+body.pro-focus #focusShareActions:not([hidden]){display:grid}
+#focusShareActions button{min-width:0;padding:8px 4px;font-size:11px;border-radius:9px}
+</style><script>
+function syncFocusShare(){const el=document.getElementById('focusShareActions');if(el)el.hidden=lastRawValue===null;}
+syncFocusShare();
+</script><style>
+body{padding-bottom:calc(68px + env(safe-area-inset-bottom,0px))}
+#floatingFocusDock{position:fixed;bottom:0;left:0;right:0;z-index:80;display:flex;justify-content:flex-end;align-items:center;gap:6px;padding:4px max(10px,env(safe-area-inset-right,0px)) calc(4px + env(safe-area-inset-bottom,0px)) max(10px,env(safe-area-inset-left,0px));pointer-events:none}
+#floatingFocusDock.left{justify-content:flex-start;flex-direction:row-reverse}
+#floatingFocusDock button{pointer-events:auto;margin:0;min-height:44px;height:44px;width:44px;min-width:44px;padding:0;border-radius:14px;border:1px solid var(--app-border-soft);background:var(--app-section-bg);color:var(--accent-bright);box-shadow:0 3px 12px #0003;font-size:17px;line-height:1;display:grid;place-content:center;gap:2px}
+#floatingFocusDock #floatingFocus small{font-size:9px;font-weight:800}
+#floatingFocusDock #floatingFocus[aria-pressed=true]{background:var(--accent-color);color:var(--accent-contrast)}
+#floatingFocusDock #floatingFocusSide{width:44px;font-size:16px}
+#floatingFocusDock button:focus-visible{outline:2px solid var(--accent-bright);outline-offset:2px}
+</style>
+<div id="floatingFocusDock"><button type="button" id="floatingFocusSide" title="Pindahkan tombol fokus ke kiri atau kanan" aria-label="Pindahkan tombol fokus ke kiri atau kanan">↔</button><button type="button" id="floatingFocus" aria-label="Aktifkan Mode Fokus" aria-pressed="false" title="Mode Fokus"><span aria-hidden="true">◎</span><small>OFF</small></button></div>
+<script>
+(function(){const dock=document.getElementById('floatingFocusDock'),btn=document.getElementById('floatingFocus'),side=document.getElementById('floatingFocusSide');
+function sync(){const on=document.body.classList.contains('pro-focus');btn.setAttribute('aria-pressed',String(on));btn.setAttribute('aria-label',on?'Nonaktifkan Mode Fokus':'Aktifkan Mode Fokus');btn.querySelector('small').textContent=on?'ON':'OFF';}
+function place(){dock.classList.toggle('left',visualRead('gilda_focus_side','right')==='left');}
+btn.addEventListener('click',()=>{proFocus();sync();});side.addEventListener('click',()=>{visualWrite('gilda_focus_side',dock.classList.contains('left')?'right':'left');place();});
+new MutationObserver(sync).observe(document.body,{attributes:true,attributeFilter:['class']});place();sync();})();
+</script></body>
 </html>
