@@ -3829,6 +3829,12 @@ function toggleItemPaidStatus(it){
     pickPaymentMethodQuick((chosenMethod)=>{
       it.paid=true;
       it.payMethod=chosenMethod;
+      if(activeUnpaidItem&&(activeUnpaidItem.refItem===it||activeUnpaidItem.ts===it.ts)){
+        activeUnpaidItem.paid=true;
+        activeUnpaidItem.payMethod=chosenMethod;
+        activeUnpaidItem.refItem=it;
+        syncUnpaidStatusDom();
+      }
       saveHistory();
       renderHistory();
       showNotice(`✅ Transaksi ditandai LUNAS (${chosenMethod})!`,2000);
@@ -3837,6 +3843,12 @@ function toggleItemPaidStatus(it){
   }
   it.paid=false;
   it.payMethod='';
+  if(activeUnpaidItem&&(activeUnpaidItem.refItem===it||activeUnpaidItem.ts===it.ts)){
+    activeUnpaidItem.paid=false;
+    activeUnpaidItem.payMethod='';
+    activeUnpaidItem.refItem=it;
+    syncUnpaidStatusDom();
+  }
   saveHistory();
   renderHistory();
   showNotice('⏳ Status dikembalikan ke UNPAID.',2000);
@@ -4872,39 +4884,75 @@ function markActiveUnpaidAsPaid(){
   finishMarkActiveUnpaid();
 }
 
+function findMatchingHistoryItem(target){
+  if(!target||!Array.isArray(historyItems)||!historyItems.length)return null;
+  if(target.refItem&&historyItems.includes(target.refItem))return target.refItem;
+  if(typeof target.ts==='number'){
+    const byTs=historyItems.find(it=>it.ts===target.ts);
+    if(byTs)return byTs;
+  }
+  const cleanExpr=String(target.expr||'').trim();
+  const cleanTotal=String(target.total||'').trim();
+  if(cleanExpr){
+    const byExprAndTotal=historyItems.find(it=>it.expr===cleanExpr&&getItemDisplayValue(it)===cleanTotal);
+    if(byExprAndTotal)return byExprAndTotal;
+    const byExpr=historyItems.find(it=>it.expr===cleanExpr);
+    if(byExpr)return byExpr;
+  }
+  return null;
+}
+
 function finishMarkActiveUnpaid(){
   const buyerVal=unpaidBuyerInput?unpaidBuyerInput.value.trim():'';
   if(buyerVal)activeUnpaidItem.buyer=buyerVal;
 
-  if(activeUnpaidItem.refItem){
-    activeUnpaidItem.refItem.paid=activeUnpaidItem.paid;
-    activeUnpaidItem.refItem.payMethod=activeUnpaidItem.payMethod||'';
-    if(buyerVal)activeUnpaidItem.refItem.buyer=buyerVal;
-  }else if(historyItems.length&&historyItems[0].expr===activeUnpaidItem.expr){
-    historyItems[0].paid=activeUnpaidItem.paid;
-    historyItems[0].payMethod=activeUnpaidItem.payMethod||'';
-    if(buyerVal)historyItems[0].buyer=buyerVal;
-    activeUnpaidItem.refItem=historyItems[0];
+  const matchedItem=findMatchingHistoryItem(activeUnpaidItem);
+  if(matchedItem){
+    matchedItem.paid=activeUnpaidItem.paid;
+    matchedItem.payMethod=activeUnpaidItem.payMethod||'';
+    if(buyerVal)matchedItem.buyer=buyerVal;
+    activeUnpaidItem.refItem=matchedItem;
+  }else if(activeUnpaidItem.expr){
+    const rawNum=typeof lastRawValue==='number'?lastRawValue:parseFloat(String(activeUnpaidItem.total||'0').replace(/\./g,'').replace(',','.'));
+    const now=activeUnpaidItem.ts||Date.now();
+    const newItem={
+      expr:String(activeUnpaidItem.expr).trim(),
+      rawValue:Number.isFinite(rawNum)?rawNum:0,
+      result:String(activeUnpaidItem.total||'0'),
+      paid:activeUnpaidItem.paid,
+      payMethod:activeUnpaidItem.payMethod||'',
+      buyer:buyerVal,
+      itemNames:{...(activeUnpaidItem.itemNames||{})},
+      ts:now,
+      dateKey:getDateKey(now)
+    };
+    historyItems.unshift(newItem);
+    if(historyItems.length>MAX_HISTORY)historyItems.length=MAX_HISTORY;
+    activeUnpaidItem.refItem=newItem;
   }
+
   saveHistory();
   renderHistory();
   syncUnpaidStatusDom();
-  showNotice(activeUnpaidItem.paid?`✅ Tagihan ditandai LUNAS (${activeUnpaidItem.payMethod})!`:'⏳ Status tagihan dikembalikan ke UNPAID.',2400);
+  showNotice(activeUnpaidItem.paid?`✅ Tagihan ditandai LUNAS (${activeUnpaidItem.payMethod}) & riwayat diperbarui!`:'⏳ Status tagihan & riwayat dikembalikan ke UNPAID.',2400);
 }
 
 function openUnpaidCard(customData){
   if(customData){
+    const matched=findMatchingHistoryItem(customData);
     activeUnpaidItem={
       expr:customData.expr,
       total:customData.total,
       note:customData.note||'',
-      ts:customData.ts||Date.now(),
-      itemNames:customData.itemNames||{},
-      paid:Boolean(customData.refItem&&customData.refItem.paid),
-      refItem:customData.refItem||null
+      ts:matched?matched.ts:(customData.ts||Date.now()),
+      itemNames:matched?(matched.itemNames||{}):(customData.itemNames||{}),
+      paid:Boolean(matched?matched.paid:(customData.refItem&&customData.refItem.paid)),
+      payMethod:matched?(matched.payMethod||''):'',
+      refItem:matched||customData.refItem||null
     };
-    if(customData.refItem&&customData.refItem.buyer&&unpaidBuyerInput&&!unpaidBuyerInput.value){
-      unpaidBuyerInput.value=customData.refItem.buyer;
+    const savedBuyer=(matched&&matched.buyer)||(customData.refItem&&customData.refItem.buyer)||'';
+    if(savedBuyer&&unpaidBuyerInput&&!unpaidBuyerInput.value){
+      unpaidBuyerInput.value=savedBuyer;
     }
   }else{
     const curTotal=answer.textContent.trim();
@@ -4912,23 +4960,27 @@ function openUnpaidCard(customData){
       showNotice('Hitung transaksi dulu sebelum membuat kartu Unpaid.',2600);
       return;
     }
-    const latestHist=(historyItems.length&&historyItems[0].expr===(lastRawExpr||input.value.trim()))?historyItems[0]:null;
+    const targetExpr=lastRawExpr||input.value.trim()||exprPreview.textContent.replace(/^Input:\s*/,'');
+    const matched=findMatchingHistoryItem({expr:targetExpr,total:curTotal});
     activeUnpaidItem={
-      expr:lastRawExpr||input.value.trim()||exprPreview.textContent.replace(/^Input:\s*/,''),
+      expr:targetExpr,
       total:curTotal,
       note:lastBaseNote||'',
-      ts:Date.now(),
-      itemNames:{...customItemNames},
-      paid:Boolean(latestHist&&latestHist.paid),
-      refItem:latestHist
+      ts:matched?matched.ts:Date.now(),
+      itemNames:matched?(matched.itemNames||{}):{...customItemNames},
+      paid:Boolean(matched&&matched.paid),
+      payMethod:matched?(matched.payMethod||''):'',
+      refItem:matched||null
     };
+    if(matched&&matched.buyer&&unpaidBuyerInput&&!unpaidBuyerInput.value){
+      unpaidBuyerInput.value=matched.buyer;
+    }
   }
   syncBrandLabels();
   syncUnpaidPreview();
   unpaidCardBox.classList.add('open');
   unpaidCardBox.scrollIntoView({behavior:'smooth',block:'nearest'});
 }
-
 function closeUnpaidCard(){unpaidCardBox.classList.remove('open');}
 
 function syncUnpaidPreview(){
@@ -5697,7 +5749,7 @@ input.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventD
 </script>
   <script>
 (function(){
-  const CURRENT_VER = 'v10.6'; // Samakan dengan version.json saat upload index.html baru
+  const CURRENT_VER = 'v10.7'; // Samakan dengan version.json saat upload index.html baru
 
   function showUpdateBanner(ver, notes) {
     if (document.getElementById('gildaAutoUpdateBar')) return;
