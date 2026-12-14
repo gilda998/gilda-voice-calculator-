@@ -1,4 +1,5 @@
 {
-  "version": "v10.5",
-  "notes": "Perbaikan tampilan rincian transaksi pada gambar nota agar angka persentase & rumus panjang tampil utuh tanpa terpotong"
+  "version": "10.6",
+  "notes": "Fitur baru: pop-up sapaan harian serta pencarian & filter riwayat transaksi.",
+  "force": false
 }
