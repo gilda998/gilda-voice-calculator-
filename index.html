@@ -2902,30 +2902,22 @@ function getMatchingItemChips(queryText){
 }
 
 function extractTrailingGlobalModifiers(tks, earlierGroupsHaveMul=false){
+  // Jika item-item sebelumnya sudah memakai pengali sendiri, pengali angka
+  // pada item terakhir tetap menjadi milik item tersebut; hanya persen
+  // paling akhir yang diterapkan ke subtotal.
+  // Jika item-item sebelumnya berupa angka biasa, pengali di ujung
+  // dianggap sebagai pengali paket untuk seluruh subtotal.
   let modStart=tks.length;
   while(modStart>=3){
     const op=tks[modStart-2];
     const num=tks[modStart-1];
-    if((op==='*'||op==='/')&&/^\d+(?:\.\d+)?%?$/.test(num)){
+    const isPercent=/^\d+(?:\.\d+)?%$/.test(num);
+    const isNumber=/^\d+(?:\.\d+)?$/.test(num);
+    if((op==='*'||op==='/')&&(isPercent||(!earlierGroupsHaveMul&&isNumber))){
       modStart-=2;
     }else{
       break;
     }
-  }
-  if(modStart<=1)return modStart;
-  const baseVal=evaluateStandard(tks.slice(0,modStart).join('')).value;
-  if(earlierGroupsHaveMul||baseVal>=100){
-    let pctStart=tks.length;
-    while(pctStart>=3){
-      const op=tks[pctStart-2];
-      const num=tks[pctStart-1];
-      if((op==='*'||op==='/')&&/^\d+(?:\.\d+)?%$/.test(num)){
-        pctStart-=2;
-      }else{
-        break;
-      }
-    }
-    return pctStart;
   }
   return modStart;
 }
@@ -5845,7 +5837,7 @@ input.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventD
 </script>
   <script>
 (function(){
-  const CURRENT_VER = 'v10.9'; // Samakan dengan version.json saat upload index.html baru
+  const CURRENT_VER = 'v10.10'; // Samakan dengan version.json saat upload index.html baru
 
   function showUpdateBanner(ver, notes) {
     if (document.getElementById('gildaAutoUpdateBar')) return;
