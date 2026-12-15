@@ -1,4 +1,4 @@
 {
-  "version": "v12.19",
-  "notes": "Perbaikan petunjuk input nama voucher, harga jual dan modal."
+  "version": "v12.20",
+  "notes": "Peningkatan keamanan Cloud dengan integrasi Firebase App Check dan reCAPTCHA Enterprise. Seluruh fitur kalkulator tetap dipertahankan."
 }
