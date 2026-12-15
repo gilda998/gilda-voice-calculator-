@@ -1057,7 +1057,23 @@ body:not(.app-light) main{
 .focus-control strong{font-size:11px;line-height:1.2}.focus-control small{font-size:10px;line-height:1.25;margin-top:2px}
 .focus-control #focusPro{width:auto;min-width:36px;min-height:26px;padding:3px 8px!important;font-size:10px!important;line-height:1.2;border-radius:6px}
 </style>
-<style>#voiceRecovery{margin:8px 0;padding:9px;border:1px solid var(--app-border-soft);border-radius:12px;background:var(--app-section-bg);font-size:12px;color:var(--accent-bright)}#voiceRepairMessage,#voiceRepairPreview{margin:4px 0;overflow-wrap:anywhere}#voiceRepairPreview{font-weight:700}.voice-repair-actions{display:flex;flex-wrap:wrap;gap:6px}.voice-repair-actions button{flex:1 1 auto;margin:0;padding:7px;font-size:12px;min-height:34px;background:var(--app-input-bg);color:var(--accent-bright);border:1px solid var(--app-border-soft);border-radius:8px}#voiceRepairApply{background:var(--accent-color);color:var(--accent-contrast)}#voiceRecovery[hidden],#voiceRecovery button[hidden]{display:none!important}</style></head>
+<style>#voiceRecovery{margin:8px 0;padding:9px;border:1px solid var(--app-border-soft);border-radius:12px;background:var(--app-section-bg);font-size:12px;color:var(--accent-bright)}#voiceRepairMessage,#voiceRepairPreview{margin:4px 0;overflow-wrap:anywhere}#voiceRepairPreview{font-weight:700}.voice-repair-actions{display:flex;flex-wrap:wrap;gap:6px}.voice-repair-actions button{flex:1 1 auto;margin:0;padding:7px;font-size:12px;min-height:34px;background:var(--app-input-bg);color:var(--accent-bright);border:1px solid var(--app-border-soft);border-radius:8px}#voiceRepairApply{background:var(--accent-color);color:var(--accent-contrast)}#voiceRecovery[hidden],#voiceRecovery button[hidden]{display:none!important}</style>
+<style id="theme-panel-consistency">
+#notaCustomPanel{background:var(--app-section-bg);color:var(--app-text);border-color:var(--app-border-soft)}
+#notaCustomPanel .custom-sec-label,#notaCustomPanel .swatch-box,#notaCustomPanel .ch-cell label,#notaCustomPanel .logo-status{color:var(--app-muted)}
+#notaCustomPanel select,#notaCustomPanel input:not([type=file]):not([type=range]):not([type=checkbox]):not([type=color]){background:var(--app-input-bg);color:var(--app-text);border-color:var(--app-border-soft)}
+#notaCustomPanel select option,#notaCustomPanel select optgroup{background:var(--app-card-bg);color:var(--app-text)}
+#notaCustomPanel button{background:var(--app-btn-ghost-bg);color:var(--app-btn-ghost-text);border:1px solid var(--app-border-soft)}
+#notaCustomPanel button.active,#notaCustomPanel button[aria-pressed=true]{background:var(--accent-color);color:var(--accent-contrast);border-color:var(--accent-bright)}
+#notaCustomPanel .ch-cell,#notaCustomPanel .pro-panel{background:var(--app-card-bg);color:var(--app-text);border:1px solid var(--app-border-soft)}
+#notaCustomPanel .pro-panel summary,#notaCustomPanel .seller-panel summary{color:var(--accent-bright);font-size:14px;font-weight:700}
+#notaCustomPanel .pro-panel p{color:var(--app-muted);font-size:12px;line-height:1.5}
+#notaCustomPanel input[type=range],#notaCustomPanel input[type=checkbox]{accent-color:var(--accent-color)}
+#notaCustomPanel .swatch-chip{border-color:var(--app-border-soft)}
+#notaCustomPanel .touch-effect-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+#notaCustomPanel .touch-pill{white-space:normal;overflow-wrap:anywhere;line-height:1.2;min-height:34px}
+</style>
+<style>.nota-custom-panel .compact-stamp-settings #stampStylePills,.nota-custom-panel .compact-stamp-settings #stampPills{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px!important}.nota-custom-panel .compact-stamp-settings button{font-size:11px!important;padding:5px 3px!important;min-height:30px!important;white-space:normal!important;line-height:1.2!important;margin:0!important;width:100%;border-radius:8px!important}.compact-stamp-settings .custom-sec-label{font-size:12px!important;margin:6px 0 4px!important}</style></head>
 <body>
 
 <div id="welcomeModal" class="welcome-modal-overlay" role="dialog" aria-modal="true" aria-labelledby="welcomeModalTitle">
@@ -1267,9 +1283,9 @@ body:not(.app-light) main{
 <button type="button" id="notaCustomToggle" class="share-mini-btn" onclick="toggleNotaCustomPanel()" title="Atur tema aplikasi, orientasi, efek keypad, warna nota & watermark profil">🎨 Tema</button>
 </div>
 
-<div id="notaCustomPanel" class="nota-custom-panel"><details class="pro-panel"><summary>🎨 Invoice Template Studio</summary><p>Geser elemen pada pratinjau gambar nota. Posisi disimpan untuk ekspor nota PAID.</p><button type="button" onclick="proStudio()">Buka studio</button></details>
-<div class="custom-sec-label">🖥️ Tema Tampilan Aplikasi (30 Pilihan — Soft, Dark &amp; Glow):</div>
-<select id="appThemeSelect" class="app-theme-select" onchange="applyAppTheme(this.value,false)" aria-label="Pilih tema tampilan aplikasi">
+<div id="notaCustomPanel" class="nota-custom-panel"><details class="pro-panel"><summary>🎨 Invoice Template Studio</summary><p>Atur desain nota lunas dan kartu tagihan secara terpisah. Lihat pratinjau sebelum menyimpan.</p><button type="button" onclick="proStudio()">Buka studio</button></details>
+<div class="custom-sec-label">🖥️ Tema Tampilan Aplikasi (50 Pilihan):</div>
+<button type="button" class="mini-btn" style="width:100%" onclick="openAppGallery()">🎨 Galeri Tema Aplikasi • 50 desain</button><select hidden style="display:none" id="appThemeSelect" class="app-theme-select" onchange="applyAppTheme(this.value,false)" aria-label="Pilih tema tampilan aplikasi">
 <optgroup label="Soft Luxury">
 <option value="soft_cream" selected>01. Luxury Champagne</option>
 <option value="soft_blush">02. Cherry Blossom</option>
@@ -1305,7 +1321,7 @@ body:not(.app-light) main{
 <option value="glow_lime">28. Cyber Neon</option>
 <option value="glow_crimson">29. Blood Moon</option>
 <option value="glow_cobalt">30. Electric Blue</option>
-</optgroup>
+</optgroup><optgroup label="Tema Baru"><option value="gallery_0">Copper Noir</option><option value="gallery_1">Velvet Plum</option><option value="gallery_2">Ocean Ink</option><option value="gallery_3">Obsidian Ruby</option><option value="gallery_4">Forest Crown</option><option value="gallery_5">Bronze Espresso</option><option value="gallery_6">Indigo Aurora</option><option value="gallery_7">Graphite Mint</option><option value="gallery_8">Pearl Linen</option><option value="gallery_9">Apricot Silk</option><option value="gallery_10">Sakura Milk</option><option value="gallery_11">Blue Porcelain</option><option value="gallery_12">Sage Cotton</option><option value="gallery_13">Lilac Pearl</option><option value="gallery_14">Vanilla Honey</option><option value="gallery_15">Coral Mist</option><option value="gallery_16">Arctic Teal</option><option value="gallery_17">Mocha Cream</option><option value="gallery_18">Slate Paper</option><option value="gallery_19">Pistachio Pearl</option></optgroup>
 </select>
 
 <div class="custom-sec-label">📐 Orientasi Gambar Nota &amp; Tagihan:</div>
@@ -1313,12 +1329,19 @@ body:not(.app-light) main{
 <button type="button" class="orient-pill" data-orient="portrait" onclick="applyNotaOrientation('portrait',false)">📱 Portrait (Vertikal)</button>
 <button type="button" class="orient-pill active" data-orient="landscape" onclick="applyNotaOrientation('landscape',false)">🖼️ Landscape (Melebar)</button>
 </div>
-<div class="custom-sec-label">🔖 Gaya Stempel Nota (PAID / UNPAID):</div>
+<div class="compact-stamp-settings"><div class="custom-sec-label">🔖 Gaya Stempel Nota (PAID / UNPAID):</div>
 <div class="theme-pills" id="stampStylePills">
   <button type="button" class="orient-pill" data-stamp="classic" onclick="setInvoiceStampStyle('classic')">📐 Klasik</button>
   <button type="button" class="orient-pill" data-stamp="round" onclick="setInvoiceStampStyle('round')">⭕ Bulat</button>
   <button type="button" class="orient-pill" data-stamp="modern" onclick="setInvoiceStampStyle('modern')">🏷️ Modern</button>
-</div>
+</div><div class="custom-sec-label" style="margin-top:7px">🔖 Status stempel (ketuk Grand Total untuk mengganti):</div>
+<div class="theme-pills" id="stampPills">
+<button type="button" class="stamp-pill active" data-stamp="paid" onclick="applyNotaStamp('paid')">PAID • LUNAS</button>
+<button type="button" class="stamp-pill" data-stamp="confirmed" onclick="applyNotaStamp('confirmed')">CONFIRMED ✓</button>
+<button type="button" class="stamp-pill" data-stamp="vip" onclick="applyNotaStamp('vip')">VIP ORDER ★</button>
+<button type="button" class="stamp-pill" data-stamp="thankyou" onclick="applyNotaStamp('thankyou')">THANK YOU ♥</button>
+<button type="button" class="stamp-pill" data-stamp="none" onclick="applyNotaStamp('none')">Tanpa Stempel</button>
+</div></div>
 <div class="custom-sec-label">✨ Efek Sentuhan Keypad (Utama: Neon Border):</div>
 <div class="touch-effect-grid" id="touchEffectPills">
 <button type="button" class="touch-pill active" data-touch="neon" onclick="applyKeypadTouchStyle('neon')">Neon Border</button>
@@ -1332,45 +1355,7 @@ body:not(.app-light) main{
 </div>
 
 <div class="custom-sec-label">🎨 Tema Kartu Nota &amp; Kartu Unpaid (30 Pilihan Ramah Mata + Custom):</div>
-<select id="notaThemeSelect" class="app-theme-select" onchange="applyNotaThemePreset(this.value)" aria-label="Pilih tema kartu nota dan kartu unpaid">
-<optgroup label="Soft Luxury">
-<option value="cream_soft">01. Luxury Champagne</option>
-<option value="nota_celadon">02. Cherry Blossom</option>
-<option value="nota_matcha">03. Ice Diamond</option>
-<option value="nota_strawberry">04. Matcha Latte</option>
-<option value="nota_apricot">05. Lavender Dream</option>
-<option value="nota_wisteria">06. Peach Cream</option>
-<option value="nota_lemon">07. Vanilla Gold</option>
-<option value="nota_eucalyptus">08. Mint Frost</option>
-<option value="nota_rosewater">09. Rose Quartz</option>
-<option value="nota_cloudblue">10. Monochrome White</option>
-</optgroup>
-<optgroup label="Dark Premium">
-<option value="gold_dark" selected>11. Imperial Gold</option>
-<option value="mint_dark">12. Royal Emerald</option>
-<option value="sky_dark">13. Royal Sapphire</option>
-<option value="nota_mulberry">14. Rose Gold</option>
-<option value="nota_cacao">15. Espresso Luxury</option>
-<option value="nota_slate">16. Black Diamond</option>
-<option value="nota_olive">17. Mystic Forest</option>
-<option value="nota_bordeaux">18. Ruby Luxury</option>
-<option value="nota_petrol">19. Ocean Crystal</option>
-<option value="nota_plum">20. Dark Amethyst</option>
-</optgroup>
-<optgroup label="Crystal &amp; Neon">
-<option value="toystory">21. Aurora Glass</option>
-<option value="powerpuff">22. Titanium Blue</option>
-<option value="doraemon">23. Sakura Night</option>
-<option value="nota_catcafe">24. Sunset Glow</option>
-<option value="nota_cinema">25. Purple Hologram</option>
-<option value="nota_rpg">26. Coral Prism</option>
-<option value="nota_thermal">27. Glacial Crystal</option>
-<option value="nota_sakura">28. Cyber Neon</option>
-<option value="nota_zen">29. Blood Moon</option>
-<option value="nota_aurora">30. Electric Blue</option>
-</optgroup>
-<optgroup label="Warna Bebas"><option value="custom">Custom Warna (RGB / CMYK)</option></optgroup>
-</select>
+<button type="button" id="notaThemeSelectGallery" class="mini-btn" style="width:100%;margin-bottom:7px" onclick="openThemeGallery('paid')">🎨 Galeri Tema • 50 desain</button>
 
 <div class="color-mode-row">
 <div class="mode-switch">
@@ -1397,14 +1382,7 @@ body:not(.app-light) main{
 <div class="ch-cell"><label for="cmykK">K (%)</label><input id="cmykK" type="number" min="0" max="100" value="16" oninput="onCmykChange()"></div>
 </div>
 
-<div class="custom-sec-label" style="margin-top:7px">🔖 Stempel Status Nota (ketuk juga langsung di kotak Grand Total):</div>
-<div class="theme-pills" id="stampPills">
-<button type="button" class="stamp-pill active" data-stamp="paid" onclick="applyNotaStamp('paid')">PAID • LUNAS</button>
-<button type="button" class="stamp-pill" data-stamp="confirmed" onclick="applyNotaStamp('confirmed')">CONFIRMED ✓</button>
-<button type="button" class="stamp-pill" data-stamp="vip" onclick="applyNotaStamp('vip')">VIP ORDER ★</button>
-<button type="button" class="stamp-pill" data-stamp="thankyou" onclick="applyNotaStamp('thankyou')">THANK YOU ♥</button>
-<button type="button" class="stamp-pill" data-stamp="none" onclick="applyNotaStamp('none')">Tanpa Stempel</button>
-</div>
+
 
 <div class="custom-sec-label" style="margin-top:7px">🖼️ Foto Profil Transparan di Latar Nota:</div>
 <div class="logo-row" style="margin-top:0">
@@ -1468,45 +1446,7 @@ body:not(.app-light) main{
 </div>
 </div>
 
-<select id="unpaidThemeSelect" class="app-theme-select" style="position:relative;z-index:3;margin-bottom:7px" onchange="applyNotaThemePreset(this.value)" aria-label="Pilih tema kartu unpaid dan nota">
-<optgroup label="Soft Luxury">
-<option value="cream_soft">01. Luxury Champagne</option>
-<option value="nota_celadon">02. Cherry Blossom</option>
-<option value="nota_matcha">03. Ice Diamond</option>
-<option value="nota_strawberry">04. Matcha Latte</option>
-<option value="nota_apricot">05. Lavender Dream</option>
-<option value="nota_wisteria">06. Peach Cream</option>
-<option value="nota_lemon">07. Vanilla Gold</option>
-<option value="nota_eucalyptus">08. Mint Frost</option>
-<option value="nota_rosewater">09. Rose Quartz</option>
-<option value="nota_cloudblue">10. Monochrome White</option>
-</optgroup>
-<optgroup label="Dark Premium">
-<option value="gold_dark" selected>11. Imperial Gold</option>
-<option value="mint_dark">12. Royal Emerald</option>
-<option value="sky_dark">13. Royal Sapphire</option>
-<option value="nota_mulberry">14. Rose Gold</option>
-<option value="nota_cacao">15. Espresso Luxury</option>
-<option value="nota_slate">16. Black Diamond</option>
-<option value="nota_olive">17. Mystic Forest</option>
-<option value="nota_bordeaux">18. Ruby Luxury</option>
-<option value="nota_petrol">19. Ocean Crystal</option>
-<option value="nota_plum">20. Dark Amethyst</option>
-</optgroup>
-<optgroup label="Crystal &amp; Neon">
-<option value="toystory">21. Aurora Glass</option>
-<option value="powerpuff">22. Titanium Blue</option>
-<option value="doraemon">23. Sakura Night</option>
-<option value="nota_catcafe">24. Sunset Glow</option>
-<option value="nota_cinema">25. Purple Hologram</option>
-<option value="nota_rpg">26. Coral Prism</option>
-<option value="nota_thermal">27. Glacial Crystal</option>
-<option value="nota_sakura">28. Cyber Neon</option>
-<option value="nota_zen">29. Blood Moon</option>
-<option value="nota_aurora">30. Electric Blue</option>
-</optgroup>
-<optgroup label="Warna Bebas"><option value="custom">Custom Warna (RGB / CMYK)</option></optgroup>
-</select>
+<button type="button" id="unpaidThemeSelectGallery" class="mini-btn" style="width:100%;margin-bottom:7px" onclick="openThemeGallery('unpaid')">🎨 Galeri Tema • 50 desain</button>
 
 <div class="unpaid-fields">
 <input id="unpaidBuyerInput" class="unpaid-input" type="text" maxlength="40" oninput="syncUnpaidPreview()" placeholder="Nama pembeli / akun (opsional)">
@@ -1897,998 +1837,7 @@ let historyFilterMode='all';
 let historySearchQuery='';
 let statsPeriodMode='today';
 
-const APP_THEMES = {
-  "soft_cream": {
-    "label": "Luxury Champagne",
-    "isLight": true,
-    "isGlow": false,
-    "accentRgb": "148, 112, 68",
-    "accentBright": "#947044",
-    "accentContrast": "#101018",
-    "bodyBg": "#f9f1e3",
-    "mainBg": "#fdfaf5",
-    "sectionBg": "#f9f1e3",
-    "cardBg": "#fdfaf5",
-    "cardAlt": "#ece0ce",
-    "inputBg": "#fbf6ed",
-    "text": "#20232b",
-    "muted": "#a2825a",
-    "borderSoft": "rgba(148, 112, 68, 0.38)",
-    "btnSecBg": "#ece0ce",
-    "btnSecText": "#947044",
-    "btnGhostBg": "#fdfaf5",
-    "btnGhostText": "#20232b",
-    "kpBg": "#fdfaf5",
-    "kpText": "#20232b",
-    "kpBorder": "#d1bda3",
-    "kpOpBg": "#ece0ce",
-    "kpOpText": "#947044",
-    "kpOpBorder": "#d1bda3",
-    "kpDelBg": "#fee2e2",
-    "kpDelText": "#991b1b",
-    "kpDelBorder": "#fca5a5",
-    "kpEqBg": "#947044",
-    "kpEqText": "#101018",
-    "kpEqBorder": "#d1bda3"
-  },
-  "soft_blush": {
-    "label": "Cherry Blossom",
-    "isLight": true,
-    "isGlow": false,
-    "accentRgb": "165, 61, 101",
-    "accentBright": "#a53d65",
-    "accentContrast": "#ffffff",
-    "bodyBg": "#fff0f4",
-    "mainBg": "#fffafb",
-    "sectionBg": "#fff0f4",
-    "cardBg": "#fffafb",
-    "cardAlt": "#f3d9e1",
-    "inputBg": "#fff5f8",
-    "text": "#20232b",
-    "muted": "#b25679",
-    "borderSoft": "rgba(165, 61, 101, 0.38)",
-    "btnSecBg": "#f3d9e1",
-    "btnSecText": "#a53d65",
-    "btnGhostBg": "#fffafb",
-    "btnGhostText": "#20232b",
-    "kpBg": "#fffafb",
-    "kpText": "#20232b",
-    "kpBorder": "#dba8bb",
-    "kpOpBg": "#f3d9e1",
-    "kpOpText": "#a53d65",
-    "kpOpBorder": "#dba8bb",
-    "kpDelBg": "#fee2e2",
-    "kpDelText": "#991b1b",
-    "kpDelBorder": "#fca5a5",
-    "kpEqBg": "#a53d65",
-    "kpEqText": "#ffffff",
-    "kpEqBorder": "#dba8bb"
-  },
-  "soft_sky": {
-    "label": "Ice Diamond",
-    "isLight": true,
-    "isGlow": false,
-    "accentRgb": "35, 87, 119",
-    "accentBright": "#235777",
-    "accentContrast": "#ffffff",
-    "bodyBg": "#edfaff",
-    "mainBg": "#f9fdff",
-    "sectionBg": "#edfaff",
-    "cardBg": "#f9fdff",
-    "cardAlt": "#d3e5ed",
-    "inputBg": "#f3fcff",
-    "text": "#20232b",
-    "muted": "#3f6e8a",
-    "borderSoft": "rgba(35, 87, 119, 0.38)",
-    "btnSecBg": "#d3e5ed",
-    "btnSecText": "#235777",
-    "btnGhostBg": "#f9fdff",
-    "btnGhostText": "#20232b",
-    "kpBg": "#f9fdff",
-    "kpText": "#20232b",
-    "kpBorder": "#9cb9c9",
-    "kpOpBg": "#d3e5ed",
-    "kpOpText": "#235777",
-    "kpOpBorder": "#9cb9c9",
-    "kpDelBg": "#fee2e2",
-    "kpDelText": "#991b1b",
-    "kpDelBorder": "#fca5a5",
-    "kpEqBg": "#235777",
-    "kpEqText": "#ffffff",
-    "kpEqBorder": "#9cb9c9"
-  },
-  "soft_matcha": {
-    "label": "Matcha Latte",
-    "isLight": true,
-    "isGlow": false,
-    "accentRgb": "73, 99, 59",
-    "accentBright": "#49633b",
-    "accentContrast": "#ffffff",
-    "bodyBg": "#f4f2df",
-    "mainBg": "#fbfaf4",
-    "sectionBg": "#f4f2df",
-    "cardBg": "#fbfaf4",
-    "cardAlt": "#dedfca",
-    "inputBg": "#f8f7ea",
-    "text": "#20232b",
-    "muted": "#617752",
-    "borderSoft": "rgba(73, 99, 59, 0.38)",
-    "btnSecBg": "#dedfca",
-    "btnSecText": "#49633b",
-    "btnGhostBg": "#fbfaf4",
-    "btnGhostText": "#20232b",
-    "kpBg": "#fbfaf4",
-    "kpText": "#20232b",
-    "kpBorder": "#b0b99d",
-    "kpOpBg": "#dedfca",
-    "kpOpText": "#49633b",
-    "kpOpBorder": "#b0b99d",
-    "kpDelBg": "#fee2e2",
-    "kpDelText": "#991b1b",
-    "kpDelBorder": "#fca5a5",
-    "kpEqBg": "#49633b",
-    "kpEqText": "#ffffff",
-    "kpEqBorder": "#b0b99d"
-  },
-  "soft_lavender": {
-    "label": "Lavender Dream",
-    "isLight": true,
-    "isGlow": false,
-    "accentRgb": "121, 81, 174",
-    "accentBright": "#7951ae",
-    "accentContrast": "#ffffff",
-    "bodyBg": "#f4efff",
-    "mainBg": "#fbf9ff",
-    "sectionBg": "#f4efff",
-    "cardBg": "#fbf9ff",
-    "cardAlt": "#e4daf4",
-    "inputBg": "#f8f5ff",
-    "text": "#20232b",
-    "muted": "#8a67b9",
-    "borderSoft": "rgba(121, 81, 174, 0.38)",
-    "btnSecBg": "#e4daf4",
-    "btnSecText": "#7951ae",
-    "btnGhostBg": "#fbf9ff",
-    "btnGhostText": "#20232b",
-    "kpBg": "#fbf9ff",
-    "kpText": "#20232b",
-    "kpBorder": "#c3b0df",
-    "kpOpBg": "#e4daf4",
-    "kpOpText": "#7951ae",
-    "kpOpBorder": "#c3b0df",
-    "kpDelBg": "#fee2e2",
-    "kpDelText": "#991b1b",
-    "kpDelBorder": "#fca5a5",
-    "kpEqBg": "#7951ae",
-    "kpEqText": "#ffffff",
-    "kpEqBorder": "#c3b0df"
-  },
-  "soft_peach": {
-    "label": "Peach Cream",
-    "isLight": true,
-    "isGlow": false,
-    "accentRgb": "184, 91, 56",
-    "accentBright": "#b85b38",
-    "accentContrast": "#ffffff",
-    "bodyBg": "#fff1e6",
-    "mainBg": "#fffaf6",
-    "sectionBg": "#fff1e6",
-    "cardBg": "#fffaf6",
-    "cardAlt": "#f6decf",
-    "inputBg": "#fff6ef",
-    "text": "#20232b",
-    "muted": "#c27050",
-    "borderSoft": "rgba(184, 91, 56, 0.38)",
-    "btnSecBg": "#f6decf",
-    "btnSecText": "#b85b38",
-    "btnGhostBg": "#fffaf6",
-    "btnGhostText": "#20232b",
-    "kpBg": "#fffaf6",
-    "kpText": "#20232b",
-    "kpBorder": "#e3b5a0",
-    "kpOpBg": "#f6decf",
-    "kpOpText": "#b85b38",
-    "kpOpBorder": "#e3b5a0",
-    "kpDelBg": "#fee2e2",
-    "kpDelText": "#991b1b",
-    "kpDelBorder": "#fca5a5",
-    "kpEqBg": "#b85b38",
-    "kpEqText": "#ffffff",
-    "kpEqBorder": "#e3b5a0"
-  },
-  "soft_butter": {
-    "label": "Vanilla Gold",
-    "isLight": true,
-    "isGlow": false,
-    "accentRgb": "152, 112, 34",
-    "accentBright": "#987022",
-    "accentContrast": "#101018",
-    "bodyBg": "#fffbea",
-    "mainBg": "#fffef8",
-    "sectionBg": "#fffbea",
-    "cardBg": "#fffef8",
-    "cardAlt": "#f2e9d0",
-    "inputBg": "#fffcf1",
-    "text": "#20232b",
-    "muted": "#a6833e",
-    "borderSoft": "rgba(152, 112, 34, 0.38)",
-    "btnSecBg": "#f2e9d0",
-    "btnSecText": "#987022",
-    "btnGhostBg": "#fffef8",
-    "btnGhostText": "#20232b",
-    "kpBg": "#fffef8",
-    "kpText": "#20232b",
-    "kpBorder": "#d6c39a",
-    "kpOpBg": "#f2e9d0",
-    "kpOpText": "#987022",
-    "kpOpBorder": "#d6c39a",
-    "kpDelBg": "#fee2e2",
-    "kpDelText": "#991b1b",
-    "kpDelBorder": "#fca5a5",
-    "kpEqBg": "#987022",
-    "kpEqText": "#101018",
-    "kpEqBorder": "#d6c39a"
-  },
-  "soft_sage": {
-    "label": "Mint Frost",
-    "isLight": true,
-    "isGlow": false,
-    "accentRgb": "35, 123, 105",
-    "accentBright": "#237b69",
-    "accentContrast": "#ffffff",
-    "bodyBg": "#e8fff6",
-    "mainBg": "#f7fffc",
-    "sectionBg": "#e8fff6",
-    "cardBg": "#f7fffc",
-    "cardAlt": "#ceeee4",
-    "inputBg": "#f0fff9",
-    "text": "#20232b",
-    "muted": "#3f8d7d",
-    "borderSoft": "rgba(35, 123, 105, 0.38)",
-    "btnSecBg": "#ceeee4",
-    "btnSecText": "#237b69",
-    "btnGhostBg": "#f7fffc",
-    "btnGhostText": "#20232b",
-    "kpBg": "#f7fffc",
-    "kpText": "#20232b",
-    "kpBorder": "#99cabe",
-    "kpOpBg": "#ceeee4",
-    "kpOpText": "#237b69",
-    "kpOpBorder": "#99cabe",
-    "kpDelBg": "#fee2e2",
-    "kpDelText": "#991b1b",
-    "kpDelBorder": "#fca5a5",
-    "kpEqBg": "#237b69",
-    "kpEqText": "#ffffff",
-    "kpEqBorder": "#99cabe"
-  },
-  "soft_rosewood": {
-    "label": "Rose Quartz",
-    "isLight": true,
-    "isGlow": false,
-    "accentRgb": "153, 77, 97",
-    "accentBright": "#994d61",
-    "accentContrast": "#ffffff",
-    "bodyBg": "#fbe9e9",
-    "mainBg": "#fef7f7",
-    "sectionBg": "#fbe9e9",
-    "cardBg": "#fef7f7",
-    "cardAlt": "#eed5d7",
-    "inputBg": "#fcf1f1",
-    "text": "#20232b",
-    "muted": "#a76374",
-    "borderSoft": "rgba(153, 77, 97, 0.38)",
-    "btnSecBg": "#eed5d7",
-    "btnSecText": "#994d61",
-    "btnGhostBg": "#fef7f7",
-    "btnGhostText": "#20232b",
-    "kpBg": "#fef7f7",
-    "kpText": "#20232b",
-    "kpBorder": "#d4abb3",
-    "kpOpBg": "#eed5d7",
-    "kpOpText": "#994d61",
-    "kpOpBorder": "#d4abb3",
-    "kpDelBg": "#fee2e2",
-    "kpDelText": "#991b1b",
-    "kpDelBorder": "#fca5a5",
-    "kpEqBg": "#994d61",
-    "kpEqText": "#ffffff",
-    "kpEqBorder": "#d4abb3"
-  },
-  "soft_iceblue": {
-    "label": "Monochrome White",
-    "isLight": true,
-    "isGlow": false,
-    "accentRgb": "52, 59, 73",
-    "accentBright": "#343b49",
-    "accentContrast": "#ffffff",
-    "bodyBg": "#ffffff",
-    "mainBg": "#ffffff",
-    "sectionBg": "#ffffff",
-    "cardBg": "#ffffff",
-    "cardAlt": "#e5e6e7",
-    "inputBg": "#ffffff",
-    "text": "#20232b",
-    "muted": "#505662",
-    "borderSoft": "rgba(52, 59, 73, 0.38)",
-    "btnSecBg": "#e5e6e7",
-    "btnSecText": "#343b49",
-    "btnGhostBg": "#ffffff",
-    "btnGhostText": "#20232b",
-    "kpBg": "#ffffff",
-    "kpText": "#20232b",
-    "kpBorder": "#aeb1b6",
-    "kpOpBg": "#e5e6e7",
-    "kpOpText": "#343b49",
-    "kpOpBorder": "#aeb1b6",
-    "kpDelBg": "#fee2e2",
-    "kpDelText": "#991b1b",
-    "kpDelBorder": "#fca5a5",
-    "kpEqBg": "#343b49",
-    "kpEqText": "#ffffff",
-    "kpEqBorder": "#aeb1b6"
-  },
-  "dark_gold": {
-    "label": "Imperial Gold",
-    "isLight": false,
-    "isGlow": false,
-    "accentRgb": "232, 204, 131",
-    "accentBright": "#e8cc83",
-    "accentContrast": "#101018",
-    "bodyBg": "#161009",
-    "mainBg": "#231d17",
-    "sectionBg": "#161009",
-    "cardBg": "#231d17",
-    "cardAlt": "#312819",
-    "inputBg": "#0e0a06",
-    "text": "#f5f5fa",
-    "muted": "#b4b3b0",
-    "borderSoft": "rgba(232, 204, 131, 0.38)",
-    "btnSecBg": "#312819",
-    "btnSecText": "#e8cc83",
-    "btnGhostBg": "#231d17",
-    "btnGhostText": "#f5f5fa",
-    "kpBg": "#231d17",
-    "kpText": "#f5f5fa",
-    "kpBorder": "#6a5b3a",
-    "kpOpBg": "#312819",
-    "kpOpText": "#e8cc83",
-    "kpOpBorder": "#6a5b3a",
-    "kpDelBg": "#381318",
-    "kpDelText": "#ffb4c0",
-    "kpDelBorder": "#75242f",
-    "kpEqBg": "#e8cc83",
-    "kpEqText": "#101018",
-    "kpEqBorder": "#6a5b3a"
-  },
-  "dark_mint": {
-    "label": "Royal Emerald",
-    "isLight": false,
-    "isGlow": false,
-    "accentRgb": "113, 225, 173",
-    "accentBright": "#71e1ad",
-    "accentContrast": "#101018",
-    "bodyBg": "#071c17",
-    "mainBg": "#152824",
-    "sectionBg": "#071c17",
-    "cardBg": "#152824",
-    "cardAlt": "#15362a",
-    "inputBg": "#05120f",
-    "text": "#f5f5fa",
-    "muted": "#b0b6b5",
-    "borderSoft": "rgba(113, 225, 173, 0.38)",
-    "btnSecBg": "#15362a",
-    "btnSecText": "#71e1ad",
-    "btnGhostBg": "#152824",
-    "btnGhostText": "#f5f5fa",
-    "kpBg": "#152824",
-    "kpText": "#f5f5fa",
-    "kpBorder": "#316b53",
-    "kpOpBg": "#15362a",
-    "kpOpText": "#71e1ad",
-    "kpOpBorder": "#316b53",
-    "kpDelBg": "#381318",
-    "kpDelText": "#ffb4c0",
-    "kpDelBorder": "#75242f",
-    "kpEqBg": "#71e1ad",
-    "kpEqText": "#101018",
-    "kpEqBorder": "#316b53"
-  },
-  "dark_navy": {
-    "label": "Royal Sapphire",
-    "isLight": false,
-    "isGlow": false,
-    "accentRgb": "145, 184, 255",
-    "accentBright": "#91b8ff",
-    "accentContrast": "#101018",
-    "bodyBg": "#09132e",
-    "mainBg": "#172039",
-    "sectionBg": "#09132e",
-    "cardBg": "#172039",
-    "cardAlt": "#1b2849",
-    "inputBg": "#060c1e",
-    "text": "#f5f5fa",
-    "muted": "#b0b3bc",
-    "borderSoft": "rgba(145, 184, 255, 0.38)",
-    "btnSecBg": "#1b2849",
-    "btnSecText": "#91b8ff",
-    "btnGhostBg": "#172039",
-    "btnGhostText": "#f5f5fa",
-    "kpBg": "#172039",
-    "kpText": "#f5f5fa",
-    "kpBorder": "#3f5582",
-    "kpOpBg": "#1b2849",
-    "kpOpText": "#91b8ff",
-    "kpOpBorder": "#3f5582",
-    "kpDelBg": "#381318",
-    "kpDelText": "#ffb4c0",
-    "kpDelBorder": "#75242f",
-    "kpEqBg": "#91b8ff",
-    "kpEqText": "#101018",
-    "kpEqBorder": "#3f5582"
-  },
-  "dark_rose": {
-    "label": "Rose Gold",
-    "isLight": false,
-    "isGlow": false,
-    "accentRgb": "255, 208, 189",
-    "accentBright": "#ffd0bd",
-    "accentContrast": "#101018",
-    "bodyBg": "#29191c",
-    "mainBg": "#352628",
-    "sectionBg": "#29191c",
-    "cardBg": "#352628",
-    "cardAlt": "#453131",
-    "inputBg": "#1b1012",
-    "text": "#f5f5fa",
-    "muted": "#bbb5b6",
-    "borderSoft": "rgba(255, 208, 189, 0.38)",
-    "btnSecBg": "#453131",
-    "btnSecText": "#ffd0bd",
-    "btnGhostBg": "#352628",
-    "btnGhostText": "#f5f5fa",
-    "kpBg": "#352628",
-    "kpText": "#f5f5fa",
-    "kpBorder": "#7f625c",
-    "kpOpBg": "#453131",
-    "kpOpText": "#ffd0bd",
-    "kpOpBorder": "#7f625c",
-    "kpDelBg": "#381318",
-    "kpDelText": "#ffb4c0",
-    "kpDelBorder": "#75242f",
-    "kpEqBg": "#ffd0bd",
-    "kpEqText": "#101018",
-    "kpEqBorder": "#7f625c"
-  },
-  "dark_mocha": {
-    "label": "Espresso Luxury",
-    "isLight": false,
-    "isGlow": false,
-    "accentRgb": "233, 196, 161",
-    "accentBright": "#e9c4a1",
-    "accentContrast": "#101018",
-    "bodyBg": "#211510",
-    "mainBg": "#2d221d",
-    "sectionBg": "#211510",
-    "cardBg": "#2d221d",
-    "cardAlt": "#3b2c23",
-    "inputBg": "#150e0a",
-    "text": "#f5f5fa",
-    "muted": "#b8b4b3",
-    "borderSoft": "rgba(233, 196, 161, 0.38)",
-    "btnSecBg": "#3b2c23",
-    "btnSecText": "#e9c4a1",
-    "btnGhostBg": "#2d221d",
-    "btnGhostText": "#f5f5fa",
-    "kpBg": "#2d221d",
-    "kpText": "#f5f5fa",
-    "kpBorder": "#715b4a",
-    "kpOpBg": "#3b2c23",
-    "kpOpText": "#e9c4a1",
-    "kpOpBorder": "#715b4a",
-    "kpDelBg": "#381318",
-    "kpDelText": "#ffb4c0",
-    "kpDelBorder": "#75242f",
-    "kpEqBg": "#e9c4a1",
-    "kpEqText": "#101018",
-    "kpEqBorder": "#715b4a"
-  },
-  "dark_slate": {
-    "label": "Black Diamond",
-    "isLight": false,
-    "isGlow": false,
-    "accentRgb": "220, 229, 239",
-    "accentBright": "#dce5ef",
-    "accentContrast": "#101018",
-    "bodyBg": "#080808",
-    "mainBg": "#161616",
-    "sectionBg": "#080808",
-    "cardBg": "#161616",
-    "cardAlt": "#242526",
-    "inputBg": "#050505",
-    "text": "#f5f5fa",
-    "muted": "#b0b0b0",
-    "borderSoft": "rgba(220, 229, 239, 0.38)",
-    "btnSecBg": "#242526",
-    "btnSecText": "#dce5ef",
-    "btnGhostBg": "#161616",
-    "btnGhostText": "#f5f5fa",
-    "kpBg": "#161616",
-    "kpText": "#f5f5fa",
-    "kpBorder": "#5d6064",
-    "kpOpBg": "#242526",
-    "kpOpText": "#dce5ef",
-    "kpOpBorder": "#5d6064",
-    "kpDelBg": "#381318",
-    "kpDelText": "#ffb4c0",
-    "kpDelBorder": "#75242f",
-    "kpEqBg": "#dce5ef",
-    "kpEqText": "#101018",
-    "kpEqBorder": "#5d6064"
-  },
-  "dark_olive": {
-    "label": "Mystic Forest",
-    "isLight": false,
-    "isGlow": false,
-    "accentRgb": "197, 221, 165",
-    "accentBright": "#c5dda5",
-    "accentContrast": "#101018",
-    "bodyBg": "#111f16",
-    "mainBg": "#1e2b23",
-    "sectionBg": "#111f16",
-    "cardBg": "#1e2b23",
-    "cardAlt": "#283829",
-    "inputBg": "#0b140e",
-    "text": "#f5f5fa",
-    "muted": "#b3b7b4",
-    "borderSoft": "rgba(197, 221, 165, 0.38)",
-    "btnSecBg": "#283829",
-    "btnSecText": "#c5dda5",
-    "btnGhostBg": "#1e2b23",
-    "btnGhostText": "#f5f5fa",
-    "kpBg": "#1e2b23",
-    "kpText": "#f5f5fa",
-    "kpBorder": "#596b4f",
-    "kpOpBg": "#283829",
-    "kpOpText": "#c5dda5",
-    "kpOpBorder": "#596b4f",
-    "kpDelBg": "#381318",
-    "kpDelText": "#ffb4c0",
-    "kpDelBorder": "#75242f",
-    "kpEqBg": "#c5dda5",
-    "kpEqText": "#101018",
-    "kpEqBorder": "#596b4f"
-  },
-  "dark_burgundy": {
-    "label": "Ruby Luxury",
-    "isLight": false,
-    "isGlow": false,
-    "accentRgb": "255, 159, 174",
-    "accentBright": "#ff9fae",
-    "accentContrast": "#101018",
-    "bodyBg": "#23090d",
-    "mainBg": "#2f171a",
-    "sectionBg": "#23090d",
-    "cardBg": "#2f171a",
-    "cardAlt": "#401c22",
-    "inputBg": "#170608",
-    "text": "#f5f5fa",
-    "muted": "#b9b0b2",
-    "borderSoft": "rgba(255, 159, 174, 0.38)",
-    "btnSecBg": "#401c22",
-    "btnSecText": "#ff9fae",
-    "btnGhostBg": "#2f171a",
-    "btnGhostText": "#f5f5fa",
-    "kpBg": "#2f171a",
-    "kpText": "#f5f5fa",
-    "kpBorder": "#7b454d",
-    "kpOpBg": "#401c22",
-    "kpOpText": "#ff9fae",
-    "kpOpBorder": "#7b454d",
-    "kpDelBg": "#381318",
-    "kpDelText": "#ffb4c0",
-    "kpDelBorder": "#75242f",
-    "kpEqBg": "#ff9fae",
-    "kpEqText": "#101018",
-    "kpEqBorder": "#7b454d"
-  },
-  "dark_teal": {
-    "label": "Ocean Crystal",
-    "isLight": false,
-    "isGlow": false,
-    "accentRgb": "142, 234, 255",
-    "accentBright": "#8eeaff",
-    "accentContrast": "#101018",
-    "bodyBg": "#061c30",
-    "mainBg": "#14283b",
-    "sectionBg": "#061c30",
-    "cardBg": "#14283b",
-    "cardAlt": "#18374b",
-    "inputBg": "#04121f",
-    "text": "#f5f5fa",
-    "muted": "#afb6bd",
-    "borderSoft": "rgba(142, 234, 255, 0.38)",
-    "btnSecBg": "#18374b",
-    "btnSecText": "#8eeaff",
-    "btnGhostBg": "#14283b",
-    "btnGhostText": "#f5f5fa",
-    "kpBg": "#14283b",
-    "kpText": "#f5f5fa",
-    "kpBorder": "#3c6e83",
-    "kpOpBg": "#18374b",
-    "kpOpText": "#8eeaff",
-    "kpOpBorder": "#3c6e83",
-    "kpDelBg": "#381318",
-    "kpDelText": "#ffb4c0",
-    "kpDelBorder": "#75242f",
-    "kpEqBg": "#8eeaff",
-    "kpEqText": "#101018",
-    "kpEqBorder": "#3c6e83"
-  },
-  "dark_plum": {
-    "label": "Dark Amethyst",
-    "isLight": false,
-    "isGlow": false,
-    "accentRgb": "224, 181, 255",
-    "accentBright": "#e0b5ff",
-    "accentContrast": "#101018",
-    "bodyBg": "#1c1029",
-    "mainBg": "#281d35",
-    "sectionBg": "#1c1029",
-    "cardBg": "#281d35",
-    "cardAlt": "#352545",
-    "inputBg": "#120a1b",
-    "text": "#f5f5fa",
-    "muted": "#b6b3bb",
-    "borderSoft": "rgba(224, 181, 255, 0.38)",
-    "btnSecBg": "#352545",
-    "btnSecText": "#e0b5ff",
-    "btnGhostBg": "#281d35",
-    "btnGhostText": "#f5f5fa",
-    "kpBg": "#281d35",
-    "kpText": "#f5f5fa",
-    "kpBorder": "#6a527f",
-    "kpOpBg": "#352545",
-    "kpOpText": "#e0b5ff",
-    "kpOpBorder": "#6a527f",
-    "kpDelBg": "#381318",
-    "kpDelText": "#ffb4c0",
-    "kpDelBorder": "#75242f",
-    "kpEqBg": "#e0b5ff",
-    "kpEqText": "#101018",
-    "kpEqBorder": "#6a527f"
-  },
-  "glow_cyber": {
-    "label": "Aurora Glass",
-    "isLight": false,
-    "isGlow": true,
-    "accentRgb": "181, 255, 228",
-    "accentBright": "#b5ffe4",
-    "accentContrast": "#101018",
-    "bodyBg": "#142a35",
-    "mainBg": "#213640",
-    "sectionBg": "#142a35",
-    "cardBg": "#213640",
-    "cardAlt": "#29464c",
-    "inputBg": "#0d1b22",
-    "text": "#f5f5fa",
-    "muted": "#b4bbbe",
-    "borderSoft": "rgba(181, 255, 228, 0.38)",
-    "btnSecBg": "#29464c",
-    "btnSecText": "#b5ffe4",
-    "btnGhostBg": "#213640",
-    "btnGhostText": "#f5f5fa",
-    "kpBg": "#213640",
-    "kpText": "#f5f5fa",
-    "kpBorder": "#547f7b",
-    "kpOpBg": "#29464c",
-    "kpOpText": "#b5ffe4",
-    "kpOpBorder": "#547f7b",
-    "kpDelBg": "#381318",
-    "kpDelText": "#ffb4c0",
-    "kpDelBorder": "#75242f",
-    "kpEqBg": "#b5ffe4",
-    "kpEqText": "#101018",
-    "kpEqBorder": "#547f7b"
-  },
-  "glow_emerald": {
-    "label": "Titanium Blue",
-    "isLight": false,
-    "isGlow": true,
-    "accentRgb": "139, 201, 255",
-    "accentBright": "#8bc9ff",
-    "accentContrast": "#101018",
-    "bodyBg": "#172331",
-    "mainBg": "#242f3c",
-    "sectionBg": "#172331",
-    "cardBg": "#242f3c",
-    "cardAlt": "#26394c",
-    "inputBg": "#0f1720",
-    "text": "#f5f5fa",
-    "muted": "#b5b9bd",
-    "borderSoft": "rgba(139, 201, 255, 0.38)",
-    "btnSecBg": "#26394c",
-    "btnSecText": "#8bc9ff",
-    "btnGhostBg": "#242f3c",
-    "btnGhostText": "#f5f5fa",
-    "kpBg": "#242f3c",
-    "kpText": "#f5f5fa",
-    "kpBorder": "#456583",
-    "kpOpBg": "#26394c",
-    "kpOpText": "#8bc9ff",
-    "kpOpBorder": "#456583",
-    "kpDelBg": "#381318",
-    "kpDelText": "#ffb4c0",
-    "kpDelBorder": "#75242f",
-    "kpEqBg": "#8bc9ff",
-    "kpEqText": "#101018",
-    "kpEqBorder": "#456583"
-  },
-  "glow_sakura": {
-    "label": "Sakura Night",
-    "isLight": false,
-    "isGlow": true,
-    "accentRgb": "255, 192, 221",
-    "accentBright": "#ffc0dd",
-    "accentContrast": "#101018",
-    "bodyBg": "#241324",
-    "mainBg": "#302030",
-    "sectionBg": "#241324",
-    "cardBg": "#302030",
-    "cardAlt": "#40293c",
-    "inputBg": "#170c17",
-    "text": "#f5f5fa",
-    "muted": "#b9b3b9",
-    "borderSoft": "rgba(255, 192, 221, 0.38)",
-    "btnSecBg": "#40293c",
-    "btnSecText": "#ffc0dd",
-    "btnGhostBg": "#302030",
-    "btnGhostText": "#f5f5fa",
-    "kpBg": "#302030",
-    "kpText": "#f5f5fa",
-    "kpBorder": "#7c586e",
-    "kpOpBg": "#40293c",
-    "kpOpText": "#ffc0dd",
-    "kpOpBorder": "#7c586e",
-    "kpDelBg": "#381318",
-    "kpDelText": "#ffb4c0",
-    "kpDelBorder": "#75242f",
-    "kpEqBg": "#ffc0dd",
-    "kpEqText": "#101018",
-    "kpEqBorder": "#7c586e"
-  },
-  "glow_solar": {
-    "label": "Sunset Glow",
-    "isLight": false,
-    "isGlow": true,
-    "accentRgb": "255, 179, 107",
-    "accentBright": "#ffb36b",
-    "accentContrast": "#101018",
-    "bodyBg": "#2e1423",
-    "mainBg": "#39212f",
-    "sectionBg": "#2e1423",
-    "cardBg": "#39212f",
-    "cardAlt": "#49292c",
-    "inputBg": "#1e0d17",
-    "text": "#f5f5fa",
-    "muted": "#bcb4b9",
-    "borderSoft": "rgba(255, 179, 107, 0.38)",
-    "btnSecBg": "#49292c",
-    "btnSecText": "#ffb36b",
-    "btnGhostBg": "#39212f",
-    "btnGhostText": "#f5f5fa",
-    "kpBg": "#39212f",
-    "kpText": "#f5f5fa",
-    "kpBorder": "#825440",
-    "kpOpBg": "#49292c",
-    "kpOpText": "#ffb36b",
-    "kpOpBorder": "#825440",
-    "kpDelBg": "#381318",
-    "kpDelText": "#ffb4c0",
-    "kpDelBorder": "#75242f",
-    "kpEqBg": "#ffb36b",
-    "kpEqText": "#101018",
-    "kpEqBorder": "#825440"
-  },
-  "glow_violet": {
-    "label": "Purple Hologram",
-    "isLight": false,
-    "isGlow": true,
-    "accentRgb": "232, 186, 255",
-    "accentBright": "#e8baff",
-    "accentContrast": "#101018",
-    "bodyBg": "#21143c",
-    "mainBg": "#2d2147",
-    "sectionBg": "#21143c",
-    "cardBg": "#2d2147",
-    "cardAlt": "#3b2a55",
-    "inputBg": "#150d27",
-    "text": "#f5f5fa",
-    "muted": "#b8b4c1",
-    "borderSoft": "rgba(232, 186, 255, 0.38)",
-    "btnSecBg": "#3b2a55",
-    "btnSecText": "#e8baff",
-    "btnGhostBg": "#2d2147",
-    "btnGhostText": "#f5f5fa",
-    "kpBg": "#2d2147",
-    "kpText": "#f5f5fa",
-    "kpBorder": "#71568a",
-    "kpOpBg": "#3b2a55",
-    "kpOpText": "#e8baff",
-    "kpOpBorder": "#71568a",
-    "kpDelBg": "#381318",
-    "kpDelText": "#ffb4c0",
-    "kpDelBorder": "#75242f",
-    "kpEqBg": "#e8baff",
-    "kpEqText": "#101018",
-    "kpEqBorder": "#71568a"
-  },
-  "glow_coral": {
-    "label": "Coral Prism",
-    "isLight": false,
-    "isGlow": true,
-    "accentRgb": "255, 150, 124",
-    "accentBright": "#ff967c",
-    "accentContrast": "#101018",
-    "bodyBg": "#301512",
-    "mainBg": "#3b221f",
-    "sectionBg": "#301512",
-    "cardBg": "#3b221f",
-    "cardAlt": "#4b2620",
-    "inputBg": "#1f0e0c",
-    "text": "#f5f5fa",
-    "muted": "#bdb4b3",
-    "borderSoft": "rgba(255, 150, 124, 0.38)",
-    "btnSecBg": "#4b2620",
-    "btnSecText": "#ff967c",
-    "btnGhostBg": "#3b221f",
-    "btnGhostText": "#f5f5fa",
-    "kpBg": "#3b221f",
-    "kpText": "#f5f5fa",
-    "kpBorder": "#83493c",
-    "kpOpBg": "#4b2620",
-    "kpOpText": "#ff967c",
-    "kpOpBorder": "#83493c",
-    "kpDelBg": "#381318",
-    "kpDelText": "#ffb4c0",
-    "kpDelBorder": "#75242f",
-    "kpEqBg": "#ff967c",
-    "kpEqText": "#101018",
-    "kpEqBorder": "#83493c"
-  },
-  "glow_ice": {
-    "label": "Glacial Crystal",
-    "isLight": false,
-    "isGlow": true,
-    "accentRgb": "185, 239, 255",
-    "accentBright": "#b9efff",
-    "accentContrast": "#101018",
-    "bodyBg": "#081b28",
-    "mainBg": "#162834",
-    "sectionBg": "#081b28",
-    "cardBg": "#162834",
-    "cardAlt": "#1f3744",
-    "inputBg": "#05121a",
-    "text": "#f5f5fa",
-    "muted": "#b0b6ba",
-    "borderSoft": "rgba(185, 239, 255, 0.38)",
-    "btnSecBg": "#1f3744",
-    "btnSecText": "#b9efff",
-    "btnGhostBg": "#162834",
-    "btnGhostText": "#f5f5fa",
-    "kpBg": "#162834",
-    "kpText": "#f5f5fa",
-    "kpBorder": "#4f707e",
-    "kpOpBg": "#1f3744",
-    "kpOpText": "#b9efff",
-    "kpOpBorder": "#4f707e",
-    "kpDelBg": "#381318",
-    "kpDelText": "#ffb4c0",
-    "kpDelBorder": "#75242f",
-    "kpEqBg": "#b9efff",
-    "kpEqText": "#101018",
-    "kpEqBorder": "#4f707e"
-  },
-  "glow_lime": {
-    "label": "Cyber Neon",
-    "isLight": false,
-    "isGlow": true,
-    "accentRgb": "180, 255, 69",
-    "accentBright": "#b4ff45",
-    "accentContrast": "#101018",
-    "bodyBg": "#080e19",
-    "mainBg": "#161b26",
-    "sectionBg": "#080e19",
-    "cardBg": "#161b26",
-    "cardAlt": "#1e2d1f",
-    "inputBg": "#050910",
-    "text": "#f5f5fa",
-    "muted": "#b0b2b5",
-    "borderSoft": "rgba(180, 255, 69, 0.38)",
-    "btnSecBg": "#1e2d1f",
-    "btnSecText": "#b4ff45",
-    "btnGhostBg": "#161b26",
-    "btnGhostText": "#f5f5fa",
-    "kpBg": "#161b26",
-    "kpText": "#f5f5fa",
-    "kpBorder": "#4d6e2b",
-    "kpOpBg": "#1e2d1f",
-    "kpOpText": "#b4ff45",
-    "kpOpBorder": "#4d6e2b",
-    "kpDelBg": "#381318",
-    "kpDelText": "#ffb4c0",
-    "kpDelBorder": "#75242f",
-    "kpEqBg": "#b4ff45",
-    "kpEqText": "#101018",
-    "kpEqBorder": "#4d6e2b"
-  },
-  "glow_crimson": {
-    "label": "Blood Moon",
-    "isLight": false,
-    "isGlow": true,
-    "accentRgb": "255, 150, 150",
-    "accentBright": "#ff9696",
-    "accentContrast": "#101018",
-    "bodyBg": "#18090b",
-    "mainBg": "#251718",
-    "sectionBg": "#18090b",
-    "cardBg": "#251718",
-    "cardAlt": "#361b1d",
-    "inputBg": "#100607",
-    "text": "#f5f5fa",
-    "muted": "#b5b0b1",
-    "borderSoft": "rgba(255, 150, 150, 0.38)",
-    "btnSecBg": "#361b1d",
-    "btnSecText": "#ff9696",
-    "btnGhostBg": "#251718",
-    "btnGhostText": "#f5f5fa",
-    "kpBg": "#251718",
-    "kpText": "#f5f5fa",
-    "kpBorder": "#744143",
-    "kpOpBg": "#361b1d",
-    "kpOpText": "#ff9696",
-    "kpOpBorder": "#744143",
-    "kpDelBg": "#381318",
-    "kpDelText": "#ffb4c0",
-    "kpDelBorder": "#75242f",
-    "kpEqBg": "#ff9696",
-    "kpEqText": "#101018",
-    "kpEqBorder": "#744143"
-  },
-  "glow_cobalt": {
-    "label": "Electric Blue",
-    "isLight": false,
-    "isGlow": true,
-    "accentRgb": "166, 206, 255",
-    "accentBright": "#a6ceff",
-    "accentContrast": "#101018",
-    "bodyBg": "#050e25",
-    "mainBg": "#131b31",
-    "sectionBg": "#050e25",
-    "cardBg": "#131b31",
-    "cardAlt": "#1a2741",
-    "inputBg": "#030918",
-    "text": "#f5f5fa",
-    "muted": "#afb2b9",
-    "borderSoft": "rgba(166, 206, 255, 0.38)",
-    "btnSecBg": "#1a2741",
-    "btnSecText": "#a6ceff",
-    "btnGhostBg": "#131b31",
-    "btnGhostText": "#f5f5fa",
-    "kpBg": "#131b31",
-    "kpText": "#f5f5fa",
-    "kpBorder": "#455b7c",
-    "kpOpBg": "#1a2741",
-    "kpOpText": "#a6ceff",
-    "kpOpBorder": "#455b7c",
-    "kpDelBg": "#381318",
-    "kpDelText": "#ffb4c0",
-    "kpDelBorder": "#75242f",
-    "kpEqBg": "#a6ceff",
-    "kpEqText": "#101018",
-    "kpEqBorder": "#455b7c"
-  }
-};
+const APP_THEMES = {"soft_cream": {"label": "Luxury Champagne", "isLight": true, "isGlow": false, "accentRgb": "148, 112, 68", "accentBright": "#947044", "accentContrast": "#101018", "bodyBg": "#f9f1e3", "mainBg": "#fdfaf5", "sectionBg": "#f9f1e3", "cardBg": "#fdfaf5", "cardAlt": "#ece0ce", "inputBg": "#fbf6ed", "text": "#20232b", "muted": "#a2825a", "borderSoft": "rgba(148, 112, 68, 0.38)", "btnSecBg": "#ece0ce", "btnSecText": "#947044", "btnGhostBg": "#fdfaf5", "btnGhostText": "#20232b", "kpBg": "#fdfaf5", "kpText": "#20232b", "kpBorder": "#d1bda3", "kpOpBg": "#ece0ce", "kpOpText": "#947044", "kpOpBorder": "#d1bda3", "kpDelBg": "#fee2e2", "kpDelText": "#991b1b", "kpDelBorder": "#fca5a5", "kpEqBg": "#947044", "kpEqText": "#101018", "kpEqBorder": "#d1bda3"}, "soft_blush": {"label": "Cherry Blossom", "isLight": true, "isGlow": false, "accentRgb": "165, 61, 101", "accentBright": "#a53d65", "accentContrast": "#ffffff", "bodyBg": "#fff0f4", "mainBg": "#fffafb", "sectionBg": "#fff0f4", "cardBg": "#fffafb", "cardAlt": "#f3d9e1", "inputBg": "#fff5f8", "text": "#20232b", "muted": "#b25679", "borderSoft": "rgba(165, 61, 101, 0.38)", "btnSecBg": "#f3d9e1", "btnSecText": "#a53d65", "btnGhostBg": "#fffafb", "btnGhostText": "#20232b", "kpBg": "#fffafb", "kpText": "#20232b", "kpBorder": "#dba8bb", "kpOpBg": "#f3d9e1", "kpOpText": "#a53d65", "kpOpBorder": "#dba8bb", "kpDelBg": "#fee2e2", "kpDelText": "#991b1b", "kpDelBorder": "#fca5a5", "kpEqBg": "#a53d65", "kpEqText": "#ffffff", "kpEqBorder": "#dba8bb"}, "soft_sky": {"label": "Ice Diamond", "isLight": true, "isGlow": false, "accentRgb": "35, 87, 119", "accentBright": "#235777", "accentContrast": "#ffffff", "bodyBg": "#edfaff", "mainBg": "#f9fdff", "sectionBg": "#edfaff", "cardBg": "#f9fdff", "cardAlt": "#d3e5ed", "inputBg": "#f3fcff", "text": "#20232b", "muted": "#3f6e8a", "borderSoft": "rgba(35, 87, 119, 0.38)", "btnSecBg": "#d3e5ed", "btnSecText": "#235777", "btnGhostBg": "#f9fdff", "btnGhostText": "#20232b", "kpBg": "#f9fdff", "kpText": "#20232b", "kpBorder": "#9cb9c9", "kpOpBg": "#d3e5ed", "kpOpText": "#235777", "kpOpBorder": "#9cb9c9", "kpDelBg": "#fee2e2", "kpDelText": "#991b1b", "kpDelBorder": "#fca5a5", "kpEqBg": "#235777", "kpEqText": "#ffffff", "kpEqBorder": "#9cb9c9"}, "soft_matcha": {"label": "Matcha Latte", "isLight": true, "isGlow": false, "accentRgb": "73, 99, 59", "accentBright": "#49633b", "accentContrast": "#ffffff", "bodyBg": "#f4f2df", "mainBg": "#fbfaf4", "sectionBg": "#f4f2df", "cardBg": "#fbfaf4", "cardAlt": "#dedfca", "inputBg": "#f8f7ea", "text": "#20232b", "muted": "#617752", "borderSoft": "rgba(73, 99, 59, 0.38)", "btnSecBg": "#dedfca", "btnSecText": "#49633b", "btnGhostBg": "#fbfaf4", "btnGhostText": "#20232b", "kpBg": "#fbfaf4", "kpText": "#20232b", "kpBorder": "#b0b99d", "kpOpBg": "#dedfca", "kpOpText": "#49633b", "kpOpBorder": "#b0b99d", "kpDelBg": "#fee2e2", "kpDelText": "#991b1b", "kpDelBorder": "#fca5a5", "kpEqBg": "#49633b", "kpEqText": "#ffffff", "kpEqBorder": "#b0b99d"}, "soft_lavender": {"label": "Lavender Dream", "isLight": true, "isGlow": false, "accentRgb": "121, 81, 174", "accentBright": "#7951ae", "accentContrast": "#ffffff", "bodyBg": "#f4efff", "mainBg": "#fbf9ff", "sectionBg": "#f4efff", "cardBg": "#fbf9ff", "cardAlt": "#e4daf4", "inputBg": "#f8f5ff", "text": "#20232b", "muted": "#8a67b9", "borderSoft": "rgba(121, 81, 174, 0.38)", "btnSecBg": "#e4daf4", "btnSecText": "#7951ae", "btnGhostBg": "#fbf9ff", "btnGhostText": "#20232b", "kpBg": "#fbf9ff", "kpText": "#20232b", "kpBorder": "#c3b0df", "kpOpBg": "#e4daf4", "kpOpText": "#7951ae", "kpOpBorder": "#c3b0df", "kpDelBg": "#fee2e2", "kpDelText": "#991b1b", "kpDelBorder": "#fca5a5", "kpEqBg": "#7951ae", "kpEqText": "#ffffff", "kpEqBorder": "#c3b0df"}, "soft_peach": {"label": "Peach Cream", "isLight": true, "isGlow": false, "accentRgb": "184, 91, 56", "accentBright": "#b85b38", "accentContrast": "#ffffff", "bodyBg": "#fff1e6", "mainBg": "#fffaf6", "sectionBg": "#fff1e6", "cardBg": "#fffaf6", "cardAlt": "#f6decf", "inputBg": "#fff6ef", "text": "#20232b", "muted": "#c27050", "borderSoft": "rgba(184, 91, 56, 0.38)", "btnSecBg": "#f6decf", "btnSecText": "#b85b38", "btnGhostBg": "#fffaf6", "btnGhostText": "#20232b", "kpBg": "#fffaf6", "kpText": "#20232b", "kpBorder": "#e3b5a0", "kpOpBg": "#f6decf", "kpOpText": "#b85b38", "kpOpBorder": "#e3b5a0", "kpDelBg": "#fee2e2", "kpDelText": "#991b1b", "kpDelBorder": "#fca5a5", "kpEqBg": "#b85b38", "kpEqText": "#ffffff", "kpEqBorder": "#e3b5a0"}, "soft_butter": {"label": "Vanilla Gold", "isLight": true, "isGlow": false, "accentRgb": "152, 112, 34", "accentBright": "#987022", "accentContrast": "#101018", "bodyBg": "#fffbea", "mainBg": "#fffef8", "sectionBg": "#fffbea", "cardBg": "#fffef8", "cardAlt": "#f2e9d0", "inputBg": "#fffcf1", "text": "#20232b", "muted": "#a6833e", "borderSoft": "rgba(152, 112, 34, 0.38)", "btnSecBg": "#f2e9d0", "btnSecText": "#987022", "btnGhostBg": "#fffef8", "btnGhostText": "#20232b", "kpBg": "#fffef8", "kpText": "#20232b", "kpBorder": "#d6c39a", "kpOpBg": "#f2e9d0", "kpOpText": "#987022", "kpOpBorder": "#d6c39a", "kpDelBg": "#fee2e2", "kpDelText": "#991b1b", "kpDelBorder": "#fca5a5", "kpEqBg": "#987022", "kpEqText": "#101018", "kpEqBorder": "#d6c39a"}, "soft_sage": {"label": "Mint Frost", "isLight": true, "isGlow": false, "accentRgb": "35, 123, 105", "accentBright": "#237b69", "accentContrast": "#ffffff", "bodyBg": "#e8fff6", "mainBg": "#f7fffc", "sectionBg": "#e8fff6", "cardBg": "#f7fffc", "cardAlt": "#ceeee4", "inputBg": "#f0fff9", "text": "#20232b", "muted": "#3f8d7d", "borderSoft": "rgba(35, 123, 105, 0.38)", "btnSecBg": "#ceeee4", "btnSecText": "#237b69", "btnGhostBg": "#f7fffc", "btnGhostText": "#20232b", "kpBg": "#f7fffc", "kpText": "#20232b", "kpBorder": "#99cabe", "kpOpBg": "#ceeee4", "kpOpText": "#237b69", "kpOpBorder": "#99cabe", "kpDelBg": "#fee2e2", "kpDelText": "#991b1b", "kpDelBorder": "#fca5a5", "kpEqBg": "#237b69", "kpEqText": "#ffffff", "kpEqBorder": "#99cabe"}, "soft_rosewood": {"label": "Rose Quartz", "isLight": true, "isGlow": false, "accentRgb": "153, 77, 97", "accentBright": "#994d61", "accentContrast": "#ffffff", "bodyBg": "#fbe9e9", "mainBg": "#fef7f7", "sectionBg": "#fbe9e9", "cardBg": "#fef7f7", "cardAlt": "#eed5d7", "inputBg": "#fcf1f1", "text": "#20232b", "muted": "#a76374", "borderSoft": "rgba(153, 77, 97, 0.38)", "btnSecBg": "#eed5d7", "btnSecText": "#994d61", "btnGhostBg": "#fef7f7", "btnGhostText": "#20232b", "kpBg": "#fef7f7", "kpText": "#20232b", "kpBorder": "#d4abb3", "kpOpBg": "#eed5d7", "kpOpText": "#994d61", "kpOpBorder": "#d4abb3", "kpDelBg": "#fee2e2", "kpDelText": "#991b1b", "kpDelBorder": "#fca5a5", "kpEqBg": "#994d61", "kpEqText": "#ffffff", "kpEqBorder": "#d4abb3"}, "soft_iceblue": {"label": "Monochrome White", "isLight": true, "isGlow": false, "accentRgb": "52, 59, 73", "accentBright": "#343b49", "accentContrast": "#ffffff", "bodyBg": "#ffffff", "mainBg": "#ffffff", "sectionBg": "#ffffff", "cardBg": "#ffffff", "cardAlt": "#e5e6e7", "inputBg": "#ffffff", "text": "#20232b", "muted": "#505662", "borderSoft": "rgba(52, 59, 73, 0.38)", "btnSecBg": "#e5e6e7", "btnSecText": "#343b49", "btnGhostBg": "#ffffff", "btnGhostText": "#20232b", "kpBg": "#ffffff", "kpText": "#20232b", "kpBorder": "#aeb1b6", "kpOpBg": "#e5e6e7", "kpOpText": "#343b49", "kpOpBorder": "#aeb1b6", "kpDelBg": "#fee2e2", "kpDelText": "#991b1b", "kpDelBorder": "#fca5a5", "kpEqBg": "#343b49", "kpEqText": "#ffffff", "kpEqBorder": "#aeb1b6"}, "dark_gold": {"label": "Imperial Gold", "isLight": false, "isGlow": false, "accentRgb": "232, 204, 131", "accentBright": "#e8cc83", "accentContrast": "#101018", "bodyBg": "#161009", "mainBg": "#231d17", "sectionBg": "#161009", "cardBg": "#231d17", "cardAlt": "#312819", "inputBg": "#0e0a06", "text": "#f5f5fa", "muted": "#b4b3b0", "borderSoft": "rgba(232, 204, 131, 0.38)", "btnSecBg": "#312819", "btnSecText": "#e8cc83", "btnGhostBg": "#231d17", "btnGhostText": "#f5f5fa", "kpBg": "#231d17", "kpText": "#f5f5fa", "kpBorder": "#6a5b3a", "kpOpBg": "#312819", "kpOpText": "#e8cc83", "kpOpBorder": "#6a5b3a", "kpDelBg": "#381318", "kpDelText": "#ffb4c0", "kpDelBorder": "#75242f", "kpEqBg": "#e8cc83", "kpEqText": "#101018", "kpEqBorder": "#6a5b3a"}, "dark_mint": {"label": "Royal Emerald", "isLight": false, "isGlow": false, "accentRgb": "113, 225, 173", "accentBright": "#71e1ad", "accentContrast": "#101018", "bodyBg": "#071c17", "mainBg": "#152824", "sectionBg": "#071c17", "cardBg": "#152824", "cardAlt": "#15362a", "inputBg": "#05120f", "text": "#f5f5fa", "muted": "#b0b6b5", "borderSoft": "rgba(113, 225, 173, 0.38)", "btnSecBg": "#15362a", "btnSecText": "#71e1ad", "btnGhostBg": "#152824", "btnGhostText": "#f5f5fa", "kpBg": "#152824", "kpText": "#f5f5fa", "kpBorder": "#316b53", "kpOpBg": "#15362a", "kpOpText": "#71e1ad", "kpOpBorder": "#316b53", "kpDelBg": "#381318", "kpDelText": "#ffb4c0", "kpDelBorder": "#75242f", "kpEqBg": "#71e1ad", "kpEqText": "#101018", "kpEqBorder": "#316b53"}, "dark_navy": {"label": "Royal Sapphire", "isLight": false, "isGlow": false, "accentRgb": "145, 184, 255", "accentBright": "#91b8ff", "accentContrast": "#101018", "bodyBg": "#09132e", "mainBg": "#172039", "sectionBg": "#09132e", "cardBg": "#172039", "cardAlt": "#1b2849", "inputBg": "#060c1e", "text": "#f5f5fa", "muted": "#b0b3bc", "borderSoft": "rgba(145, 184, 255, 0.38)", "btnSecBg": "#1b2849", "btnSecText": "#91b8ff", "btnGhostBg": "#172039", "btnGhostText": "#f5f5fa", "kpBg": "#172039", "kpText": "#f5f5fa", "kpBorder": "#3f5582", "kpOpBg": "#1b2849", "kpOpText": "#91b8ff", "kpOpBorder": "#3f5582", "kpDelBg": "#381318", "kpDelText": "#ffb4c0", "kpDelBorder": "#75242f", "kpEqBg": "#91b8ff", "kpEqText": "#101018", "kpEqBorder": "#3f5582"}, "dark_rose": {"label": "Rose Gold", "isLight": false, "isGlow": false, "accentRgb": "255, 208, 189", "accentBright": "#ffd0bd", "accentContrast": "#101018", "bodyBg": "#29191c", "mainBg": "#352628", "sectionBg": "#29191c", "cardBg": "#352628", "cardAlt": "#453131", "inputBg": "#1b1012", "text": "#f5f5fa", "muted": "#bbb5b6", "borderSoft": "rgba(255, 208, 189, 0.38)", "btnSecBg": "#453131", "btnSecText": "#ffd0bd", "btnGhostBg": "#352628", "btnGhostText": "#f5f5fa", "kpBg": "#352628", "kpText": "#f5f5fa", "kpBorder": "#7f625c", "kpOpBg": "#453131", "kpOpText": "#ffd0bd", "kpOpBorder": "#7f625c", "kpDelBg": "#381318", "kpDelText": "#ffb4c0", "kpDelBorder": "#75242f", "kpEqBg": "#ffd0bd", "kpEqText": "#101018", "kpEqBorder": "#7f625c"}, "dark_mocha": {"label": "Espresso Luxury", "isLight": false, "isGlow": false, "accentRgb": "233, 196, 161", "accentBright": "#e9c4a1", "accentContrast": "#101018", "bodyBg": "#211510", "mainBg": "#2d221d", "sectionBg": "#211510", "cardBg": "#2d221d", "cardAlt": "#3b2c23", "inputBg": "#150e0a", "text": "#f5f5fa", "muted": "#b8b4b3", "borderSoft": "rgba(233, 196, 161, 0.38)", "btnSecBg": "#3b2c23", "btnSecText": "#e9c4a1", "btnGhostBg": "#2d221d", "btnGhostText": "#f5f5fa", "kpBg": "#2d221d", "kpText": "#f5f5fa", "kpBorder": "#715b4a", "kpOpBg": "#3b2c23", "kpOpText": "#e9c4a1", "kpOpBorder": "#715b4a", "kpDelBg": "#381318", "kpDelText": "#ffb4c0", "kpDelBorder": "#75242f", "kpEqBg": "#e9c4a1", "kpEqText": "#101018", "kpEqBorder": "#715b4a"}, "dark_slate": {"label": "Black Diamond", "isLight": false, "isGlow": false, "accentRgb": "220, 229, 239", "accentBright": "#dce5ef", "accentContrast": "#101018", "bodyBg": "#080808", "mainBg": "#161616", "sectionBg": "#080808", "cardBg": "#161616", "cardAlt": "#242526", "inputBg": "#050505", "text": "#f5f5fa", "muted": "#b0b0b0", "borderSoft": "rgba(220, 229, 239, 0.38)", "btnSecBg": "#242526", "btnSecText": "#dce5ef", "btnGhostBg": "#161616", "btnGhostText": "#f5f5fa", "kpBg": "#161616", "kpText": "#f5f5fa", "kpBorder": "#5d6064", "kpOpBg": "#242526", "kpOpText": "#dce5ef", "kpOpBorder": "#5d6064", "kpDelBg": "#381318", "kpDelText": "#ffb4c0", "kpDelBorder": "#75242f", "kpEqBg": "#dce5ef", "kpEqText": "#101018", "kpEqBorder": "#5d6064"}, "dark_olive": {"label": "Mystic Forest", "isLight": false, "isGlow": false, "accentRgb": "197, 221, 165", "accentBright": "#c5dda5", "accentContrast": "#101018", "bodyBg": "#111f16", "mainBg": "#1e2b23", "sectionBg": "#111f16", "cardBg": "#1e2b23", "cardAlt": "#283829", "inputBg": "#0b140e", "text": "#f5f5fa", "muted": "#b3b7b4", "borderSoft": "rgba(197, 221, 165, 0.38)", "btnSecBg": "#283829", "btnSecText": "#c5dda5", "btnGhostBg": "#1e2b23", "btnGhostText": "#f5f5fa", "kpBg": "#1e2b23", "kpText": "#f5f5fa", "kpBorder": "#596b4f", "kpOpBg": "#283829", "kpOpText": "#c5dda5", "kpOpBorder": "#596b4f", "kpDelBg": "#381318", "kpDelText": "#ffb4c0", "kpDelBorder": "#75242f", "kpEqBg": "#c5dda5", "kpEqText": "#101018", "kpEqBorder": "#596b4f"}, "dark_burgundy": {"label": "Ruby Luxury", "isLight": false, "isGlow": false, "accentRgb": "255, 159, 174", "accentBright": "#ff9fae", "accentContrast": "#101018", "bodyBg": "#23090d", "mainBg": "#2f171a", "sectionBg": "#23090d", "cardBg": "#2f171a", "cardAlt": "#401c22", "inputBg": "#170608", "text": "#f5f5fa", "muted": "#b9b0b2", "borderSoft": "rgba(255, 159, 174, 0.38)", "btnSecBg": "#401c22", "btnSecText": "#ff9fae", "btnGhostBg": "#2f171a", "btnGhostText": "#f5f5fa", "kpBg": "#2f171a", "kpText": "#f5f5fa", "kpBorder": "#7b454d", "kpOpBg": "#401c22", "kpOpText": "#ff9fae", "kpOpBorder": "#7b454d", "kpDelBg": "#381318", "kpDelText": "#ffb4c0", "kpDelBorder": "#75242f", "kpEqBg": "#ff9fae", "kpEqText": "#101018", "kpEqBorder": "#7b454d"}, "dark_teal": {"label": "Ocean Crystal", "isLight": false, "isGlow": false, "accentRgb": "142, 234, 255", "accentBright": "#8eeaff", "accentContrast": "#101018", "bodyBg": "#061c30", "mainBg": "#14283b", "sectionBg": "#061c30", "cardBg": "#14283b", "cardAlt": "#18374b", "inputBg": "#04121f", "text": "#f5f5fa", "muted": "#afb6bd", "borderSoft": "rgba(142, 234, 255, 0.38)", "btnSecBg": "#18374b", "btnSecText": "#8eeaff", "btnGhostBg": "#14283b", "btnGhostText": "#f5f5fa", "kpBg": "#14283b", "kpText": "#f5f5fa", "kpBorder": "#3c6e83", "kpOpBg": "#18374b", "kpOpText": "#8eeaff", "kpOpBorder": "#3c6e83", "kpDelBg": "#381318", "kpDelText": "#ffb4c0", "kpDelBorder": "#75242f", "kpEqBg": "#8eeaff", "kpEqText": "#101018", "kpEqBorder": "#3c6e83"}, "dark_plum": {"label": "Dark Amethyst", "isLight": false, "isGlow": false, "accentRgb": "224, 181, 255", "accentBright": "#e0b5ff", "accentContrast": "#101018", "bodyBg": "#1c1029", "mainBg": "#281d35", "sectionBg": "#1c1029", "cardBg": "#281d35", "cardAlt": "#352545", "inputBg": "#120a1b", "text": "#f5f5fa", "muted": "#b6b3bb", "borderSoft": "rgba(224, 181, 255, 0.38)", "btnSecBg": "#352545", "btnSecText": "#e0b5ff", "btnGhostBg": "#281d35", "btnGhostText": "#f5f5fa", "kpBg": "#281d35", "kpText": "#f5f5fa", "kpBorder": "#6a527f", "kpOpBg": "#352545", "kpOpText": "#e0b5ff", "kpOpBorder": "#6a527f", "kpDelBg": "#381318", "kpDelText": "#ffb4c0", "kpDelBorder": "#75242f", "kpEqBg": "#e0b5ff", "kpEqText": "#101018", "kpEqBorder": "#6a527f"}, "glow_cyber": {"label": "Aurora Glass", "isLight": false, "isGlow": true, "accentRgb": "181, 255, 228", "accentBright": "#b5ffe4", "accentContrast": "#101018", "bodyBg": "#142a35", "mainBg": "#213640", "sectionBg": "#142a35", "cardBg": "#213640", "cardAlt": "#29464c", "inputBg": "#0d1b22", "text": "#f5f5fa", "muted": "#b4bbbe", "borderSoft": "rgba(181, 255, 228, 0.38)", "btnSecBg": "#29464c", "btnSecText": "#b5ffe4", "btnGhostBg": "#213640", "btnGhostText": "#f5f5fa", "kpBg": "#213640", "kpText": "#f5f5fa", "kpBorder": "#547f7b", "kpOpBg": "#29464c", "kpOpText": "#b5ffe4", "kpOpBorder": "#547f7b", "kpDelBg": "#381318", "kpDelText": "#ffb4c0", "kpDelBorder": "#75242f", "kpEqBg": "#b5ffe4", "kpEqText": "#101018", "kpEqBorder": "#547f7b"}, "glow_emerald": {"label": "Titanium Blue", "isLight": false, "isGlow": true, "accentRgb": "139, 201, 255", "accentBright": "#8bc9ff", "accentContrast": "#101018", "bodyBg": "#172331", "mainBg": "#242f3c", "sectionBg": "#172331", "cardBg": "#242f3c", "cardAlt": "#26394c", "inputBg": "#0f1720", "text": "#f5f5fa", "muted": "#b5b9bd", "borderSoft": "rgba(139, 201, 255, 0.38)", "btnSecBg": "#26394c", "btnSecText": "#8bc9ff", "btnGhostBg": "#242f3c", "btnGhostText": "#f5f5fa", "kpBg": "#242f3c", "kpText": "#f5f5fa", "kpBorder": "#456583", "kpOpBg": "#26394c", "kpOpText": "#8bc9ff", "kpOpBorder": "#456583", "kpDelBg": "#381318", "kpDelText": "#ffb4c0", "kpDelBorder": "#75242f", "kpEqBg": "#8bc9ff", "kpEqText": "#101018", "kpEqBorder": "#456583"}, "glow_sakura": {"label": "Sakura Night", "isLight": false, "isGlow": true, "accentRgb": "255, 192, 221", "accentBright": "#ffc0dd", "accentContrast": "#101018", "bodyBg": "#241324", "mainBg": "#302030", "sectionBg": "#241324", "cardBg": "#302030", "cardAlt": "#40293c", "inputBg": "#170c17", "text": "#f5f5fa", "muted": "#b9b3b9", "borderSoft": "rgba(255, 192, 221, 0.38)", "btnSecBg": "#40293c", "btnSecText": "#ffc0dd", "btnGhostBg": "#302030", "btnGhostText": "#f5f5fa", "kpBg": "#302030", "kpText": "#f5f5fa", "kpBorder": "#7c586e", "kpOpBg": "#40293c", "kpOpText": "#ffc0dd", "kpOpBorder": "#7c586e", "kpDelBg": "#381318", "kpDelText": "#ffb4c0", "kpDelBorder": "#75242f", "kpEqBg": "#ffc0dd", "kpEqText": "#101018", "kpEqBorder": "#7c586e"}, "glow_solar": {"label": "Sunset Glow", "isLight": false, "isGlow": true, "accentRgb": "255, 179, 107", "accentBright": "#ffb36b", "accentContrast": "#101018", "bodyBg": "#2e1423", "mainBg": "#39212f", "sectionBg": "#2e1423", "cardBg": "#39212f", "cardAlt": "#49292c", "inputBg": "#1e0d17", "text": "#f5f5fa", "muted": "#bcb4b9", "borderSoft": "rgba(255, 179, 107, 0.38)", "btnSecBg": "#49292c", "btnSecText": "#ffb36b", "btnGhostBg": "#39212f", "btnGhostText": "#f5f5fa", "kpBg": "#39212f", "kpText": "#f5f5fa", "kpBorder": "#825440", "kpOpBg": "#49292c", "kpOpText": "#ffb36b", "kpOpBorder": "#825440", "kpDelBg": "#381318", "kpDelText": "#ffb4c0", "kpDelBorder": "#75242f", "kpEqBg": "#ffb36b", "kpEqText": "#101018", "kpEqBorder": "#825440"}, "glow_violet": {"label": "Purple Hologram", "isLight": false, "isGlow": true, "accentRgb": "232, 186, 255", "accentBright": "#e8baff", "accentContrast": "#101018", "bodyBg": "#21143c", "mainBg": "#2d2147", "sectionBg": "#21143c", "cardBg": "#2d2147", "cardAlt": "#3b2a55", "inputBg": "#150d27", "text": "#f5f5fa", "muted": "#b8b4c1", "borderSoft": "rgba(232, 186, 255, 0.38)", "btnSecBg": "#3b2a55", "btnSecText": "#e8baff", "btnGhostBg": "#2d2147", "btnGhostText": "#f5f5fa", "kpBg": "#2d2147", "kpText": "#f5f5fa", "kpBorder": "#71568a", "kpOpBg": "#3b2a55", "kpOpText": "#e8baff", "kpOpBorder": "#71568a", "kpDelBg": "#381318", "kpDelText": "#ffb4c0", "kpDelBorder": "#75242f", "kpEqBg": "#e8baff", "kpEqText": "#101018", "kpEqBorder": "#71568a"}, "glow_coral": {"label": "Coral Prism", "isLight": false, "isGlow": true, "accentRgb": "255, 150, 124", "accentBright": "#ff967c", "accentContrast": "#101018", "bodyBg": "#301512", "mainBg": "#3b221f", "sectionBg": "#301512", "cardBg": "#3b221f", "cardAlt": "#4b2620", "inputBg": "#1f0e0c", "text": "#f5f5fa", "muted": "#bdb4b3", "borderSoft": "rgba(255, 150, 124, 0.38)", "btnSecBg": "#4b2620", "btnSecText": "#ff967c", "btnGhostBg": "#3b221f", "btnGhostText": "#f5f5fa", "kpBg": "#3b221f", "kpText": "#f5f5fa", "kpBorder": "#83493c", "kpOpBg": "#4b2620", "kpOpText": "#ff967c", "kpOpBorder": "#83493c", "kpDelBg": "#381318", "kpDelText": "#ffb4c0", "kpDelBorder": "#75242f", "kpEqBg": "#ff967c", "kpEqText": "#101018", "kpEqBorder": "#83493c"}, "glow_ice": {"label": "Glacial Crystal", "isLight": false, "isGlow": true, "accentRgb": "185, 239, 255", "accentBright": "#b9efff", "accentContrast": "#101018", "bodyBg": "#081b28", "mainBg": "#162834", "sectionBg": "#081b28", "cardBg": "#162834", "cardAlt": "#1f3744", "inputBg": "#05121a", "text": "#f5f5fa", "muted": "#b0b6ba", "borderSoft": "rgba(185, 239, 255, 0.38)", "btnSecBg": "#1f3744", "btnSecText": "#b9efff", "btnGhostBg": "#162834", "btnGhostText": "#f5f5fa", "kpBg": "#162834", "kpText": "#f5f5fa", "kpBorder": "#4f707e", "kpOpBg": "#1f3744", "kpOpText": "#b9efff", "kpOpBorder": "#4f707e", "kpDelBg": "#381318", "kpDelText": "#ffb4c0", "kpDelBorder": "#75242f", "kpEqBg": "#b9efff", "kpEqText": "#101018", "kpEqBorder": "#4f707e"}, "glow_lime": {"label": "Cyber Neon", "isLight": false, "isGlow": true, "accentRgb": "180, 255, 69", "accentBright": "#b4ff45", "accentContrast": "#101018", "bodyBg": "#080e19", "mainBg": "#161b26", "sectionBg": "#080e19", "cardBg": "#161b26", "cardAlt": "#1e2d1f", "inputBg": "#050910", "text": "#f5f5fa", "muted": "#b0b2b5", "borderSoft": "rgba(180, 255, 69, 0.38)", "btnSecBg": "#1e2d1f", "btnSecText": "#b4ff45", "btnGhostBg": "#161b26", "btnGhostText": "#f5f5fa", "kpBg": "#161b26", "kpText": "#f5f5fa", "kpBorder": "#4d6e2b", "kpOpBg": "#1e2d1f", "kpOpText": "#b4ff45", "kpOpBorder": "#4d6e2b", "kpDelBg": "#381318", "kpDelText": "#ffb4c0", "kpDelBorder": "#75242f", "kpEqBg": "#b4ff45", "kpEqText": "#101018", "kpEqBorder": "#4d6e2b"}, "glow_crimson": {"label": "Blood Moon", "isLight": false, "isGlow": true, "accentRgb": "255, 150, 150", "accentBright": "#ff9696", "accentContrast": "#101018", "bodyBg": "#18090b", "mainBg": "#251718", "sectionBg": "#18090b", "cardBg": "#251718", "cardAlt": "#361b1d", "inputBg": "#100607", "text": "#f5f5fa", "muted": "#b5b0b1", "borderSoft": "rgba(255, 150, 150, 0.38)", "btnSecBg": "#361b1d", "btnSecText": "#ff9696", "btnGhostBg": "#251718", "btnGhostText": "#f5f5fa", "kpBg": "#251718", "kpText": "#f5f5fa", "kpBorder": "#744143", "kpOpBg": "#361b1d", "kpOpText": "#ff9696", "kpOpBorder": "#744143", "kpDelBg": "#381318", "kpDelText": "#ffb4c0", "kpDelBorder": "#75242f", "kpEqBg": "#ff9696", "kpEqText": "#101018", "kpEqBorder": "#744143"}, "glow_cobalt": {"label": "Electric Blue", "isLight": false, "isGlow": true, "accentRgb": "166, 206, 255", "accentBright": "#a6ceff", "accentContrast": "#101018", "bodyBg": "#050e25", "mainBg": "#131b31", "sectionBg": "#050e25", "cardBg": "#131b31", "cardAlt": "#1a2741", "inputBg": "#030918", "text": "#f5f5fa", "muted": "#afb2b9", "borderSoft": "rgba(166, 206, 255, 0.38)", "btnSecBg": "#1a2741", "btnSecText": "#a6ceff", "btnGhostBg": "#131b31", "btnGhostText": "#f5f5fa", "kpBg": "#131b31", "kpText": "#f5f5fa", "kpBorder": "#455b7c", "kpOpBg": "#1a2741", "kpOpText": "#a6ceff", "kpOpBorder": "#455b7c", "kpDelBg": "#381318", "kpDelText": "#ffb4c0", "kpDelBorder": "#75242f", "kpEqBg": "#a6ceff", "kpEqText": "#101018", "kpEqBorder": "#455b7c"}, "gallery_0": {"label": "Copper Noir", "isLight": false, "isGlow": false, "accentRgb": "255, 195, 155", "accentBright": "#ffc39b", "accentContrast": "#201510", "bodyBg": "#201510", "mainBg": "#342d38", "sectionBg": "#201510", "cardBg": "#342d38", "cardAlt": "#201510", "inputBg": "#201510", "text": "#f8f5f0", "muted": "#ffc39b", "borderSoft": "rgba(255, 195, 155, 0.38)", "btnSecBg": "#201510", "btnSecText": "#ffc39b", "btnGhostBg": "#342d38", "btnGhostText": "#f8f5f0", "kpBg": "#342d38", "kpText": "#f8f5f0", "kpBorder": "#ffc39b", "kpOpBg": "#201510", "kpOpText": "#ffc39b", "kpOpBorder": "#ffc39b", "kpDelBg": "#381318", "kpDelText": "#ffb4c0", "kpDelBorder": "#75242f", "kpEqBg": "#ffc39b", "kpEqText": "#201510", "kpEqBorder": "#ffc39b"}, "gallery_1": {"label": "Velvet Plum", "isLight": false, "isGlow": false, "accentRgb": "239, 183, 243", "accentBright": "#efb7f3", "accentContrast": "#28152d", "bodyBg": "#28152d", "mainBg": "#342d38", "sectionBg": "#28152d", "cardBg": "#342d38", "cardAlt": "#28152d", "inputBg": "#28152d", "text": "#f8f5f0", "muted": "#efb7f3", "borderSoft": "rgba(239, 183, 243, 0.38)", "btnSecBg": "#28152d", "btnSecText": "#efb7f3", "btnGhostBg": "#342d38", "btnGhostText": "#f8f5f0", "kpBg": "#342d38", "kpText": "#f8f5f0", "kpBorder": "#efb7f3", "kpOpBg": "#28152d", "kpOpText": "#efb7f3", "kpOpBorder": "#efb7f3", "kpDelBg": "#381318", "kpDelText": "#ffb4c0", "kpDelBorder": "#75242f", "kpEqBg": "#efb7f3", "kpEqText": "#28152d", "kpEqBorder": "#efb7f3"}, "gallery_2": {"label": "Ocean Ink", "isLight": false, "isGlow": false, "accentRgb": "146, 229, 223", "accentBright": "#92e5df", "accentContrast": "#102c35", "bodyBg": "#102c35", "mainBg": "#342d38", "sectionBg": "#102c35", "cardBg": "#342d38", "cardAlt": "#102c35", "inputBg": "#102c35", "text": "#f8f5f0", "muted": "#92e5df", "borderSoft": "rgba(146, 229, 223, 0.38)", "btnSecBg": "#102c35", "btnSecText": "#92e5df", "btnGhostBg": "#342d38", "btnGhostText": "#f8f5f0", "kpBg": "#342d38", "kpText": "#f8f5f0", "kpBorder": "#92e5df", "kpOpBg": "#102c35", "kpOpText": "#92e5df", "kpOpBorder": "#92e5df", "kpDelBg": "#381318", "kpDelText": "#ffb4c0", "kpDelBorder": "#75242f", "kpEqBg": "#92e5df", "kpEqText": "#102c35", "kpEqBorder": "#92e5df"}, "gallery_3": {"label": "Obsidian Ruby", "isLight": false, "isGlow": false, "accentRgb": "255, 155, 169", "accentBright": "#ff9ba9", "accentContrast": "#290e18", "bodyBg": "#290e18", "mainBg": "#342d38", "sectionBg": "#290e18", "cardBg": "#342d38", "cardAlt": "#290e18", "inputBg": "#290e18", "text": "#f8f5f0", "muted": "#ff9ba9", "borderSoft": "rgba(255, 155, 169, 0.38)", "btnSecBg": "#290e18", "btnSecText": "#ff9ba9", "btnGhostBg": "#342d38", "btnGhostText": "#f8f5f0", "kpBg": "#342d38", "kpText": "#f8f5f0", "kpBorder": "#ff9ba9", "kpOpBg": "#290e18", "kpOpText": "#ff9ba9", "kpOpBorder": "#ff9ba9", "kpDelBg": "#381318", "kpDelText": "#ffb4c0", "kpDelBorder": "#75242f", "kpEqBg": "#ff9ba9", "kpEqText": "#290e18", "kpEqBorder": "#ff9ba9"}, "gallery_4": {"label": "Forest Crown", "isLight": false, "isGlow": false, "accentRgb": "208, 230, 163", "accentBright": "#d0e6a3", "accentContrast": "#142b1c", "bodyBg": "#142b1c", "mainBg": "#342d38", "sectionBg": "#142b1c", "cardBg": "#342d38", "cardAlt": "#142b1c", "inputBg": "#142b1c", "text": "#f8f5f0", "muted": "#d0e6a3", "borderSoft": "rgba(208, 230, 163, 0.38)", "btnSecBg": "#142b1c", "btnSecText": "#d0e6a3", "btnGhostBg": "#342d38", "btnGhostText": "#f8f5f0", "kpBg": "#342d38", "kpText": "#f8f5f0", "kpBorder": "#d0e6a3", "kpOpBg": "#142b1c", "kpOpText": "#d0e6a3", "kpOpBorder": "#d0e6a3", "kpDelBg": "#381318", "kpDelText": "#ffb4c0", "kpDelBorder": "#75242f", "kpEqBg": "#d0e6a3", "kpEqText": "#142b1c", "kpEqBorder": "#d0e6a3"}, "gallery_5": {"label": "Bronze Espresso", "isLight": false, "isGlow": false, "accentRgb": "233, 196, 158", "accentBright": "#e9c49e", "accentContrast": "#30231c", "bodyBg": "#30231c", "mainBg": "#342d38", "sectionBg": "#30231c", "cardBg": "#342d38", "cardAlt": "#30231c", "inputBg": "#30231c", "text": "#f8f5f0", "muted": "#e9c49e", "borderSoft": "rgba(233, 196, 158, 0.38)", "btnSecBg": "#30231c", "btnSecText": "#e9c49e", "btnGhostBg": "#342d38", "btnGhostText": "#f8f5f0", "kpBg": "#342d38", "kpText": "#f8f5f0", "kpBorder": "#e9c49e", "kpOpBg": "#30231c", "kpOpText": "#e9c49e", "kpOpBorder": "#e9c49e", "kpDelBg": "#381318", "kpDelText": "#ffb4c0", "kpDelBorder": "#75242f", "kpEqBg": "#e9c49e", "kpEqText": "#30231c", "kpEqBorder": "#e9c49e"}, "gallery_6": {"label": "Indigo Aurora", "isLight": false, "isGlow": false, "accentRgb": "196, 186, 255", "accentBright": "#c4baff", "accentContrast": "#202044", "bodyBg": "#202044", "mainBg": "#342d38", "sectionBg": "#202044", "cardBg": "#342d38", "cardAlt": "#202044", "inputBg": "#202044", "text": "#f8f5f0", "muted": "#c4baff", "borderSoft": "rgba(196, 186, 255, 0.38)", "btnSecBg": "#202044", "btnSecText": "#c4baff", "btnGhostBg": "#342d38", "btnGhostText": "#f8f5f0", "kpBg": "#342d38", "kpText": "#f8f5f0", "kpBorder": "#c4baff", "kpOpBg": "#202044", "kpOpText": "#c4baff", "kpOpBorder": "#c4baff", "kpDelBg": "#381318", "kpDelText": "#ffb4c0", "kpDelBorder": "#75242f", "kpEqBg": "#c4baff", "kpEqText": "#202044", "kpEqBorder": "#c4baff"}, "gallery_7": {"label": "Graphite Mint", "isLight": false, "isGlow": false, "accentRgb": "158, 240, 203", "accentBright": "#9ef0cb", "accentContrast": "#202b29", "bodyBg": "#202b29", "mainBg": "#342d38", "sectionBg": "#202b29", "cardBg": "#342d38", "cardAlt": "#202b29", "inputBg": "#202b29", "text": "#f8f5f0", "muted": "#9ef0cb", "borderSoft": "rgba(158, 240, 203, 0.38)", "btnSecBg": "#202b29", "btnSecText": "#9ef0cb", "btnGhostBg": "#342d38", "btnGhostText": "#f8f5f0", "kpBg": "#342d38", "kpText": "#f8f5f0", "kpBorder": "#9ef0cb", "kpOpBg": "#202b29", "kpOpText": "#9ef0cb", "kpOpBorder": "#9ef0cb", "kpDelBg": "#381318", "kpDelText": "#ffb4c0", "kpDelBorder": "#75242f", "kpEqBg": "#9ef0cb", "kpEqText": "#202b29", "kpEqBorder": "#9ef0cb"}, "gallery_8": {"label": "Pearl Linen", "isLight": true, "isGlow": false, "accentRgb": "128, 100, 71", "accentBright": "#806447", "accentContrast": "#f9f5ec", "bodyBg": "#f9f5ec", "mainBg": "#ffffff", "sectionBg": "#f9f5ec", "cardBg": "#ffffff", "cardAlt": "#f9f5ec", "inputBg": "#f9f5ec", "text": "#252a32", "muted": "#806447", "borderSoft": "rgba(128, 100, 71, 0.38)", "btnSecBg": "#f9f5ec", "btnSecText": "#806447", "btnGhostBg": "#ffffff", "btnGhostText": "#252a32", "kpBg": "#ffffff", "kpText": "#252a32", "kpBorder": "#806447", "kpOpBg": "#f9f5ec", "kpOpText": "#806447", "kpOpBorder": "#806447", "kpDelBg": "#fee2e2", "kpDelText": "#991b1b", "kpDelBorder": "#fca5a5", "kpEqBg": "#806447", "kpEqText": "#f9f5ec", "kpEqBorder": "#806447"}, "gallery_9": {"label": "Apricot Silk", "isLight": true, "isGlow": false, "accentRgb": "156, 80, 41", "accentBright": "#9c5029", "accentContrast": "#fff0df", "bodyBg": "#fff0df", "mainBg": "#ffffff", "sectionBg": "#fff0df", "cardBg": "#ffffff", "cardAlt": "#fff0df", "inputBg": "#fff0df", "text": "#252a32", "muted": "#9c5029", "borderSoft": "rgba(156, 80, 41, 0.38)", "btnSecBg": "#fff0df", "btnSecText": "#9c5029", "btnGhostBg": "#ffffff", "btnGhostText": "#252a32", "kpBg": "#ffffff", "kpText": "#252a32", "kpBorder": "#9c5029", "kpOpBg": "#fff0df", "kpOpText": "#9c5029", "kpOpBorder": "#9c5029", "kpDelBg": "#fee2e2", "kpDelText": "#991b1b", "kpDelBorder": "#fca5a5", "kpEqBg": "#9c5029", "kpEqText": "#fff0df", "kpEqBorder": "#9c5029"}, "gallery_10": {"label": "Sakura Milk", "isLight": true, "isGlow": false, "accentRgb": "155, 66, 104", "accentBright": "#9b4268", "accentContrast": "#fff1f5", "bodyBg": "#fff1f5", "mainBg": "#ffffff", "sectionBg": "#fff1f5", "cardBg": "#ffffff", "cardAlt": "#fff1f5", "inputBg": "#fff1f5", "text": "#252a32", "muted": "#9b4268", "borderSoft": "rgba(155, 66, 104, 0.38)", "btnSecBg": "#fff1f5", "btnSecText": "#9b4268", "btnGhostBg": "#ffffff", "btnGhostText": "#252a32", "kpBg": "#ffffff", "kpText": "#252a32", "kpBorder": "#9b4268", "kpOpBg": "#fff1f5", "kpOpText": "#9b4268", "kpOpBorder": "#9b4268", "kpDelBg": "#fee2e2", "kpDelText": "#991b1b", "kpDelBorder": "#fca5a5", "kpEqBg": "#9b4268", "kpEqText": "#fff1f5", "kpEqBorder": "#9b4268"}, "gallery_11": {"label": "Blue Porcelain", "isLight": true, "isGlow": false, "accentRgb": "52, 91, 146", "accentBright": "#345b92", "accentContrast": "#eef5ff", "bodyBg": "#eef5ff", "mainBg": "#ffffff", "sectionBg": "#eef5ff", "cardBg": "#ffffff", "cardAlt": "#eef5ff", "inputBg": "#eef5ff", "text": "#252a32", "muted": "#345b92", "borderSoft": "rgba(52, 91, 146, 0.38)", "btnSecBg": "#eef5ff", "btnSecText": "#345b92", "btnGhostBg": "#ffffff", "btnGhostText": "#252a32", "kpBg": "#ffffff", "kpText": "#252a32", "kpBorder": "#345b92", "kpOpBg": "#eef5ff", "kpOpText": "#345b92", "kpOpBorder": "#345b92", "kpDelBg": "#fee2e2", "kpDelText": "#991b1b", "kpDelBorder": "#fca5a5", "kpEqBg": "#345b92", "kpEqText": "#eef5ff", "kpEqBorder": "#345b92"}, "gallery_12": {"label": "Sage Cotton", "isLight": true, "isGlow": false, "accentRgb": "65, 107, 72", "accentBright": "#416b48", "accentContrast": "#edf4e9", "bodyBg": "#edf4e9", "mainBg": "#ffffff", "sectionBg": "#edf4e9", "cardBg": "#ffffff", "cardAlt": "#edf4e9", "inputBg": "#edf4e9", "text": "#252a32", "muted": "#416b48", "borderSoft": "rgba(65, 107, 72, 0.38)", "btnSecBg": "#edf4e9", "btnSecText": "#416b48", "btnGhostBg": "#ffffff", "btnGhostText": "#252a32", "kpBg": "#ffffff", "kpText": "#252a32", "kpBorder": "#416b48", "kpOpBg": "#edf4e9", "kpOpText": "#416b48", "kpOpBorder": "#416b48", "kpDelBg": "#fee2e2", "kpDelText": "#991b1b", "kpDelBorder": "#fca5a5", "kpEqBg": "#416b48", "kpEqText": "#edf4e9", "kpEqBorder": "#416b48"}, "gallery_13": {"label": "Lilac Pearl", "isLight": true, "isGlow": false, "accentRgb": "115, 82, 156", "accentBright": "#73529c", "accentContrast": "#f5efff", "bodyBg": "#f5efff", "mainBg": "#ffffff", "sectionBg": "#f5efff", "cardBg": "#ffffff", "cardAlt": "#f5efff", "inputBg": "#f5efff", "text": "#252a32", "muted": "#73529c", "borderSoft": "rgba(115, 82, 156, 0.38)", "btnSecBg": "#f5efff", "btnSecText": "#73529c", "btnGhostBg": "#ffffff", "btnGhostText": "#252a32", "kpBg": "#ffffff", "kpText": "#252a32", "kpBorder": "#73529c", "kpOpBg": "#f5efff", "kpOpText": "#73529c", "kpOpBorder": "#73529c", "kpDelBg": "#fee2e2", "kpDelText": "#991b1b", "kpDelBorder": "#fca5a5", "kpEqBg": "#73529c", "kpEqText": "#f5efff", "kpEqBorder": "#73529c"}, "gallery_14": {"label": "Vanilla Honey", "isLight": true, "isGlow": false, "accentRgb": "135, 98, 26", "accentBright": "#87621a", "accentContrast": "#fff7d9", "bodyBg": "#fff7d9", "mainBg": "#ffffff", "sectionBg": "#fff7d9", "cardBg": "#ffffff", "cardAlt": "#fff7d9", "inputBg": "#fff7d9", "text": "#252a32", "muted": "#87621a", "borderSoft": "rgba(135, 98, 26, 0.38)", "btnSecBg": "#fff7d9", "btnSecText": "#87621a", "btnGhostBg": "#ffffff", "btnGhostText": "#252a32", "kpBg": "#ffffff", "kpText": "#252a32", "kpBorder": "#87621a", "kpOpBg": "#fff7d9", "kpOpText": "#87621a", "kpOpBorder": "#87621a", "kpDelBg": "#fee2e2", "kpDelText": "#991b1b", "kpDelBorder": "#fca5a5", "kpEqBg": "#87621a", "kpEqText": "#fff7d9", "kpEqBorder": "#87621a"}, "gallery_15": {"label": "Coral Mist", "isLight": true, "isGlow": false, "accentRgb": "163, 74, 60", "accentBright": "#a34a3c", "accentContrast": "#fff0ec", "bodyBg": "#fff0ec", "mainBg": "#ffffff", "sectionBg": "#fff0ec", "cardBg": "#ffffff", "cardAlt": "#fff0ec", "inputBg": "#fff0ec", "text": "#252a32", "muted": "#a34a3c", "borderSoft": "rgba(163, 74, 60, 0.38)", "btnSecBg": "#fff0ec", "btnSecText": "#a34a3c", "btnGhostBg": "#ffffff", "btnGhostText": "#252a32", "kpBg": "#ffffff", "kpText": "#252a32", "kpBorder": "#a34a3c", "kpOpBg": "#fff0ec", "kpOpText": "#a34a3c", "kpOpBorder": "#a34a3c", "kpDelBg": "#fee2e2", "kpDelText": "#991b1b", "kpDelBorder": "#fca5a5", "kpEqBg": "#a34a3c", "kpEqText": "#fff0ec", "kpEqBorder": "#a34a3c"}, "gallery_16": {"label": "Arctic Teal", "isLight": true, "isGlow": false, "accentRgb": "23, 107, 112", "accentBright": "#176b70", "accentContrast": "#e8faf9", "bodyBg": "#e8faf9", "mainBg": "#ffffff", "sectionBg": "#e8faf9", "cardBg": "#ffffff", "cardAlt": "#e8faf9", "inputBg": "#e8faf9", "text": "#252a32", "muted": "#176b70", "borderSoft": "rgba(23, 107, 112, 0.38)", "btnSecBg": "#e8faf9", "btnSecText": "#176b70", "btnGhostBg": "#ffffff", "btnGhostText": "#252a32", "kpBg": "#ffffff", "kpText": "#252a32", "kpBorder": "#176b70", "kpOpBg": "#e8faf9", "kpOpText": "#176b70", "kpOpBorder": "#176b70", "kpDelBg": "#fee2e2", "kpDelText": "#991b1b", "kpDelBorder": "#fca5a5", "kpEqBg": "#176b70", "kpEqText": "#e8faf9", "kpEqBorder": "#176b70"}, "gallery_17": {"label": "Mocha Cream", "isLight": true, "isGlow": false, "accentRgb": "120, 82, 60", "accentBright": "#78523c", "accentContrast": "#f4e7db", "bodyBg": "#f4e7db", "mainBg": "#ffffff", "sectionBg": "#f4e7db", "cardBg": "#ffffff", "cardAlt": "#f4e7db", "inputBg": "#f4e7db", "text": "#252a32", "muted": "#78523c", "borderSoft": "rgba(120, 82, 60, 0.38)", "btnSecBg": "#f4e7db", "btnSecText": "#78523c", "btnGhostBg": "#ffffff", "btnGhostText": "#252a32", "kpBg": "#ffffff", "kpText": "#252a32", "kpBorder": "#78523c", "kpOpBg": "#f4e7db", "kpOpText": "#78523c", "kpOpBorder": "#78523c", "kpDelBg": "#fee2e2", "kpDelText": "#991b1b", "kpDelBorder": "#fca5a5", "kpEqBg": "#78523c", "kpEqText": "#f4e7db", "kpEqBorder": "#78523c"}, "gallery_18": {"label": "Slate Paper", "isLight": true, "isGlow": false, "accentRgb": "70, 87, 111", "accentBright": "#46576f", "accentContrast": "#eef1f5", "bodyBg": "#eef1f5", "mainBg": "#ffffff", "sectionBg": "#eef1f5", "cardBg": "#ffffff", "cardAlt": "#eef1f5", "inputBg": "#eef1f5", "text": "#252a32", "muted": "#46576f", "borderSoft": "rgba(70, 87, 111, 0.38)", "btnSecBg": "#eef1f5", "btnSecText": "#46576f", "btnGhostBg": "#ffffff", "btnGhostText": "#252a32", "kpBg": "#ffffff", "kpText": "#252a32", "kpBorder": "#46576f", "kpOpBg": "#eef1f5", "kpOpText": "#46576f", "kpOpBorder": "#46576f", "kpDelBg": "#fee2e2", "kpDelText": "#991b1b", "kpDelBorder": "#fca5a5", "kpEqBg": "#46576f", "kpEqText": "#eef1f5", "kpEqBorder": "#46576f"}, "gallery_19": {"label": "Pistachio Pearl", "isLight": true, "isGlow": false, "accentRgb": "82, 107, 36", "accentBright": "#526b24", "accentContrast": "#f3f8df", "bodyBg": "#f3f8df", "mainBg": "#ffffff", "sectionBg": "#f3f8df", "cardBg": "#ffffff", "cardAlt": "#f3f8df", "inputBg": "#f3f8df", "text": "#252a32", "muted": "#526b24", "borderSoft": "rgba(82, 107, 36, 0.38)", "btnSecBg": "#f3f8df", "btnSecText": "#526b24", "btnGhostBg": "#ffffff", "btnGhostText": "#252a32", "kpBg": "#ffffff", "kpText": "#252a32", "kpBorder": "#526b24", "kpOpBg": "#f3f8df", "kpOpText": "#526b24", "kpOpBorder": "#526b24", "kpDelBg": "#fee2e2", "kpDelText": "#991b1b", "kpDelBorder": "#fca5a5", "kpEqBg": "#526b24", "kpEqText": "#f3f8df", "kpEqBorder": "#526b24"}};
 
 function applyAppTheme(key,silent=true,persist=true){
   const validKey=APP_THEMES[key]?key:'soft_cream';
@@ -3181,578 +2130,7 @@ const STAMP_OPTIONS={
 };
 const STAMP_ORDER=['paid','confirmed','vip','thankyou','none'];
 
-const NOTA_PRESETS={
-  "cream_soft": {
-    "label": "Luxury Champagne",
-    "rgb": [
-      148,
-      112,
-      68
-    ],
-    "bright": [
-      148,
-      112,
-      68
-    ],
-    "bg": "#f9f1e3",
-    "surface": "#fdfaf5",
-    "text": "#20232b",
-    "muted": "#a2825a",
-    "isDark": false,
-    "decor": ""
-  },
-  "nota_celadon": {
-    "label": "Cherry Blossom",
-    "rgb": [
-      165,
-      61,
-      101
-    ],
-    "bright": [
-      165,
-      61,
-      101
-    ],
-    "bg": "#fff0f4",
-    "surface": "#fffafb",
-    "text": "#20232b",
-    "muted": "#b25679",
-    "isDark": false,
-    "decor": ""
-  },
-  "nota_matcha": {
-    "label": "Ice Diamond",
-    "rgb": [
-      35,
-      87,
-      119
-    ],
-    "bright": [
-      35,
-      87,
-      119
-    ],
-    "bg": "#edfaff",
-    "surface": "#f9fdff",
-    "text": "#20232b",
-    "muted": "#3f6e8a",
-    "isDark": false,
-    "decor": ""
-  },
-  "nota_strawberry": {
-    "label": "Matcha Latte",
-    "rgb": [
-      73,
-      99,
-      59
-    ],
-    "bright": [
-      73,
-      99,
-      59
-    ],
-    "bg": "#f4f2df",
-    "surface": "#fbfaf4",
-    "text": "#20232b",
-    "muted": "#617752",
-    "isDark": false,
-    "decor": ""
-  },
-  "nota_apricot": {
-    "label": "Lavender Dream",
-    "rgb": [
-      121,
-      81,
-      174
-    ],
-    "bright": [
-      121,
-      81,
-      174
-    ],
-    "bg": "#f4efff",
-    "surface": "#fbf9ff",
-    "text": "#20232b",
-    "muted": "#8a67b9",
-    "isDark": false,
-    "decor": ""
-  },
-  "nota_wisteria": {
-    "label": "Peach Cream",
-    "rgb": [
-      184,
-      91,
-      56
-    ],
-    "bright": [
-      184,
-      91,
-      56
-    ],
-    "bg": "#fff1e6",
-    "surface": "#fffaf6",
-    "text": "#20232b",
-    "muted": "#c27050",
-    "isDark": false,
-    "decor": ""
-  },
-  "nota_lemon": {
-    "label": "Vanilla Gold",
-    "rgb": [
-      152,
-      112,
-      34
-    ],
-    "bright": [
-      152,
-      112,
-      34
-    ],
-    "bg": "#fffbea",
-    "surface": "#fffef8",
-    "text": "#20232b",
-    "muted": "#a6833e",
-    "isDark": false,
-    "decor": ""
-  },
-  "nota_eucalyptus": {
-    "label": "Mint Frost",
-    "rgb": [
-      35,
-      123,
-      105
-    ],
-    "bright": [
-      35,
-      123,
-      105
-    ],
-    "bg": "#e8fff6",
-    "surface": "#f7fffc",
-    "text": "#20232b",
-    "muted": "#3f8d7d",
-    "isDark": false,
-    "decor": ""
-  },
-  "nota_rosewater": {
-    "label": "Rose Quartz",
-    "rgb": [
-      153,
-      77,
-      97
-    ],
-    "bright": [
-      153,
-      77,
-      97
-    ],
-    "bg": "#fbe9e9",
-    "surface": "#fef7f7",
-    "text": "#20232b",
-    "muted": "#a76374",
-    "isDark": false,
-    "decor": ""
-  },
-  "nota_cloudblue": {
-    "label": "Monochrome White",
-    "rgb": [
-      52,
-      59,
-      73
-    ],
-    "bright": [
-      52,
-      59,
-      73
-    ],
-    "bg": "#ffffff",
-    "surface": "#ffffff",
-    "text": "#20232b",
-    "muted": "#505662",
-    "isDark": false,
-    "decor": ""
-  },
-  "gold_dark": {
-    "label": "Imperial Gold",
-    "rgb": [
-      232,
-      204,
-      131
-    ],
-    "bright": [
-      232,
-      204,
-      131
-    ],
-    "bg": "#161009",
-    "surface": "#231d17",
-    "text": "#f5f5fa",
-    "muted": "#b4b3b0",
-    "isDark": true,
-    "decor": ""
-  },
-  "mint_dark": {
-    "label": "Royal Emerald",
-    "rgb": [
-      113,
-      225,
-      173
-    ],
-    "bright": [
-      113,
-      225,
-      173
-    ],
-    "bg": "#071c17",
-    "surface": "#152824",
-    "text": "#f5f5fa",
-    "muted": "#b0b6b5",
-    "isDark": true,
-    "decor": ""
-  },
-  "sky_dark": {
-    "label": "Royal Sapphire",
-    "rgb": [
-      145,
-      184,
-      255
-    ],
-    "bright": [
-      145,
-      184,
-      255
-    ],
-    "bg": "#09132e",
-    "surface": "#172039",
-    "text": "#f5f5fa",
-    "muted": "#b0b3bc",
-    "isDark": true,
-    "decor": ""
-  },
-  "nota_mulberry": {
-    "label": "Rose Gold",
-    "rgb": [
-      255,
-      208,
-      189
-    ],
-    "bright": [
-      255,
-      208,
-      189
-    ],
-    "bg": "#29191c",
-    "surface": "#352628",
-    "text": "#f5f5fa",
-    "muted": "#bbb5b6",
-    "isDark": true,
-    "decor": ""
-  },
-  "nota_cacao": {
-    "label": "Espresso Luxury",
-    "rgb": [
-      233,
-      196,
-      161
-    ],
-    "bright": [
-      233,
-      196,
-      161
-    ],
-    "bg": "#211510",
-    "surface": "#2d221d",
-    "text": "#f5f5fa",
-    "muted": "#b8b4b3",
-    "isDark": true,
-    "decor": ""
-  },
-  "nota_slate": {
-    "label": "Black Diamond",
-    "rgb": [
-      220,
-      229,
-      239
-    ],
-    "bright": [
-      220,
-      229,
-      239
-    ],
-    "bg": "#080808",
-    "surface": "#161616",
-    "text": "#f5f5fa",
-    "muted": "#b0b0b0",
-    "isDark": true,
-    "decor": ""
-  },
-  "nota_olive": {
-    "label": "Mystic Forest",
-    "rgb": [
-      197,
-      221,
-      165
-    ],
-    "bright": [
-      197,
-      221,
-      165
-    ],
-    "bg": "#111f16",
-    "surface": "#1e2b23",
-    "text": "#f5f5fa",
-    "muted": "#b3b7b4",
-    "isDark": true,
-    "decor": ""
-  },
-  "nota_bordeaux": {
-    "label": "Ruby Luxury",
-    "rgb": [
-      255,
-      159,
-      174
-    ],
-    "bright": [
-      255,
-      159,
-      174
-    ],
-    "bg": "#23090d",
-    "surface": "#2f171a",
-    "text": "#f5f5fa",
-    "muted": "#b9b0b2",
-    "isDark": true,
-    "decor": ""
-  },
-  "nota_petrol": {
-    "label": "Ocean Crystal",
-    "rgb": [
-      142,
-      234,
-      255
-    ],
-    "bright": [
-      142,
-      234,
-      255
-    ],
-    "bg": "#061c30",
-    "surface": "#14283b",
-    "text": "#f5f5fa",
-    "muted": "#afb6bd",
-    "isDark": true,
-    "decor": ""
-  },
-  "nota_plum": {
-    "label": "Dark Amethyst",
-    "rgb": [
-      224,
-      181,
-      255
-    ],
-    "bright": [
-      224,
-      181,
-      255
-    ],
-    "bg": "#1c1029",
-    "surface": "#281d35",
-    "text": "#f5f5fa",
-    "muted": "#b6b3bb",
-    "isDark": true,
-    "decor": ""
-  },
-  "toystory": {
-    "label": "Aurora Glass",
-    "rgb": [
-      181,
-      255,
-      228
-    ],
-    "bright": [
-      181,
-      255,
-      228
-    ],
-    "bg": "#142a35",
-    "surface": "#213640",
-    "text": "#f5f5fa",
-    "muted": "#b4bbbe",
-    "isDark": true,
-    "decor": ""
-  },
-  "powerpuff": {
-    "label": "Titanium Blue",
-    "rgb": [
-      139,
-      201,
-      255
-    ],
-    "bright": [
-      139,
-      201,
-      255
-    ],
-    "bg": "#172331",
-    "surface": "#242f3c",
-    "text": "#f5f5fa",
-    "muted": "#b5b9bd",
-    "isDark": true,
-    "decor": ""
-  },
-  "doraemon": {
-    "label": "Sakura Night",
-    "rgb": [
-      255,
-      192,
-      221
-    ],
-    "bright": [
-      255,
-      192,
-      221
-    ],
-    "bg": "#241324",
-    "surface": "#302030",
-    "text": "#f5f5fa",
-    "muted": "#b9b3b9",
-    "isDark": true,
-    "decor": ""
-  },
-  "nota_catcafe": {
-    "label": "Sunset Glow",
-    "rgb": [
-      255,
-      179,
-      107
-    ],
-    "bright": [
-      255,
-      179,
-      107
-    ],
-    "bg": "#2e1423",
-    "surface": "#39212f",
-    "text": "#f5f5fa",
-    "muted": "#bcb4b9",
-    "isDark": true,
-    "decor": ""
-  },
-  "nota_cinema": {
-    "label": "Purple Hologram",
-    "rgb": [
-      232,
-      186,
-      255
-    ],
-    "bright": [
-      232,
-      186,
-      255
-    ],
-    "bg": "#21143c",
-    "surface": "#2d2147",
-    "text": "#f5f5fa",
-    "muted": "#b8b4c1",
-    "isDark": true,
-    "decor": ""
-  },
-  "nota_rpg": {
-    "label": "Coral Prism",
-    "rgb": [
-      255,
-      150,
-      124
-    ],
-    "bright": [
-      255,
-      150,
-      124
-    ],
-    "bg": "#301512",
-    "surface": "#3b221f",
-    "text": "#f5f5fa",
-    "muted": "#bdb4b3",
-    "isDark": true,
-    "decor": ""
-  },
-  "nota_thermal": {
-    "label": "Glacial Crystal",
-    "rgb": [
-      185,
-      239,
-      255
-    ],
-    "bright": [
-      185,
-      239,
-      255
-    ],
-    "bg": "#081b28",
-    "surface": "#162834",
-    "text": "#f5f5fa",
-    "muted": "#b0b6ba",
-    "isDark": true,
-    "decor": ""
-  },
-  "nota_sakura": {
-    "label": "Cyber Neon",
-    "rgb": [
-      180,
-      255,
-      69
-    ],
-    "bright": [
-      180,
-      255,
-      69
-    ],
-    "bg": "#080e19",
-    "surface": "#161b26",
-    "text": "#f5f5fa",
-    "muted": "#b0b2b5",
-    "isDark": true,
-    "decor": ""
-  },
-  "nota_zen": {
-    "label": "Blood Moon",
-    "rgb": [
-      255,
-      150,
-      150
-    ],
-    "bright": [
-      255,
-      150,
-      150
-    ],
-    "bg": "#18090b",
-    "surface": "#251718",
-    "text": "#f5f5fa",
-    "muted": "#b5b0b1",
-    "isDark": true,
-    "decor": ""
-  },
-  "nota_aurora": {
-    "label": "Electric Blue",
-    "rgb": [
-      166,
-      206,
-      255
-    ],
-    "bright": [
-      166,
-      206,
-      255
-    ],
-    "bg": "#050e25",
-    "surface": "#131b31",
-    "text": "#f5f5fa",
-    "muted": "#afb2b9",
-    "isDark": true,
-    "decor": ""
-  }
-};
+const NOTA_PRESETS={"cream_soft": {"label": "Luxury Champagne", "rgb": [148, 112, 68], "bright": [148, 112, 68], "bg": "#f9f1e3", "surface": "#fdfaf5", "text": "#20232b", "muted": "#a2825a", "isDark": false, "decor": ""}, "nota_celadon": {"label": "Cherry Blossom", "rgb": [165, 61, 101], "bright": [165, 61, 101], "bg": "#fff0f4", "surface": "#fffafb", "text": "#20232b", "muted": "#b25679", "isDark": false, "decor": ""}, "nota_matcha": {"label": "Ice Diamond", "rgb": [35, 87, 119], "bright": [35, 87, 119], "bg": "#edfaff", "surface": "#f9fdff", "text": "#20232b", "muted": "#3f6e8a", "isDark": false, "decor": ""}, "nota_strawberry": {"label": "Matcha Latte", "rgb": [73, 99, 59], "bright": [73, 99, 59], "bg": "#f4f2df", "surface": "#fbfaf4", "text": "#20232b", "muted": "#617752", "isDark": false, "decor": ""}, "nota_apricot": {"label": "Lavender Dream", "rgb": [121, 81, 174], "bright": [121, 81, 174], "bg": "#f4efff", "surface": "#fbf9ff", "text": "#20232b", "muted": "#8a67b9", "isDark": false, "decor": ""}, "nota_wisteria": {"label": "Peach Cream", "rgb": [184, 91, 56], "bright": [184, 91, 56], "bg": "#fff1e6", "surface": "#fffaf6", "text": "#20232b", "muted": "#c27050", "isDark": false, "decor": ""}, "nota_lemon": {"label": "Vanilla Gold", "rgb": [152, 112, 34], "bright": [152, 112, 34], "bg": "#fffbea", "surface": "#fffef8", "text": "#20232b", "muted": "#a6833e", "isDark": false, "decor": ""}, "nota_eucalyptus": {"label": "Mint Frost", "rgb": [35, 123, 105], "bright": [35, 123, 105], "bg": "#e8fff6", "surface": "#f7fffc", "text": "#20232b", "muted": "#3f8d7d", "isDark": false, "decor": ""}, "nota_rosewater": {"label": "Rose Quartz", "rgb": [153, 77, 97], "bright": [153, 77, 97], "bg": "#fbe9e9", "surface": "#fef7f7", "text": "#20232b", "muted": "#a76374", "isDark": false, "decor": ""}, "nota_cloudblue": {"label": "Monochrome White", "rgb": [52, 59, 73], "bright": [52, 59, 73], "bg": "#ffffff", "surface": "#ffffff", "text": "#20232b", "muted": "#505662", "isDark": false, "decor": ""}, "gold_dark": {"label": "Imperial Gold", "rgb": [232, 204, 131], "bright": [232, 204, 131], "bg": "#161009", "surface": "#231d17", "text": "#f5f5fa", "muted": "#b4b3b0", "isDark": true, "decor": ""}, "mint_dark": {"label": "Royal Emerald", "rgb": [113, 225, 173], "bright": [113, 225, 173], "bg": "#071c17", "surface": "#152824", "text": "#f5f5fa", "muted": "#b0b6b5", "isDark": true, "decor": ""}, "sky_dark": {"label": "Royal Sapphire", "rgb": [145, 184, 255], "bright": [145, 184, 255], "bg": "#09132e", "surface": "#172039", "text": "#f5f5fa", "muted": "#b0b3bc", "isDark": true, "decor": ""}, "nota_mulberry": {"label": "Rose Gold", "rgb": [255, 208, 189], "bright": [255, 208, 189], "bg": "#29191c", "surface": "#352628", "text": "#f5f5fa", "muted": "#bbb5b6", "isDark": true, "decor": ""}, "nota_cacao": {"label": "Espresso Luxury", "rgb": [233, 196, 161], "bright": [233, 196, 161], "bg": "#211510", "surface": "#2d221d", "text": "#f5f5fa", "muted": "#b8b4b3", "isDark": true, "decor": ""}, "nota_slate": {"label": "Black Diamond", "rgb": [220, 229, 239], "bright": [220, 229, 239], "bg": "#080808", "surface": "#161616", "text": "#f5f5fa", "muted": "#b0b0b0", "isDark": true, "decor": ""}, "nota_olive": {"label": "Mystic Forest", "rgb": [197, 221, 165], "bright": [197, 221, 165], "bg": "#111f16", "surface": "#1e2b23", "text": "#f5f5fa", "muted": "#b3b7b4", "isDark": true, "decor": ""}, "nota_bordeaux": {"label": "Ruby Luxury", "rgb": [255, 159, 174], "bright": [255, 159, 174], "bg": "#23090d", "surface": "#2f171a", "text": "#f5f5fa", "muted": "#b9b0b2", "isDark": true, "decor": ""}, "nota_petrol": {"label": "Ocean Crystal", "rgb": [142, 234, 255], "bright": [142, 234, 255], "bg": "#061c30", "surface": "#14283b", "text": "#f5f5fa", "muted": "#afb6bd", "isDark": true, "decor": ""}, "nota_plum": {"label": "Dark Amethyst", "rgb": [224, 181, 255], "bright": [224, 181, 255], "bg": "#1c1029", "surface": "#281d35", "text": "#f5f5fa", "muted": "#b6b3bb", "isDark": true, "decor": ""}, "toystory": {"label": "Aurora Glass", "rgb": [181, 255, 228], "bright": [181, 255, 228], "bg": "#142a35", "surface": "#213640", "text": "#f5f5fa", "muted": "#b4bbbe", "isDark": true, "decor": ""}, "powerpuff": {"label": "Titanium Blue", "rgb": [139, 201, 255], "bright": [139, 201, 255], "bg": "#172331", "surface": "#242f3c", "text": "#f5f5fa", "muted": "#b5b9bd", "isDark": true, "decor": ""}, "doraemon": {"label": "Sakura Night", "rgb": [255, 192, 221], "bright": [255, 192, 221], "bg": "#241324", "surface": "#302030", "text": "#f5f5fa", "muted": "#b9b3b9", "isDark": true, "decor": ""}, "nota_catcafe": {"label": "Sunset Glow", "rgb": [255, 179, 107], "bright": [255, 179, 107], "bg": "#2e1423", "surface": "#39212f", "text": "#f5f5fa", "muted": "#bcb4b9", "isDark": true, "decor": ""}, "nota_cinema": {"label": "Purple Hologram", "rgb": [232, 186, 255], "bright": [232, 186, 255], "bg": "#21143c", "surface": "#2d2147", "text": "#f5f5fa", "muted": "#b8b4c1", "isDark": true, "decor": ""}, "nota_rpg": {"label": "Coral Prism", "rgb": [255, 150, 124], "bright": [255, 150, 124], "bg": "#301512", "surface": "#3b221f", "text": "#f5f5fa", "muted": "#bdb4b3", "isDark": true, "decor": ""}, "nota_thermal": {"label": "Glacial Crystal", "rgb": [185, 239, 255], "bright": [185, 239, 255], "bg": "#081b28", "surface": "#162834", "text": "#f5f5fa", "muted": "#b0b6ba", "isDark": true, "decor": ""}, "nota_sakura": {"label": "Cyber Neon", "rgb": [180, 255, 69], "bright": [180, 255, 69], "bg": "#080e19", "surface": "#161b26", "text": "#f5f5fa", "muted": "#b0b2b5", "isDark": true, "decor": ""}, "nota_zen": {"label": "Blood Moon", "rgb": [255, 150, 150], "bright": [255, 150, 150], "bg": "#18090b", "surface": "#251718", "text": "#f5f5fa", "muted": "#b5b0b1", "isDark": true, "decor": ""}, "nota_aurora": {"label": "Electric Blue", "rgb": [166, 206, 255], "bright": [166, 206, 255], "bg": "#050e25", "surface": "#131b31", "text": "#f5f5fa", "muted": "#afb2b9", "isDark": true, "decor": ""}, "gallery_0": {"label": "Copper Noir", "rgb": [255, 195, 155], "bright": [255, 195, 155], "bg": "#201510", "surface": "#342d38", "text": "#f8f5f0", "muted": "#ffc39b", "isDark": true, "decor": ""}, "gallery_1": {"label": "Velvet Plum", "rgb": [239, 183, 243], "bright": [239, 183, 243], "bg": "#28152d", "surface": "#342d38", "text": "#f8f5f0", "muted": "#efb7f3", "isDark": true, "decor": ""}, "gallery_2": {"label": "Ocean Ink", "rgb": [146, 229, 223], "bright": [146, 229, 223], "bg": "#102c35", "surface": "#342d38", "text": "#f8f5f0", "muted": "#92e5df", "isDark": true, "decor": ""}, "gallery_3": {"label": "Obsidian Ruby", "rgb": [255, 155, 169], "bright": [255, 155, 169], "bg": "#290e18", "surface": "#342d38", "text": "#f8f5f0", "muted": "#ff9ba9", "isDark": true, "decor": ""}, "gallery_4": {"label": "Forest Crown", "rgb": [208, 230, 163], "bright": [208, 230, 163], "bg": "#142b1c", "surface": "#342d38", "text": "#f8f5f0", "muted": "#d0e6a3", "isDark": true, "decor": ""}, "gallery_5": {"label": "Bronze Espresso", "rgb": [233, 196, 158], "bright": [233, 196, 158], "bg": "#30231c", "surface": "#342d38", "text": "#f8f5f0", "muted": "#e9c49e", "isDark": true, "decor": ""}, "gallery_6": {"label": "Indigo Aurora", "rgb": [196, 186, 255], "bright": [196, 186, 255], "bg": "#202044", "surface": "#342d38", "text": "#f8f5f0", "muted": "#c4baff", "isDark": true, "decor": ""}, "gallery_7": {"label": "Graphite Mint", "rgb": [158, 240, 203], "bright": [158, 240, 203], "bg": "#202b29", "surface": "#342d38", "text": "#f8f5f0", "muted": "#9ef0cb", "isDark": true, "decor": ""}, "gallery_8": {"label": "Pearl Linen", "rgb": [128, 100, 71], "bright": [128, 100, 71], "bg": "#f9f5ec", "surface": "#ffffff", "text": "#252a32", "muted": "#806447", "isDark": false, "decor": ""}, "gallery_9": {"label": "Apricot Silk", "rgb": [156, 80, 41], "bright": [156, 80, 41], "bg": "#fff0df", "surface": "#ffffff", "text": "#252a32", "muted": "#9c5029", "isDark": false, "decor": ""}, "gallery_10": {"label": "Sakura Milk", "rgb": [155, 66, 104], "bright": [155, 66, 104], "bg": "#fff1f5", "surface": "#ffffff", "text": "#252a32", "muted": "#9b4268", "isDark": false, "decor": ""}, "gallery_11": {"label": "Blue Porcelain", "rgb": [52, 91, 146], "bright": [52, 91, 146], "bg": "#eef5ff", "surface": "#ffffff", "text": "#252a32", "muted": "#345b92", "isDark": false, "decor": ""}, "gallery_12": {"label": "Sage Cotton", "rgb": [65, 107, 72], "bright": [65, 107, 72], "bg": "#edf4e9", "surface": "#ffffff", "text": "#252a32", "muted": "#416b48", "isDark": false, "decor": ""}, "gallery_13": {"label": "Lilac Pearl", "rgb": [115, 82, 156], "bright": [115, 82, 156], "bg": "#f5efff", "surface": "#ffffff", "text": "#252a32", "muted": "#73529c", "isDark": false, "decor": ""}, "gallery_14": {"label": "Vanilla Honey", "rgb": [135, 98, 26], "bright": [135, 98, 26], "bg": "#fff7d9", "surface": "#ffffff", "text": "#252a32", "muted": "#87621a", "isDark": false, "decor": ""}, "gallery_15": {"label": "Coral Mist", "rgb": [163, 74, 60], "bright": [163, 74, 60], "bg": "#fff0ec", "surface": "#ffffff", "text": "#252a32", "muted": "#a34a3c", "isDark": false, "decor": ""}, "gallery_16": {"label": "Arctic Teal", "rgb": [23, 107, 112], "bright": [23, 107, 112], "bg": "#e8faf9", "surface": "#ffffff", "text": "#252a32", "muted": "#176b70", "isDark": false, "decor": ""}, "gallery_17": {"label": "Mocha Cream", "rgb": [120, 82, 60], "bright": [120, 82, 60], "bg": "#f4e7db", "surface": "#ffffff", "text": "#252a32", "muted": "#78523c", "isDark": false, "decor": ""}, "gallery_18": {"label": "Slate Paper", "rgb": [70, 87, 111], "bright": [70, 87, 111], "bg": "#eef1f5", "surface": "#ffffff", "text": "#252a32", "muted": "#46576f", "isDark": false, "decor": ""}, "gallery_19": {"label": "Pistachio Pearl", "rgb": [82, 107, 36], "bright": [82, 107, 36], "bg": "#f3f8df", "surface": "#ffffff", "text": "#252a32", "muted": "#526b24", "isDark": false, "decor": ""}};
 
 let notaStyle={
   theme:'gold_dark',stamp:'paid',mode:'rgb',
@@ -4688,6 +3066,7 @@ function applyNotaStyleToDom(){
   const uSel=$('unpaidThemeSelect');
   if(uSel)uSel.value=NOTA_PRESETS[notaStyle.theme]?notaStyle.theme:'custom';
 
+  gallerySyncUnpaid();
   syncStampDom();
   syncColorInputsFromRgb();
 }
@@ -6453,6 +4832,8 @@ function drawCanvasDecorOverlay(ctx,W,H,decorKey){
 }
 
 function drawReceiptCardCanvas(opts){
+  const receiptStyle=opts.themePreview||((opts.isUnpaid||opts.totalLabel==='TOTAL TAGIHAN')?galleryUnpaidStyle():notaStyle);
+  const design=opts.studio||studioSettings(opts.totalLabel==='TOTAL TAGIHAN'||opts.isUnpaid?"unpaid":"paid");
   const isPortrait=notaOrientation==='portrait';
   const hasQris=Boolean(opts.isUnpaid&&opts.payInfo&&opts.payInfo.hasQris&&savedQrisImageObj);
   const W=isPortrait?720:1060;
@@ -6467,20 +4848,20 @@ function drawReceiptCardCanvas(opts){
   c.width=W;c.height=H;
   const ctx=c.getContext('2d');
 
-  const [r,g,b]=notaStyle.rgb;
-  const [br,bg,bb]=getEffectiveBrightRgb(notaStyle);
-  const isDark=notaStyle.isDark!==false;
+  const [r,g,b]=receiptStyle.rgb;
+  const [br,bg,bb]=getEffectiveBrightRgb(receiptStyle);
+  const isDark=receiptStyle.isDark!==false;
   const accentHex=`rgb(${r},${g},${b})`;
   const brightHex=`rgb(${br},${bg},${bb})`;
-  const bgHex=notaStyle.bg||(isDark?'#161410':'#faf5ec');
-  const surfaceHex=notaStyle.surface||(isDark?'#1e1b15':'#ffffff');
-  const textHex=notaStyle.text||(isDark?'#f4ede0':'#291e12');
-  const mutedHex=notaStyle.muted||(isDark?'#c2b8a3':'#63523e');
+  const bgHex=design.bgColor||receiptStyle.bg||(isDark?'#161410':'#faf5ec');
+  const surfaceHex=receiptStyle.surface||(isDark?'#1e1b15':'#ffffff');
+  const textHex=receiptStyle.text||(isDark?'#f4ede0':'#291e12');
+  const mutedHex=receiptStyle.muted||(isDark?'#c2b8a3':'#63523e');
 
   ctx.fillStyle=bgHex;
   ctx.fillRect(0,0,W,H);
 
-  drawCanvasDecorOverlay(ctx,W,H,notaStyle.decor||'');
+  drawCanvasDecorOverlay(ctx,W,H,receiptStyle.decor||'');
 
   if(notaLogoImageObj&&notaWatermarkEnabled){
     ctx.save();
@@ -6510,13 +4891,14 @@ function drawReceiptCardCanvas(opts){
   const badgeX=W-48-badgeW;
   const badgeY=isPortrait?50:48;
 
-  const hasLogo=Boolean(notaLogoImageObj);
+  const hasLogo=Boolean(notaLogoImageObj||opts.studioPreview)&&design.logo;
   let titleX=52;
   if(hasLogo){
     ctx.save();
     drawRoundedRect(ctx,46,43,48,48,12);
     ctx.clip();
-    ctx.drawImage(notaLogoImageObj,46,43,48,48);
+    if(notaLogoImageObj)ctx.drawImage(notaLogoImageObj,46,43,48,48);
+    else {ctx.fillStyle=accentHex;ctx.fillRect(46,43,48,48);ctx.fillStyle=surfaceHex;ctx.font=`bold 22px ${receiptFont()}`;ctx.textAlign='center';ctx.fillText('G',70,65);ctx.font=`bold 8px ${receiptFont()}`;ctx.fillText('CONTOH',70,80);ctx.textAlign='left';}
     ctx.restore();
     ctx.strokeStyle=accentHex;
     ctx.lineWidth=2;
@@ -6528,12 +4910,11 @@ function drawReceiptCardCanvas(opts){
   const maxTitleW=Math.max(40,badgeX-titleX-16);
   let titleStr=getNotaTitle().toUpperCase();
   ctx.fillStyle=accentHex;
-  ctx.font=`bold 20px ${receiptFont()}`;
-  while(ctx.measureText(titleStr).width>maxTitleW&&titleStr.length>6){
-    titleStr=titleStr.slice(0,-1);
-  }
+  ctx.fillStyle=design.titleColor||ctx.fillStyle;
+  ctx.font=`bold ${20*design.title/100}px ${design.titleFont||receiptFont()}`;
+  // Canvas fits the complete title into its reserved area.
   ctx.textBaseline='alphabetic';
-  ctx.fillText(titleStr,titleX,isPortrait?73:69);
+  ctx.fillText(titleStr,titleX+(design.align==='center'?Math.max(0,(maxTitleW-ctx.measureText(titleStr).width)/2):design.align==='right'?Math.max(0,maxTitleW-ctx.measureText(titleStr).width):0),(isPortrait?73:69)+Number(design.titleY||0),maxTitleW);
 
   ctx.fillStyle=opts.isUnpaid
     ?(isDark?'rgba(231,76,60,0.22)':'rgba(217,48,37,0.16)')
@@ -6549,6 +4930,8 @@ function drawReceiptCardCanvas(opts){
   ctx.fillText(badgeText,badgeX+badgeW/2,badgeY+23);
   ctx.textAlign='left';
 
+  const activeStamp=opts.isUnpaid?{label:'UNPAID',color:isDark?'#eb6b5e':'#d93025',bg:isDark?'rgba(231,76,60,0.16)':'rgba(217,48,37,0.14)'}:opts.totalLabel==='TOTAL TAGIHAN'?STAMP_OPTIONS.paid:STAMP_OPTIONS[notaStyle.stamp];
+  const showDecorStamp=Boolean(design.stamp&&activeStamp&&activeStamp.label);
   const drawStampBadge=(cx,cy,stampCfg)=>{
     if(!stampCfg||!stampCfg.label)return;
     const stColor=stampCfg.color||accentHex;
@@ -6586,8 +4969,8 @@ function drawReceiptCardCanvas(opts){
       ctx.textAlign='center';
       ctx.fillText(labelText,0,4);
       ctx.font=`bold 7.5px ${receiptFont()}`;
-      ctx.fillText('★ VERIFIED ★',0,-20);
-      ctx.fillText('LUNAS / SAH',0,25);
+      ctx.fillText(opts.isUnpaid?'★ TAGIHAN ★':'★ VERIFIED ★',0,-20);
+      ctx.fillText(opts.isUnpaid?'BELUM BAYAR':'LUNAS / SAH',0,25);
     }else if(style==='modern'){
       let fSize=14.5;
       ctx.font=`900 ${fSize}px ${receiptFont()}`;
@@ -6760,12 +5143,14 @@ function drawReceiptCardCanvas(opts){
 
     let totalSize=42;
     ctx.font=`bold ${totalSize}px ${receiptFont()}`;
-    const maxTotalW=bodyW-(opts.totalLabel==='TOTAL TAGIHAN'?76:240);
+    const maxTotalW=bodyW-((showDecorStamp)?240:76);
     while(ctx.measureText(opts.totalText||'-').width>maxTotalW&&totalSize>22){
       totalSize-=2;ctx.font=`bold ${totalSize}px ${receiptFont()}`;
     }
     ctx.fillStyle=brightHex;
-    ctx.fillText(opts.totalText||'-',bodyX+38,boxTop+72,maxTotalW);
+    ctx.fillStyle=design.totalColor||brightHex;
+    ctx.font=`bold ${totalSize*design.total/100}px ${design.totalFont||receiptFont()}`;
+    ctx.fillText(opts.totalText||'-',bodyX+38+studioOffset(ctx,opts.totalText,maxTotalW,design.totalAlign),boxTop+72+Number(design.totalY||0),maxTotalW);
 
     if(opts.noteText){
       ctx.fillStyle=mutedHex;
@@ -6776,7 +5161,7 @@ function drawReceiptCardCanvas(opts){
     const stampCfg=opts.isUnpaid
       ?{label:'UNPAID',color:isDark?'#eb6b5e':'#d93025',bg:isDark?'rgba(231,76,60,0.16)':'rgba(217,48,37,0.14)'}
       :STAMP_OPTIONS[notaStyle.stamp];
-    if(opts.totalLabel!=='TOTAL TAGIHAN')drawStampBadge(bodyX+bodyW-108,boxTop+boxH/2,stampCfg);
+    if(showDecorStamp)drawStampBadge(bodyX+bodyW-108,boxTop+boxH/2,activeStamp);
 
     if(opts.payInfo){
       const payY=bodyY+bodyH+14;
@@ -6920,12 +5305,14 @@ function drawReceiptCardCanvas(opts){
 
     let totalSize=46;
     ctx.font=`bold ${totalSize}px ${receiptFont()}`;
-    const maxTotalW=rightW-(opts.totalLabel==='TOTAL TAGIHAN'?44:240);
+    const maxTotalW=rightW-((showDecorStamp)?240:44);
     while(ctx.measureText(opts.totalText||'-').width>maxTotalW&&totalSize>22){
       totalSize-=2;ctx.font=`bold ${totalSize}px ${receiptFont()}`;
     }
     ctx.fillStyle=brightHex;
-    ctx.fillText(opts.totalText||'-',rightX+22,rightY+82,maxTotalW);
+    ctx.fillStyle=design.totalColor||brightHex;
+    ctx.font=`bold ${totalSize*design.total/100}px ${design.totalFont||receiptFont()}`;
+    ctx.fillText(opts.totalText||'-',rightX+22+studioOffset(ctx,opts.totalText,maxTotalW,design.totalAlign),rightY+82+Number(design.totalY||0),maxTotalW);
 
     if(opts.noteText){
       ctx.fillStyle=mutedHex;
@@ -6936,7 +5323,7 @@ function drawReceiptCardCanvas(opts){
     const stampCfg=opts.isUnpaid
       ?{label:'UNPAID',color:isDark?'#eb6b5e':'#d93025',bg:isDark?'rgba(231,76,60,0.16)':'rgba(217,48,37,0.14)'}
       :STAMP_OPTIONS[notaStyle.stamp];
-    if(opts.totalLabel!=='TOTAL TAGIHAN')drawStampBadge(rightX+rightW-108,rightY+65,stampCfg);
+    if(showDecorStamp)drawStampBadge(rightX+rightW-108,rightY+65,activeStamp);
 
     if(opts.payInfo){
       const payY=rightY+totalCardH+14;
@@ -7012,7 +5399,7 @@ function drawReceiptCardCanvas(opts){
 }
 
 function shareCanvasBlob(canvas,filename,shareTitle,shareText,fallbackNotice){
-  if(filename.startsWith("nota-"))canvas=proCompose(canvas);
+
   canvas.toBlob(async blob=>{
     if(!blob){showNotice('Gagal membuat gambar.');return;}
     const file=new File([blob],filename,{type:'image/png'});
@@ -7044,7 +5431,7 @@ async function shareReceiptImage(){
   const exprTxt=lastRawExpr||input.value.trim()||exprPreview.textContent.replace(/^Input:\s*/,'');
   const title=getNotaTitle();
   const canvas=drawReceiptCardCanvas({
-    badgeText:'INVOICE & NOTA',
+    badgeText:'PAID • LUNAS',
     invoiceNo:invoiceNumber(historyItems.find(it=>it.id===currentTransactionId)),
     isUnpaid:false,
     rows:lastInvoiceRows,
@@ -7113,7 +5500,7 @@ input.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventD
 </script>
   <script>
 (function(){
-  const CURRENT_VER = 'v10.13'; // Samakan dengan version.json saat upload index.html baru
+  const CURRENT_VER = 'v11.0'; // Samakan dengan version.json saat upload index.html baru
 
   function showUpdateBanner(ver, notes) {
     if (document.getElementById('gildaAutoUpdateBar')) return;
@@ -7214,18 +5601,27 @@ function resetVisualWM(){[50,50,100,0,14].forEach((v,i)=>$(wmIds()[i]).value=v);
 function toggleScreenPrivacy(){const on=document.body.classList.toggle('screen-private');const b=$('screenPrivacyBtn');b.textContent='🔒 Privacy Screenshot: '+(on?'ON':'OFF');b.setAttribute('aria-pressed',String(on));if(on)$('unpaidPaySettings').classList.remove('show');syncUnpaidPayPreview();showNotice(on?'Informasi pembayaran disembunyikan.':'Informasi pembayaran ditampilkan kembali.',2200);}
 $('appFontChoice').value=String(visualRead('gilda_app_font',12));$('receiptFontChoice').value=String(visualRead('gilda_receipt_font',8));visualWM().forEach((v,i)=>{const id=wmIds()[i];$(id).value=v;$(id+'Val').textContent=v;});applyVisualFonts();syncWatermarkDom();
 </script><style>.pro-panel{margin:8px 0;padding:8px;border:1px solid currentColor;border-radius:10px}.pro-panel label{display:block;margin:6px 0}.pro-panel button,#proMem button{margin:4px;padding:6px}.pro-focus .guide-bar,.pro-focus #ratePanel,.pro-focus .nota-edit-box,.pro-focus .result-share-row,.pro-focus #notaCustomPanel,.pro-focus .history-box,.pro-focus .support-box,.pro-focus .footer-note,.pro-focus .pro-panel{display:none!important}.pro-focus .keypad-box{display:block!important}#keypadGrid button{min-height:var(--pro-size,unset);border-radius:var(--pro-radius,unset)}#proStudioDialog{max-width:95vw;width:650px;background:#171717;color:white;border:1px solid #ad925b;border-radius:12px}#proStudioCanvas{width:100%;height:auto;touch-action:none}</style>
-<dialog id="proStudioDialog"><p>Pilih area nota, lalu geser pada gambar. Gunakan area kosong agar teks tidak bertumpuk.</p><select id="proPart"><option value="0">Bagian atas</option><option value="1">Bagian tengah</option><option value="2">Bagian bawah</option></select><canvas id="proStudioCanvas"></canvas><button onclick="proResetStudio()">Reset posisi</button><button onclick="document.getElementById('proStudioDialog').close()">Selesai</button></dialog>
+<dialog id="proStudioDialog"><div class="studioHead"><b>🎨 Invoice Studio 2.0</b><div class="studioTools"><button type="button" onclick="studioUndo(-1)">↶ Undo</button><button type="button" onclick="studioUndo(1)">↷ Redo</button><button type="button" onclick="this.closest('dialog').close()" aria-label="Tutup editor">✕</button></div></div><select id="studioKind" onchange="studioLoad()"><option value="paid">Nota PAID</option><option value="unpaid">Kartu UNPAID</option></select><div class="studioPreview"><canvas id="proStudioCanvas"></canvas><small>Pratinjau contoh desain. Logo G CONTOH hanya muncul di editor jika belum ada logo toko. Data transaksi asli tidak diubah.</small></div><div class="studioTabs" id="studioTabs"><button onclick="studioSelect('title')">Judul</button><button onclick="studioSelect('total')">Nominal</button><button onclick="studioSelect('logo')">Logo</button><button onclick="studioSelect('stamp')">Stempel</button><button onclick="studioSelect('layout')">Desain</button></div><div class="studioControls"><label>Preset <select id="studioPreset" onchange="studioPreset(this.value)"><option value="">Custom</option><option value="minimal">Minimalis</option><option value="classic">Klasik</option><option value="bold">Modern</option></select></label><label>Ukuran judul <input id="studioTitle" type="range" min="70" max="115" value="100" oninput="studioChange()"></label><label>Ukuran total <input id="studioTotal" type="range" min="65" max="100" value="100" oninput="studioChange()"></label><label>Posisi judul <select id="studioAlign" onchange="studioChange()"><option value="left">Kiri</option><option value="center">Tengah area judul</option><option value="right">Kanan area judul</option></select></label><label>Posisi nominal <select id="studioTotalAlign" onchange="studioChange()"><option value="left">Kiri</option><option value="center">Tengah</option><option value="right">Kanan</option></select></label><label><input id="studioLogo" type="checkbox" onchange="studioChange()"> Tampilkan logo header</label><label><input id="studioStamp" type="checkbox" onchange="studioChange()"> Tampilkan stempel dekoratif</label><div id="studioExtra"><label>Warna <input type="color" id="studioColor" onchange="studioExtraChange('Color',this.value)"></label><label>Font <select id="studioFont" onchange="studioExtraChange('Font',this.value)"><option value="">Default</option><option>Arial</option><option>Georgia</option><option>Verdana</option><option>monospace</option></select></label><label>Geser vertikal <input id="studioY" type="range" min="-8" max="8" value="0" oninput="studioExtraChange('Y',+this.value)"></label><button onclick="studioExtraReset()">Reset gaya elemen</button></div><label id="studioBgRow">Warna latar <input type="color" id="studioBg" onchange="studioExtraChange('bgColor',this.value)"></label><label id="studioZoomRow">Zoom pratinjau <input type="range" min="100" max="180" value="100" oninput="studioZoom(this.value)"></label></div><div class="studioFooter"><button type="button" onclick="proResetStudio()">Reset</button><button type="button" onclick="studioSave()">Terapkan Desain</button></div></dialog>
 <script>
 function proFocus(){const b=document.body.classList.toggle('pro-focus');$('focusPro').textContent=b?'ON':'OFF';$('focusPro').setAttribute('aria-pressed',String(b));syncFocusShare();$('focusHint').textContent=b?'Mode Fokus aktif. Tekan OFF untuk kembali.':'Sembunyikan menu tambahan saat menghitung.';}
 function proKeys(){const g=$('keypadGrid');g.style.setProperty('--pro-size',$('proSize').value+'px');g.style.setProperty('--pro-radius',$('proShape').value+'px');applyKeypadTouchStyle($('proEffect').value);visualWrite('proKeys',[$('proSize').value,$('proShape').value,$('proEffect').value]);}
 function proMemRender(){const box=$('proMem');box.replaceChildren();const entries=visualRead('proMemory',[]);$('proMemCount').textContent='Tersimpan: '+entries.length+'/20 angka';entries.forEach((v,i)=>{const b=document.createElement('button');b.textContent=v;b.onclick=()=>{input.value=v;justCalculated=false;updateExprPreview(v);};const x=document.createElement('button');x.textContent='×';x.onclick=()=>{const a=visualRead('proMemory',[]);a.splice(i,1);visualWrite('proMemory',a);proMemRender();};box.append(b,x);});}
 function proMemSave(){if(lastRawValue===null)return showNotice('Hitung dahulu.');const v=answer.textContent.trim();const a=visualRead('proMemory',[]);a.unshift(v);visualWrite('proMemory',a.slice(0,20));proMemRender();}
 function proSearchVoice(){const SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR)return showNotice('Suara tidak didukung.');if(activeRecognition)return showNotice('Mikrofon sedang digunakan.');const r=new SR();r.lang='id-ID';activeRecognition=r;r.onresult=e=>{$('historySearchInput').value=e.results[0][0].transcript;onHistorySearchInput();};r.onerror=()=>showNotice('Pencarian suara gagal.');r.onend=()=>{activeRecognition=null;};try{r.start();}catch(e){activeRecognition=null;showNotice('Mikrofon gagal dibuka.');}}
-let proOriginal=null;function proCompose(src){const offsets=visualRead('proStudioOffsets',[[0,0],[0,0],[0,0]]);if(!offsets.some(a=>a[0]||a[1]))return src;const c=document.createElement('canvas');c.width=src.width;c.height=src.height;const ctx=c.getContext('2d');ctx.fillStyle=notaStyle.bg||'#161410';ctx.fillRect(0,0,c.width,c.height);for(let i=0;i<3;i++){const y=Math.floor(i*c.height/3),h=Math.floor((i+1)*c.height/3)-y;ctx.drawImage(src,0,y,c.width,h,offsets[i][0]*c.width,y+offsets[i][1]*c.height,c.width,h);}return c;}
-function proStudio(){if(lastRawValue===null)return showNotice('Hitung dahulu.');proOriginal=drawReceiptCardCanvas({badgeText:'INVOICE & NOTA',invoiceNo:invoiceNumber(historyItems.find(it=>it.id===currentTransactionId)),isUnpaid:false,rows:lastInvoiceRows,exprText:lastRawExpr,totalLabel:'GRAND TOTAL',totalText:'Rp '+answer.textContent.trim(),noteText:lastBaseNote});proStudioPaint();$('proStudioDialog').showModal();}
-function proStudioPaint(){const c=$('proStudioCanvas'),v=proCompose(proOriginal);c.width=v.width;c.height=v.height;c.getContext('2d').drawImage(v,0,0);}
-function proResetStudio(){visualWrite('proStudioOffsets',[[0,0],[0,0],[0,0]]);proStudioPaint();}
-{const c=$('proStudioCanvas');let drag=null;c.onpointerdown=e=>{c.setPointerCapture(e.pointerId);drag=[e.clientX,e.clientY];};c.onpointerup=e=>{if(!drag)return;const a=visualRead('proStudioOffsets',[[0,0],[0,0],[0,0]]),i=Number($('proPart').value),r=c.getBoundingClientRect();a[i][0]=Math.max(-.3,Math.min(.3,a[i][0]+(e.clientX-drag[0])/r.width));a[i][1]=Math.max(-.3,Math.min(.3,a[i][1]+(e.clientY-drag[1])/r.height));drag=null;visualWrite('proStudioOffsets',a);proStudioPaint();};c.onpointercancel=()=>{drag=null;};}
+const studioDefaults={title:100,total:100,align:'left',totalAlign:'left',logo:true,stamp:true,titleColor:'',totalColor:'',titleFont:'',totalFont:'',titleY:0,totalY:0,bgColor:''};
+let studioDraft=null, studioHistory=[], studioIndex=0, studioKindActive='paid', studioDrafts={};
+function studioOffset(ctx,text,w,align){const spare=Math.max(0,w-ctx.measureText(text||'-').width);return align==='right'?spare:align==='center'?spare/2:0;}
+function studioRecord(){const last=studioHistory[studioIndex];if(JSON.stringify(last)===JSON.stringify(studioDraft))return;studioHistory=studioHistory.slice(0,studioIndex+1);studioHistory.push({...studioDraft});studioIndex=studioHistory.length-1;}
+function studioUndo(dir){const next=studioIndex+dir;if(next<0||next>=studioHistory.length)return;studioIndex=next;studioDraft={...studioHistory[next]};studioControls();proStudioPaint();}
+function studioSettings(kind){return {...studioDefaults,...visualRead('studioDesignV2_'+kind,{})};}
+function studioLoad(){if(studioDraft)studioDrafts[studioKindActive]={...studioDraft};studioKindActive=$('studioKind').value;studioDraft={...(studioDrafts[studioKindActive]||studioSettings(studioKindActive))};studioHistory=[{...studioDraft}];studioIndex=0;$('studioPreset').value='';studioControls();proStudioPaint();}
+function studioControls(){if(typeof studioSyncExtra==='function')studioSyncExtra();for(const [id,key] of [['studioTitle','title'],['studioTotal','total'],['studioAlign','align'],['studioTotalAlign','totalAlign']])$(id).value=studioDraft[key];$('studioLogo').checked=studioDraft.logo;$('studioStamp').checked=studioDraft.stamp;}
+function studioChange(){$('studioPreset').value='';studioDraft={...studioDraft,title:+$('studioTitle').value,total:+$('studioTotal').value,align:$('studioAlign').value,totalAlign:$('studioTotalAlign').value,logo:$('studioLogo').checked,stamp:$('studioStamp').checked};studioRecord();proStudioPaint();}
+function studioPreset(v){if(!v)return;studioDraft={...studioDefaults,...(v==='minimal'?{title:85,total:80,logo:false,stamp:false}:v==='bold'?{title:115,align:'center'}:{})};studioRecord();studioControls();proStudioPaint();}
+function proStudio(){studioDraft=null;studioDrafts={};$('proStudioDialog').showModal();studioLoad();ensureReceiptFont().then(()=>{if($('proStudioDialog').open)proStudioPaint();});}
+function proStudioPaint(){const unpaid=$('studioKind').value==='unpaid';const v=drawReceiptCardCanvas({studio:studioDraft,studioPreview:true,badgeText:unpaid?'UNPAID • BELUM BAYAR':'PAID • LUNAS',invoiceNo:'INV-CONTOH',isUnpaid:unpaid,rows:[{label:'Item Permanen',val:'32.400'}],exprText:'9000 × 6 × 60%',totalLabel:unpaid?'TOTAL TAGIHAN':'GRAND TOTAL',totalText:'Rp 32.400',payInfo:unpaid?{main:'Contoh metode pembayaran',sub:'Data pembayaran asli tetap dipertahankan',hasQris:false}:null});const c=$('proStudioCanvas');c.width=v.width;c.height=v.height;c.getContext('2d').drawImage(v,0,0);}
+function proResetStudio(){studioDraft={...studioDefaults};studioRecord();$('studioPreset').value='';studioControls();proStudioPaint();}
+function studioSave(){studioDrafts[studioKindActive]={...studioDraft};try{for(const [kind,draft] of Object.entries(studioDrafts))localStorage.setItem('studioDesignV2_'+kind,JSON.stringify(draft));}catch(e){showNotice('Desain gagal disimpan. Penyimpanan penuh atau diblokir.');return;}$('proStudioDialog').close();showNotice('Desain nota disimpan.');}
 {const a=visualRead('proKeys',null);if(a){$('proSize').value=a[0];$('proShape').value=a[1];$('proEffect').value=a[2];proKeys();}proMemRender();}
 </script>
 <style>
@@ -7305,5 +5701,26 @@ function sync(){const on=document.body.classList.contains('pro-focus');btn.setAt
 function place(){dock.classList.toggle('left',visualRead('gilda_focus_side','right')==='left');}
 btn.addEventListener('click',()=>{proFocus();sync();});side.addEventListener('click',()=>{visualWrite('gilda_focus_side',dock.classList.contains('left')?'right':'left');place();});
 new MutationObserver(sync).observe(document.body,{attributes:true,attributeFilter:['class']});place();sync();})();
+</script><style>#proStudioDialog{width:min(92vw,480px);max-height:88dvh;overflow:auto;box-sizing:border-box;padding:12px;border-radius:14px;background:var(--app-card-bg,#222);color:var(--app-text,#fff);border:1px solid var(--app-border-soft,#777)}#proStudioDialog .studioHead{display:flex;justify-content:space-between;align-items:center;gap:8px}#proStudioDialog label{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:8px 0;font-size:12px}#proStudioDialog canvas{display:block;width:auto;max-width:100%;max-height:36vh;object-fit:contain;margin:8px auto;touch-action:auto}#proStudioDialog select,#proStudioDialog button{font:inherit;font-size:12px;padding:7px}#proStudioDialog small{font-size:11px}#proStudioDialog input[type=range]{width:45%}#proStudioDialog select,#proStudioDialog button{background:var(--app-btn-sec-bg,#333);color:var(--app-btn-sec-text,#fff);border:1px solid var(--app-border-soft,#777);border-radius:8px}#proStudioDialog input{accent-color:var(--accent-color)}#proStudioDialog .studioHead{flex-wrap:wrap}#proStudioDialog::backdrop{background:#0009}</style><style>#proStudioDialog{position:fixed;inset:0;margin:0;width:100%;max-width:none;height:100dvh;max-height:none;border:0;border-radius:0;padding: max(10px,env(safe-area-inset-top)) 12px max(10px,env(safe-area-inset-bottom));overflow:hidden}#proStudioDialog[open]{display:flex;flex-direction:column;gap:8px}#proStudioDialog .studioHead{flex:none;flex-wrap:wrap}#proStudioDialog .studioTools{display:flex;gap:4px}#proStudioDialog .studioPreview{flex:1;min-height:100px;overflow:auto;display:flex;flex-direction:column;align-items:center;justify-content:safe center}#proStudioDialog canvas{max-height:calc(100% - 25px);max-width:100%;height:auto;width:auto;object-fit:contain;margin:0 auto}#proStudioDialog .studioControls{flex:none;max-height:36dvh;overflow:auto;border-top:1px solid var(--app-border-soft,#777);padding:4px 0}#proStudioDialog .studioFooter{display:flex;gap:8px;flex:none}#proStudioDialog .studioFooter button:last-child{flex:1}#proStudioDialog .studioFooter button{min-height:40px}body:has(#proStudioDialog[open]){overflow:hidden}</style><script>
+let studioSelected='title';
+function studioSelect(k){studioSelected=k;studioSyncExtra();}
+function studioSyncExtra(){const k=studioSelected;const d=studioDraft||studioDefaults;const ids={title:['studioTitle','studioAlign'],total:['studioTotal','studioTotalAlign'],logo:['studioLogo'],stamp:['studioStamp'],layout:['studioPreset']};for(const [key,list] of Object.entries(ids))for(const id of list)$(id).closest('label').style.display=key===k?'flex':'none';$('studioExtra').hidden=!['title','total'].includes(k);$('studioBgRow').style.display=k==='layout'?'flex':'none';$('studioZoomRow').style.display=k==='layout'?'flex':'none';$('studioColor').value=/^#[0-9a-f]{6}$/i.test(d[k+'Color']||'')?d[k+'Color']:'#957447';$('studioFont').value=d[k+'Font']||'';$('studioY').value=d[k+'Y']||0;$('studioBg').value=d.bgColor||'#faf5ec';Array.from($('studioTabs').children).forEach((b,i)=>b.setAttribute('aria-pressed',Object.keys(ids)[i]===k));}
+function studioExtraChange(key,v){studioDraft[key==='bgColor'?key:studioSelected+key]=v;studioRecord();proStudioPaint();}
+function studioExtraReset(){for(const suffix of ['Color','Font','Y'])studioDraft[studioSelected+suffix]=suffix==='Y'?0:'';studioRecord();studioSyncExtra();proStudioPaint();}
+function studioZoom(v){$('proStudioCanvas').style.transform=`scale(${v/100})`;}
+$('proStudioCanvas').addEventListener('pointerup',e=>{const r=e.currentTarget.getBoundingClientRect();const y=(e.clientY-r.top)/r.height;studioSelect(y<.22?'title':'total');});
+</script><style>#proStudioDialog .studioTabs{display:flex;gap:4px;overflow-x:auto;flex:none}#proStudioDialog .studioTabs button{flex:1;white-space:nowrap}#proStudioDialog .studioTabs button[aria-pressed=true]{outline:2px solid currentColor}#proStudioDialog #studioExtra[hidden]{display:none}#proStudioDialog .studioControls{max-height:30dvh}#proStudioDialog canvas{transform-origin:center center;cursor:pointer}#proStudioDialog input[type=color]{width:42px;height:30px;padding:0}</style><style>#themeGallery{position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;margin:0;border:0;background:var(--app-bg,#171717);color:var(--app-text,#eee);padding:12px;box-sizing:border-box;z-index:99999}#themeGallery[open]{display:flex;flex-direction:column;gap:8px}#themeGalleryGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;overflow:auto;flex:1;min-height:0}#themeGalleryGrid button{min-width:0;padding:6px;border:1px solid currentColor;border-radius:10px;background:transparent;color:inherit}#themeGalleryGrid button[aria-pressed=true]{outline:3px solid #c69c51;outline-offset:-3px}#themeGalleryGrid canvas{width:100%;height:auto;display:block;border-radius:5px}#themeGallery button{cursor:pointer}#themeGallery footer{display:flex;gap:8px;flex-wrap:wrap}</style>
+<dialog id="themeGallery"><header style="display:flex;justify-content:space-between;align-items:center"><strong>🎨 Galeri Tema Nota</strong><button type="button" class="mini-btn" onclick="document.getElementById('themeGallery').close()">✕</button></header><div style="display:flex;gap:6px"><button class="mini-btn" onclick="gallerySwitch('paid')">Nota PAID</button><button class="mini-btn" onclick="gallerySwitch('unpaid')">Kartu UNPAID</button></div><select id="galleryFilter" onchange="galleryPaint()"><option value="all">Semua tema</option><option value="dark">Dark Luxury</option><option value="light">Soft & Light</option><option value="new">20 tema baru</option></select><div id="themeGalleryGrid"></div><footer><span id="gallerySelection" style="flex:1"></span><button class="mini-btn" onclick="galleryApply()">Terapkan Tema</button></footer></dialog>
+<script>
+function galleryUnpaidStyle(){let k;try{k=localStorage.getItem('gildaUnpaidTheme50')}catch(e){}return NOTA_PRESETS[k]?{...notaStyle,...NOTA_PRESETS[k],theme:k}:notaStyle;}
+function gallerySyncUnpaid(){const el=document.getElementById('unpaidCardBox');if(!el)return;const p=galleryUnpaidStyle();for(const [k,v] of Object.entries({accent:`rgb(${p.rgb.join(',')})`,bright:`rgb(${getEffectiveBrightRgb(p).join(',')})`,bg:p.bg,surface:p.surface,text:p.text,muted:p.muted}))el.style.setProperty('--nota-'+k,v);el.classList.toggle('nota-dark',p.isDark!==false);}
+let galleryKind='paid',galleryKey='gold_dark';
+function openThemeGallery(k){gallerySwitch(k);document.getElementById('themeGallery').showModal();}
+function gallerySwitch(k){galleryKind=k;galleryKey=(k==='paid'?notaStyle:galleryUnpaidStyle()).theme;galleryPaint();}
+function galleryPaint(){const grid=document.getElementById('themeGalleryGrid'),f=document.getElementById('galleryFilter').value;grid.replaceChildren();const unpaid=galleryKind==='unpaid';document.getElementById('gallerySelection').textContent=(unpaid?'UNPAID: ':'PAID: ')+(NOTA_PRESETS[galleryKey]?.label||'Custom');for(const [k,p] of Object.entries(NOTA_PRESETS)){if(f==='dark'&&!p.isDark||f==='light'&&p.isDark||f==='new'&&!k.startsWith('gallery_'))continue;const b=document.createElement('button');b.type='button';b.setAttribute('aria-pressed',String(k===galleryKey));const c=drawReceiptCardCanvas({themePreview:p,studio:{...studioSettings(galleryKind),bgColor:''},studioPreview:true,isUnpaid:unpaid,badgeText:unpaid?'UNPAID • BELUM BAYAR':'PAID • LUNAS',invoiceNo:'INV-CONTOH',rows:[{label:'Item Permanen',val:'32.400'}],exprText:'9000 × 6 × 60%',totalLabel:unpaid?'TOTAL TAGIHAN':'GRAND TOTAL',totalText:'Rp 32.400',noteText:''});b.append(c,document.createTextNode(p.label+(k===(unpaid?galleryUnpaidStyle():notaStyle).theme?' ✓ Aktif':'')));b.onclick=()=>{galleryKey=k;grid.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));document.getElementById('gallerySelection').textContent=(unpaid?'UNPAID: ':'PAID: ')+p.label;};grid.append(b);}}
+function galleryApply(){if(!NOTA_PRESETS[galleryKey])return;try{if(galleryKind==='paid'){if(!NOTA_PRESETS[localStorage.getItem('gildaUnpaidTheme50')]&&NOTA_PRESETS[notaStyle.theme])localStorage.setItem('gildaUnpaidTheme50',notaStyle.theme);applyNotaThemePreset(galleryKey);}else{localStorage.setItem('gildaUnpaidTheme50',galleryKey);gallerySyncUnpaid();}document.getElementById('themeGallery').close();}catch(e){showNotice('Tema gagal disimpan',2200);}}
+gallerySyncUnpaid();
+</script><style>#appGallery{position:fixed;inset:0;width:100%;height:100%;height:100dvh;max-width:none;max-height:none;margin:0;box-sizing:border-box;background:var(--app-main-bg);color:var(--app-text);border:0;padding:14px;overflow:hidden}#appGallery[open]{display:flex;flex-direction:column;gap:10px}#appGalleryGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;overflow:auto;flex:1;min-height:0}#appGalleryGrid button{min-width:0;padding:7px;border-radius:12px;text-align:left;cursor:pointer}#appGalleryGrid button[aria-pressed=true]{outline:3px solid var(--accent-bright);outline-offset:-3px}#appGalleryGrid .sampleKeys{display:grid;grid-template-columns:repeat(4,1fr);gap:3px}#appGalleryGrid .sampleKeys span{text-align:center;padding:4px 0;border-radius:4px;font-size:11px}</style><dialog id="appGallery"><header style="display:flex;justify-content:space-between;align-items:center"><strong>🎨 Galeri Tema Aplikasi</strong><button class="mini-btn" onclick="this.closest('dialog').close()">✕</button></header><select class="app-theme-select" id="appGalleryFilter" onchange="paintAppGallery()"><option value="all">Semua tema</option><option value="light">Soft &amp; Light</option><option value="dark">Dark Luxury</option><option value="glow">Crystal &amp; Neon</option><option value="new">20 Tema Baru</option></select><div id="appGalleryGrid"></div><div id="appGallerySelection" aria-live="polite"></div><button class="mini-btn" onclick="applyGalleryApp()">Terapkan Tema</button></dialog><script>
+let appGalleryKey='soft_cream';function openAppGallery(){appGalleryKey=appThemeKey;document.getElementById('appGalleryFilter').value='all';paintAppGallery();document.getElementById('appGallery').showModal();}function paintAppGallery(){const g=document.getElementById('appGalleryGrid'),f=document.getElementById('appGalleryFilter').value;g.replaceChildren();document.getElementById('appGallerySelection').textContent='Aktif: '+APP_THEMES[appThemeKey].label+' • Dipilih: '+APP_THEMES[appGalleryKey].label;for(const [k,t] of Object.entries(APP_THEMES)){if(f==='light'&&!t.isLight||f==='dark'&&(t.isLight||t.isGlow)||f==='glow'&&!t.isGlow||f==='new'&&!k.startsWith('gallery_'))continue;const b=document.createElement('button');b.type='button';b.setAttribute('aria-pressed',String(k===appGalleryKey));b.style.cssText=`background:${t.bodyBg};color:${t.text};border:1px solid ${t.accentBright}`;b.innerHTML=`<div style="background:${t.mainBg};padding:7px;border-radius:7px"><div style="font-size:9px;text-align:center;color:${t.accentBright};font-weight:bold">GILDA CALC PRO</div><div style="background:${t.inputBg};padding:6px;margin:5px 0;border-radius:5px;text-align:right;font-size:11px">9000 × 60%</div><div style="color:${t.accentBright};text-align:right;font-weight:bold;font-size:17px">5.400</div><div class="sampleKeys">${['7','8','9','÷','4','5','6','×','1','2','3','−','0','.','=','+'].map((x,i)=>`<span style="background:${x==='='?t.kpEqBg:i%4===3?t.kpOpBg:t.kpBg};color:${x==='='?t.kpEqText:i%4===3?t.kpOpText:t.kpText};border:1px solid ${t.kpBorder}">${x}</span>`).join('')}</div></div><div style="font-size:12px;margin-top:5px">${t.label}${k===appThemeKey?' ✓ Aktif':''}${k===appGalleryKey&&k!==appThemeKey?' • Dipilih':''}</div>`;b.onclick=()=>{appGalleryKey=k;const scroll=g.scrollTop;paintAppGallery();g.scrollTop=scroll;};g.append(b);}}function applyGalleryApp(){if(!APP_THEMES[appGalleryKey])return;try{localStorage.setItem(APP_THEME_KEY,appGalleryKey);applyAppTheme(appGalleryKey,false,false);document.getElementById('appGallery').close();}catch(e){document.getElementById('appGallerySelection').textContent='Tema gagal disimpan. Periksa penyimpanan browser lalu coba lagi.';}}
 </script></body>
 </html>
