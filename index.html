@@ -428,7 +428,10 @@ button{border:0;border-radius:9px;padding:9px 6px;font-size:12px;font-weight:bol
 .unpaid-card-box.nota-dark .unpaid-stamp-badge{border-color:#eb6b5e;color:#ff9e94;background:rgba(231,76,60,0.16)}
 .unpaid-stamp-badge.is-paid{border-color:#1e8e3e;color:#137333;background:rgba(30,142,62,0.14)}
 .unpaid-card-box.nota-dark .unpaid-stamp-badge.is-paid{border-color:#58d68d;color:#8ee6a1;background:rgba(46,204,113,0.16)}
-.unpaid-card-actions{display:grid;grid-template-columns:1fr 1fr auto;gap:6px;margin-top:8px}
+.unpaid-card-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin-top:8px}
+.unpaid-card-actions button,.payment-copy-row button{white-space:normal;min-width:0;overflow-wrap:anywhere}
+.payment-copy-row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin-top:8px}
+.payment-copy-row [hidden],.payment-copy-row[hidden],body.screen-private .payment-copy-row{display:none!important}
 .unpaid-share-btn{padding:9px 8px;font-size:11.5px;border-radius:8px;background:var(--nota-accent);color:#fff;font-weight:bold}
 .unpaid-card-box.nota-dark .unpaid-share-btn{color:#17130a}
 .unpaid-copy-btn{padding:9px 8px;font-size:11.5px;border-radius:8px;background:var(--nota-surface);color:var(--nota-bright);border:1px solid rgba(var(--nota-accent-rgb),0.65);font-weight:bold}
@@ -1090,7 +1093,13 @@ body:not(.app-light) main{
   </div>
 </div>
 
-<main>
+<main><style>
+#cloudNotice{padding:9px;margin:8px 0;border:1px solid var(--accent-color);border-radius:10px;background:var(--app-section-bg);font-size:11px} #cloudNotice[hidden]{display:none} .cloudNoticeBtn{background:var(--accent-color);color:var(--accent-contrast);padding:8px 12px} #cloudIntro,#cloudPrivacy{width:min(92vw,420px);max-height:85vh;overflow:auto;border:1px solid var(--accent-color);border-radius:16px;background:var(--app-main-bg);color:var(--app-text);padding:20px;font-size:13px;line-height:1.5} #cloudIntro::backdrop,#cloudPrivacy::backdrop{background:#0009} #cloudIntro button,#cloudPrivacy button{margin:4px 0;white-space:normal} .cloudGoogle{background:#fff;color:#222;border:1px solid #ccc;width:100%;padding:12px} .cloudLink{background:transparent;color:var(--accent-bright);text-decoration:underline}
+</style>
+<div id="cloudNotice" hidden><button id="cloudDismiss" type="button" aria-label="Sembunyikan selama 7 hari" style="float:right;background:transparent;color:var(--app-muted)">✕</button><strong>☁ Backup Cloud belum aktif</strong><div>Login Google untuk membantu melindungi riwayat transaksi.</div><button class="cloudLink" id="cloudNoticeLogin" type="button">Masuk dengan Google</button></div>
+<dialog id="cloudIntro"><div style="text-align:center"><div style="font-size:30px">🛡️</div><h2 style="color:var(--accent-bright);margin:5px 0">Data Anda, Privasi Anda</h2><small>GILDA VOICE CALCULATOR</small></div><p>Lindungi riwayat transaksi dengan dua pilihan cadangan gratis.</p><strong>☁ Backup Cloud</strong><p>Simpan cadangan online melalui akun Google.</p><ul style="padding-left:20px"><li>Login melalui sistem resmi Google.</li><li>Aplikasi tidak meminta atau menyimpan password Google.</li><li>Akses antar pengguna dibatasi berdasarkan akun.</li><li>Kolom kode voucher dan PIN tidak dicadangkan.</li><li>Login opsional, tanpa biaya dari aplikasi.</li></ul><hr><strong>📁 Backup JSON</strong><p>JSON adalah file cadangan data kalkulator, bukan aplikasi yang perlu diinstal. Simpan di HP dan impor kembali jika data hilang atau berganti perangkat. Tidak perlu login Google. Auto ekspor bawaan OFF; aktifkan sendiri dan pilih jam (WIB). Unduhan memerlukan aplikasi aktif dan izin browser. Simpan file secara pribadi.</p><button id="cloudIntroLogin" class="cloudGoogle" type="button"><b style="color:#4285f4">G</b> &nbsp; Masuk dengan Google</button><button id="cloudIntroJson" class="cloudNoticeBtn" style="width:100%" type="button">Atur Auto Ekspor JSON</button><button id="cloudPrivacyOpen" class="cloudLink" type="button">Kebijakan Privasi</button><button id="cloudLater" class="cloudLink" type="button">Nanti Saja</button></dialog>
+<dialog id="cloudPrivacy"><h2>Kebijakan Privasi</h2><p>Login Google menggunakan Firebase Authentication untuk mengenali akun (ID, email dan profil dasar). Aplikasi tidak meminta akses Gmail, kontak atau Google Drive.</p><p>Firebase menyimpan cadangan riwayat transaksi, modal, preset voucher dan pengaturan, termasuk informasi pembayaran atau gambar nota yang Anda simpan dalam pengaturan. Jangan masukkan kode voucher atau PIN dalam nama item atau catatan transaksi.</p><p>Aturan database membatasi akses antar akun. Pengelola proyek Firebase yang berwenang secara teknis dapat mengakses data. Tidak ada jaminan keamanan mutlak.</p><p>Login bersifat opsional. Data lokal tetap ada saat logout. Gunakan satu akun per profil browser. Backup cloud mencakup cadangan terbaru dan arsip harian hingga 7 tanggal kalender WIB. Ekspor JSON otomatis nonaktif secara bawaan, dapat diaktifkan sendiri, dan memerlukan browser aktif serta izin unduhan.</p><p>Anda dapat menghapus cadangan cloud melalui menu Akun Google & Backup Cloud. Penghapusan tidak menghapus data lokal atau akun Google. Backup otomatis dihentikan sampai Anda mengaktifkannya kembali.</p><button id="cloudPrivacyClose" class="cloudNoticeBtn" type="button">Tutup</button></dialog>
+<details style="margin:8px 0;padding:9px;border:1px solid var(--app-border-soft);border-radius:10px;background:var(--app-section-bg)"><summary style="font-size:12px;font-weight:bold;color:var(--accent-bright)">☁ Akun Google & Backup Cloud</summary><p id="cloudStatus" style="font-size:11px;overflow-wrap:anywhere">Memuat Firebase… Kalkulator tetap dapat digunakan lokal.</p><div style="display:flex;gap:5px;flex-wrap:wrap"><button type="button" id="cloudLogin" class="mini-btn">Login Google</button><button type="button" id="cloudSave" class="mini-btn" hidden>Backup sekarang</button><button type="button" id="cloudRestore" class="mini-btn" hidden>Pulihkan / gabungkan</button><button type="button" id="cloudLogout" class="mini-btn" hidden>Keluar</button><button id="cloudDelete" type="button" class="mini-btn" hidden>Hapus backup cloud</button><button id="cloudPolicy" type="button" class="mini-btn">Privasi</button></div><div style="margin-top:9px;font-size:11px"><label><input type="checkbox" id="dailyExport"> Auto ekspor JSON harian</label><div style="margin-top:7px;display:flex;align-items:center;gap:8px;flex-wrap:wrap"><label for="dailyExportTime">Jadwal ekspor (WIB)</label><input id="dailyExportTime" type="time" value="21:00" required style="padding:6px;border:1px solid var(--app-border-soft);border-radius:7px;background:var(--app-input-bg);color:var(--app-text)"></div><p>JSON adalah file cadangan untuk pemulihan data. Tidak perlu login Google. Simpan file secara pribadi.</p><p id="dailyScheduleHint"></p><p id="dailyStatus">Cadangan harian cloud: menunggu login.</p><p id="dailyExportStatus"></p><button type="button" id="dailyRestore" class="mini-btn" hidden>Arsip harian (7 tanggal terakhir)</button><div id="dailyList"></div></div><p style="font-size:10px">Kode voucher/PIN tidak dicadangkan. Ekspor JSON sebelum pemulihan. Gunakan satu akun pada satu profil browser.</p></details>
 <div id="broadcastBar" class="broadcast-bar" role="status" aria-live="polite">
   <div class="broadcast-left">
     <span class="broadcast-badge">📢 INFO</span>
@@ -1108,12 +1117,13 @@ body:not(.app-light) main{
 </div>
 
 <div class="title-ribbon">
-  <span class="title-chip">✦ 30 TEMA APP &amp; NOTA</span>
+  <span class="title-chip">🎨 50 TEMA APP &amp; NOTA</span>
   <span class="title-chip">⚡ MULTIPLIER ×6 / ×2 / ×1</span>
-  <span class="title-chip">🧾 NOTA &amp; QRIS</span>
+  <span class="title-chip">🧾 PAID &amp; UNPAID</span>
+  <span class="title-chip">💳 REKENING &amp; QRIS</span>
 </div>
 <h1>GILDA VOICE CALCULATOR</h1>
-<p class="subtitle">Hitung cepat lewat ketikan, keypad 3D, atau suara — lengkap dengan nota &amp; kartu tagihan.</p>
+<p class="subtitle">Hitung praktis lewat suara, ketikan, atau keypad 3D — lengkap dengan nota, kartu tagihan, dan rekap transaksi.</p>
 
 <div class="guide-bar">
 <button type="button" id="installAppBtn" class="install-app-btn" onclick="triggerInstallApp()">📲 Pasang Aplikasi</button>
@@ -1462,6 +1472,11 @@ body:not(.app-light) main{
 <div class="unpaid-pay-prev-head">💳 Tujuan Pembayaran</div>
 <div id="unpaidPayPrevMain" class="unpaid-pay-prev-main"></div>
 <div id="unpaidPayPrevSub" class="unpaid-pay-prev-sub"></div>
+<div id="paymentCopyRow" class="payment-copy-row" hidden>
+<button type="button" id="copyPayNumberBtn" class="unpaid-copy-btn" onclick="copyUnpaidPayment('number')">📋 Salin Rek / E-wallet</button>
+<button type="button" id="copyPayExtraBtn" class="unpaid-copy-btn" onclick="copyUnpaidPayment('extra')">📋 Salin Info Tambahan</button>
+<button type="button" class="unpaid-copy-btn" style="grid-column:1/-1" onclick="copyUnpaidPayment('all')">📋 Salin Semua Pembayaran</button>
+</div>
 <img id="unpaidQrisThumb" class="unpaid-qris-thumb" alt="Kode QRIS Pembayaran">
 </div>
 <div id="unpaidStampBadge" class="unpaid-stamp-badge">UNPAID</div>
@@ -1550,6 +1565,21 @@ body:not(.app-light) main{
 <details class="history-stats-wrap seller-panel"><summary>📒 Tutup Buku</summary><div style="display:grid;gap:8px;margin-top:10px"><label>Periode <select id="closingPeriod" onchange="closingText='';$('closingOutput').textContent='Klik Buat ringkasan.'"><option value="day">Harian</option><option value="month">Bulanan</option></select></label><label>Tanggal acuan <input type="date" id="closingDate" onchange="closingText='';$('closingOutput').textContent='Klik Buat ringkasan.'"></label><button type="button" onclick="closeBooks()">Buat ringkasan</button><button type="button" onclick="downloadClosing()">Unduh ringkasan TXT</button><pre id="closingOutput" style="white-space:pre-wrap;overflow-wrap:anywhere"></pre><label style="display:flex;align-items:center;gap:8px"><input type="checkbox" id="closingBackupEnabled" checked> Pengingat Backup JSON</label><div id="closingBackupReminder" hidden style="border:1px solid currentColor;border-radius:12px;padding:10px;color:inherit"><strong>🔔 Jangan lupa cadangkan transaksi</strong><p style="font-size:12px;margin:6px 0">Simpan Backup JSON di luar browser agar riwayat dapat dipulihkan jika penyimpanan browser hilang.</p><div style="display:flex;gap:6px;flex-wrap:wrap"><button type="button" onclick="exportBackupJson()">⬇ Backup JSON</button><button type="button" onclick="document.getElementById('closingBackupReminder').hidden=true">Nanti</button></div></div></div></details>
 </section>
 
+<details class="seller-panel" id="voucherNote"><summary>🎟️ Penjualan Voucher</summary>
+<form id="vnForm" autocomplete="off">
+<label>Mode pencatatan<select id="vnMode"><option value="reseller">Reseller — laba masuk saldo</option><option value="seller">Seller — harga jual masuk saldo</option></select></label>
+<div><small>Pilih voucher cepat • harga terakhir otomatis</small><div id="vnPresets" style="display:flex;flex-wrap:wrap;gap:6px;margin-top:6px"></div></div>
+<label>Jenis voucher<input id="vnName" required maxlength="100" placeholder="Voucher Ayodance 50K"></label>
+<div class="vn-grid"><label>Jumlah (pcs)<input id="vnQty" type="number" min="1" step="1" value="1" required></label><label>Harga jual / pcs<input id="vnPrice" type="number" min="0" step="1" required placeholder="48000"></label></div>
+<label id="vnCostWrap">Modal / pcs<input id="vnCost" type="number" min="0" step="1" placeholder="102000"></label>
+<label>Status<select id="vnStatus"><option>PAID</option><option>UNPAID</option></select></label>
+<label>Kode voucher (opsional)<textarea id="vnCode" autocomplete="off" autocorrect="off" spellcheck="false" rows="3" placeholder="Masukkan kode voucher di sini...&#10;Tempel kode dan PIN / password sesuai format asli. Pisahkan voucher dengan baris kosong."></textarea></label>
+<small>🛡 Kode voucher hanya digunakan untuk penyalinan nota, tidak disimpan.</small>
+<div class="vn-total">Total penjualan<strong id="vnTotal">Rp0</strong></div>
+<div id="vnBalance"></div><button type="button" id="vnSave">Simpan Penjualan</button><button type="button" id="vnNew">Transaksi Baru</button><button type="submit" id="vnCopy">Salin Nota + Voucher</button><button type="button" id="vnClear">Bersihkan Kode Voucher</button><small id="vnMessage" role="status"></small>
+</form></details>
+<style>#vnForm{display:grid;gap:12px;margin-top:14px}#vnForm label{display:block;min-width:0}#vnForm input,#vnForm select,#vnForm textarea{width:100%;box-sizing:border-box;background:var(--app-input-bg);color:var(--app-text);border:1px solid var(--app-border-soft);border-radius:10px;padding:10px}#vnForm .vn-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}#vnForm .vn-total{border-top:1px solid var(--app-border-soft);padding-top:12px}#vnTotal{display:block;font-size:26px;color:var(--accent-bright);margin-top:6px}#vnForm button{margin:0}body.screen-private #vnForm,body.gilda-private #vnForm{display:none!important}</style>
+
 <section class="support-box" aria-label="Dukungan Saweria">
 <div class="support-title">☕ Dukung Pengembangan Kalkulator</div>
 <div class="support-desc">Semua fitur tetap gratis. Traktiran kopi sukarela sangat berarti untuk pembaruan fitur!</div>
@@ -1570,7 +1600,7 @@ GILDA VOICE CALCULATOR • Gratis Digunakan • Bisa di Browser &amp; Layar Depa
 </main>
 
 <script>
-const APP_BUILD_VERSION = '2026-12-update-56';
+const APP_BUILD_VERSION = '2026-12-update-58';
 const BROADCAST_CONFIG = {
   active: false,
   version: APP_BUILD_VERSION,
@@ -2291,7 +2321,7 @@ function renderTopSupporters(){
   });
 }
 
-function exportBackupJson(){
+function exportBackupJson(auto=false){
   const payload={
     app:'GILDA_VOICE_CALCULATOR',
     backupVersion:1,
@@ -2309,16 +2339,17 @@ function exportBackupJson(){
     savedQrisDataUrl,
     savedItemPresets,
     hiddenItemPresets,
-    historyItems
+    historyItems,
+    voucherPresets:JSON.parse(localStorage.getItem("gildaVoucherPresets_v1")||"[]")
   };
   const slug=getNotaSlug();
   const dateStr=getDateKey(Date.now());
   triggerTextFileDownload(
     JSON.stringify(payload,null,2),
-    'backup-'+slug+'-'+dateStr+'.json',
+    (auto?'auto-backup-':'backup-')+slug+'-'+dateStr+'.json',
     'application/json'
   );
-  showNotice('Backup .json diunduh ('+historyItems.length+' riwayat).',3000);
+  showNotice(auto?'Ekspor otomatis diminta. Periksa folder Download.':'Backup .json diminta ('+historyItems.length+' riwayat).',3000);
 }
 
 function importBackupJson(ev){
@@ -2333,9 +2364,10 @@ function importBackupJson(ev){
       }
       if(!confirm('Pulihkan data dari file cadangan ini? Data saat ini pada perangkat ini akan ditimpa.'))return;
 
+      if(Array.isArray(data.voucherPresets))localStorage.setItem("gildaVoucherPresets_v1",JSON.stringify(data.voucherPresets));
       if(Array.isArray(data.historyItems)){
         historyItems=data.historyItems.map(it=>({
-          id:it.id, payMethod:it.payMethod||'', due:it.due||'', paidAt:it.paidAt||null,
+          voucherSale:it.voucherSale, id:it.id, payMethod:it.payMethod||'', due:it.due||'', paidAt:it.paidAt||null,
           expr:String(it.expr||''),
           rawValue:it.rawValue,
           result:String(it.result||''),
@@ -3522,10 +3554,12 @@ function formatDateHeading(dateKey){
   return label;
 }
 function getItemDisplayValue(it){
+  if(it.voucherSale)return format(it.voucherSale.balance);
   if(validRaw(it.rawValue))return format(applyRounding(it.rawValue).value);
   return it.result||'';
 }
 function getItemNumericValue(it){
+  if(it.voucherSale)return it.voucherSale.balance;
   if(validRaw(it.rawValue)){
     return applyRounding(it.rawValue).value;
   }
@@ -3981,7 +4015,7 @@ function renderHistory(){
       bDel.title='Hapus 1 transaksi ini';
       bDel.onclick=()=>deleteHistoryItem(it);
 
-      btns.append(bPaid,bUnpaid,bUse,bCopy,bDel);
+      if(it.voucherSale){bUse.textContent="Nota Voucher";bUse.onclick=()=>window.loadVoucherSale(it);btns.append(bPaid,bUse,bDel);}else btns.append(bPaid,bUnpaid,bUse,bCopy,bDel);
       if(historyDateSelectionMode){const check=document.createElement('input');check.type='checkbox';check.checked=historyDateSelected.has(it);check.setAttribute('aria-label','Pilih transaksi '+it.expr);check.style.cssText='width:20px;height:20px;flex:0 0 20px;align-self:center;accent-color:var(--app-accent,#b99545)';check.onchange=()=>{if(check.checked)historyDateSelected.add(it);else historyDateSelected.delete(it);updateSelection();};row.append(check);}
       row.append(txt,btns);wrap.appendChild(row);
     });
@@ -4370,7 +4404,41 @@ function getPaymentDisplayLines(){
   return{main:mainLine,sub:subParts.join(' • '),hasQris};
 }
 
+function buildPaymentCopyBlocks(){
+  const n=(savedPayInfo.number||'').trim(), x=(savedPayInfo.extra||'').trim();
+  const m=(savedPayInfo.method||'').trim(), h=(savedPayInfo.holder||'').trim();
+  const wallet=/DANA|GOPAY|GO\s*PAY|OVO|SHOPEE\s*PAY|LINKAJA/i;
+  const blocks=[];
+  if(n||h){
+    const holder=h?(/^a\.?n\.?\s/i.test(h)?h.replace(/^a\.?n\.?\s*[:：]?\s*/i,'a.n. : '):'a.n. : '+h):'';
+    blocks.push([`${wallet.test(m)?'💳':'🏦'} ${m||'Pembayaran'}${n?' : '+n:''}`,holder].filter(Boolean).join('\n'));
+  }
+  if(x){
+    const match=x.match(/^([+\d][\d\s.-]*\d)\s+(.+)$/);
+    const reverse=x.match(/^(.+?)\s*[:：]?\s+([+\d][\d\s.-]*\d)$/);
+    if(match&&wallet.test(match[2])) blocks.push('💳 '+match[2].trim().replace(/\s*\/\s*/g,' / ')+' : '+match[1].trim());
+    else if(reverse&&wallet.test(reverse[1])) blocks.push('💳 '+reverse[1].trim().replace(/[:：]$/,'').trim().replace(/\s*\/\s*/g,' / ')+' : '+reverse[2].trim());
+    else blocks.push(x);
+  }
+  return blocks;
+}
+function copyUnpaidPayment(kind){
+  if(document.body.classList.contains('screen-private'))return;
+  const n=(savedPayInfo.number||'').trim(), x=(savedPayInfo.extra||'').trim();
+  const blocks=buildPaymentCopyBlocks();
+  const value=kind==='number'?n:kind==='extra'?x:blocks.length?['「 INFORMASI PEMBAYARAN 」',...blocks,'Terima kasih ♡'].join('\n\n'):'';
+  if(!value){showNotice('Belum ada informasi pembayaran.');return;}
+  copyText(value,ok=>showNotice(ok?'Berhasil disalin ✓':'Gagal menyalin. Coba lagi.',2200));
+}
 function syncUnpaidPayPreview(){
+  const row=$('paymentCopyRow');
+  const n=(savedPayInfo.number||'').trim(), x=(savedPayInfo.extra||'').trim(), h=(savedPayInfo.holder||'').trim();
+  if(row){
+    row.hidden=document.body.classList.contains('screen-private')||!(n||x||h);
+    $('copyPayNumberBtn').hidden=!n;
+    $('copyPayExtraBtn').hidden=!x;
+    $('copyPayExtraBtn').textContent=/dana|gopay|ovo|shopeepay|linkaja|wallet/i.test(x)?'📋 Salin E-wallet':'📋 Salin Info Tambahan';
+  }
   if(!unpaidPayPreview)return;
   const info=getPaymentDisplayLines();
   if(!info){
@@ -4821,21 +4889,24 @@ function copyUnpaidSummary(){
   if(!activeUnpaidItem)return;
   const buyer=unpaidBuyerInput.value.trim();
   const due=unpaidDueInput.value.trim();
-  const payInfo=getPaymentDisplayLines();
   const tags=getNamedItemsSummary(activeUnpaidItem.itemNames);
   const statusTitle=activeUnpaidItem.paid?'NOTA LUNAS (PAID)':'TAGIHAN UNPAID';
-  const lines=[
-    `[${getNotaTitle()} • ${statusTitle}]`,
-    buyer?`Pembeli: ${buyer}`:'',
-    tags?`Item: ${tags}`:'',
-    `Rincian: ${activeUnpaidItem.expr}`,
-    `Total Tagihan: ${activeUnpaidItem.total}`,
-    due?`Catatan: ${due}`:'',
-    payInfo?`Pembayaran: ${payInfo.main}${payInfo.sub?' ('+payInfo.sub+')':''}`:'',
-    `Status: ${activeUnpaidItem.paid?'PAID (Lunas)':'UNPAID (Belum Dibayar)'}`
-  ].filter(Boolean);
-  copyText(lines.join('\n'),ok=>{
-    if(ok)showNotice('Teks tagihan tersalin! Siap ditempel ke chat.',2500);
+  const total=String(activeUnpaidItem.total||'-');
+  const details=[
+    buyer?`Pembeli : ${buyer}`:'',
+    tags?`Item : ${tags}`:'',
+    `Rincian : ${String(activeUnpaidItem.expr||'-').replace(/\s*[xX*×]\s*/g,' × ')}`,
+    `Total Tagihan : ${/^Rp/i.test(total)?total:'Rp'+total}`,
+    `Status : ${activeUnpaidItem.paid?'PAID (Lunas)':'UNPAID (Belum Dibayar)'}`,
+    due?`Catatan : ${due}`:''
+  ].filter(Boolean).join('\n');
+  const privateMode=document.body.classList.contains('screen-private');
+  const lines=[`「 ${getNotaTitle().toUpperCase()} • ${statusTitle} 」`,details,
+    ...(!privateMode?buildPaymentCopyBlocks():[]),
+    !privateMode&&savedQrisDataUrl?'Atau pembayaran melalui QRIS.':'',
+    'Terima kasih ♡'].filter(Boolean);
+  copyText(lines.join('\n\n'),ok=>{
+    showNotice(ok?'Teks tagihan tersalin! Siap ditempel ke chat.':'Gagal menyalin. Coba lagi.',2500);
   });
 }
 
@@ -5596,7 +5667,7 @@ input.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventD
 </script>
   <script>
 (function(){
-  const CURRENT_VER = 'v12.1'; // Samakan dengan version.json saat upload index.html baru
+  const CURRENT_VER = 'v12.15'; // Samakan dengan version.json saat upload index.html baru
 
   function showUpdateBanner(ver, notes) {
     if (document.getElementById('gildaAutoUpdateBar')) return;
@@ -5819,5 +5890,89 @@ function galleryApply(){if(!NOTA_PRESETS[galleryKey])return;try{if(galleryKind==
 gallerySyncUnpaid();
 </script><style>#appGallery{position:fixed;inset:0;width:100%;height:100%;height:100dvh;max-width:none;max-height:none;margin:0;box-sizing:border-box;background:var(--app-main-bg);color:var(--app-text);border:0;padding:14px;overflow:hidden}#appGallery[open]{display:flex;flex-direction:column;gap:10px}#appGalleryGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;overflow:auto;flex:1;min-height:0}#appGalleryGrid button{min-width:0;padding:7px;border-radius:12px;text-align:left;cursor:pointer}#appGalleryGrid button[aria-pressed=true]{outline:3px solid var(--accent-bright);outline-offset:-3px}#appGalleryGrid .sampleKeys{display:grid;grid-template-columns:repeat(4,1fr);gap:3px}#appGalleryGrid .sampleKeys span{text-align:center;padding:4px 0;border-radius:4px;font-size:11px}</style><dialog id="appGallery"><header style="display:flex;justify-content:space-between;align-items:center"><strong>🎨 Galeri Tema Aplikasi</strong><button class="mini-btn" onclick="this.closest('dialog').close()">✕</button></header><select class="app-theme-select" id="appGalleryFilter" onchange="paintAppGallery()"><option value="all">Semua tema</option><option value="light">Soft &amp; Light</option><option value="dark">Dark Luxury</option><option value="glow">Crystal &amp; Neon</option><option value="new">20 Tema Baru</option></select><div id="appGalleryGrid"></div><div id="appGallerySelection" aria-live="polite"></div><button class="mini-btn" onclick="applyGalleryApp()">Terapkan Tema</button></dialog><script>
 let appGalleryKey='soft_cream';function openAppGallery(){appGalleryKey=appThemeKey;document.getElementById('appGalleryFilter').value='all';paintAppGallery();document.getElementById('appGallery').showModal();}function paintAppGallery(){const g=document.getElementById('appGalleryGrid'),f=document.getElementById('appGalleryFilter').value;g.replaceChildren();document.getElementById('appGallerySelection').textContent='Aktif: '+APP_THEMES[appThemeKey].label+' • Dipilih: '+APP_THEMES[appGalleryKey].label;for(const [k,t] of Object.entries(APP_THEMES)){if(f==='light'&&!t.isLight||f==='dark'&&(t.isLight||t.isGlow)||f==='glow'&&!t.isGlow||f==='new'&&!k.startsWith('gallery_'))continue;const b=document.createElement('button');b.type='button';b.setAttribute('aria-pressed',String(k===appGalleryKey));b.style.cssText=`background:${t.bodyBg};color:${t.text};border:1px solid ${t.accentBright}`;b.innerHTML=`<div style="background:${t.mainBg};padding:7px;border-radius:7px"><div style="font-size:9px;text-align:center;color:${t.accentBright};font-weight:bold">GILDA CALC PRO</div><div style="background:${t.inputBg};padding:6px;margin:5px 0;border-radius:5px;text-align:right;font-size:11px">9000 × 60%</div><div style="color:${t.accentBright};text-align:right;font-weight:bold;font-size:17px">5.400</div><div class="sampleKeys">${['7','8','9','÷','4','5','6','×','1','2','3','−','0','.','=','+'].map((x,i)=>`<span style="background:${x==='='?t.kpEqBg:i%4===3?t.kpOpBg:t.kpBg};color:${x==='='?t.kpEqText:i%4===3?t.kpOpText:t.kpText};border:1px solid ${t.kpBorder}">${x}</span>`).join('')}</div></div><div style="font-size:12px;margin-top:5px">${t.label}${k===appThemeKey?' ✓ Aktif':''}${k===appGalleryKey&&k!==appThemeKey?' • Dipilih':''}</div>`;b.onclick=()=>{appGalleryKey=k;const scroll=g.scrollTop;paintAppGallery();g.scrollTop=scroll;};g.append(b);}}function applyGalleryApp(){if(!APP_THEMES[appGalleryKey])return;try{localStorage.setItem(APP_THEME_KEY,appGalleryKey);applyAppTheme(appGalleryKey,false,false);document.getElementById('appGallery').close();}catch(e){document.getElementById('appGallerySelection').textContent='Tema gagal disimpan. Periksa penyimpanan browser lalu coba lagi.';}}
+</script><script>(()=>{'use strict';
+const el=id=>document.getElementById(id),form=el('vnForm'),code=el('vnCode'),status=el('vnStatus'),msg=t=>el('vnMessage').textContent=t,money=n=>'Rp'+n.toLocaleString('id-ID');
+let savedId=null;const fields=['vnMode','vnName','vnQty','vnPrice','vnCost','vnStatus'];
+const privateOn=()=>document.body.classList.contains('gilda-private')||document.body.classList.contains('screen-private');
+const clear=()=>{code.value='';};
+const presetKey='gildaVoucherPresets_v1';
+const defaults=['10K','20K','50K','100K','200K','500K','1 JUTA'].map(n=>'Voucher '+n);
+const keyOf=n=>n.trim().toLocaleLowerCase('id-ID').replace(/\s+/g,' ');
+let presets=[];
+try{const a=JSON.parse(localStorage.getItem(presetKey)||'[]');if(Array.isArray(a))presets=a.filter(x=>x&&typeof x.name==='string'&&['seller','reseller'].includes(x.mode)&&Number.isSafeInteger(x.p)&&x.p>=0&&Number.isSafeInteger(x.cost)&&x.cost>=0);}catch(e){}
+function lookup(name,mode){return presets.find(x=>keyOf(x.name)===keyOf(name)&&x.mode===mode);}
+function remember(d){presets=[{name:d.name,mode:d.mode,p:d.p,cost:d.cost},...presets.filter(x=>keyOf(x.name)!==keyOf(d.name)||x.mode!==d.mode)];try{localStorage.setItem(presetKey,JSON.stringify(presets));return true;}catch(e){return false;}}
+function fillPreset(name){if(savedId||privateOn())return;const mode=el('vnMode').value,p=lookup(name,mode);el('vnName').value=name;el('vnPrice').value=p?String(p.p):'';el('vnCost').value=p&&mode==='reseller'?String(p.cost):'';update();msg(p?'Harga terakhir terisi otomatis. Bisa diedit.':'Isi harga pertama kali, lalu simpan penjualan.');}
+function paintPresets(){const box=el('vnPresets');box.replaceChildren();const names=new Map();for(const n of [...defaults,...presets.map(x=>x.name)])names.set(keyOf(n),n);for(const n of names.values()){const b=document.createElement('button');b.type='button';b.className='mini-btn gold';b.textContent=n.replace(/^Voucher /i,'');b.title=n;b.disabled=!!savedId;b.onclick=()=>fillPreset(n);box.append(b);}}
+el('vnName').addEventListener('change',()=>{const n=el('vnName').value.trim();if(lookup(n,el('vnMode').value))fillPreset(n);});
+el('vnMode').addEventListener('change',()=>{const n=el('vnName').value.trim();if(n)fillPreset(n);});
+
+function data(){const mode=el('vnMode').value,name=el('vnName').value.trim(),q=Number(el('vnQty').value),p=Number(el('vnPrice').value),cost=mode==='reseller'?Number(el('vnCost').value):0;const total=q*p,balance=mode==='reseller'?total-q*cost:total;return {mode,name,q,p,cost,total,balance};}
+function valid(d){return d.name&&el('vnPrice').value!==''&&(d.mode!=='reseller'||el('vnCost').value!=='')&&[d.q,d.p,d.cost,d.total,d.balance].every(Number.isSafeInteger)&&d.q>0&&d.p>=0&&d.cost>=0;}
+function update(){const d=data();el('vnCostWrap').hidden=d.mode!=='reseller';el('vnCostWrap').style.display=d.mode==='reseller'?'block':'none';el('vnTotal').textContent=money(Number.isSafeInteger(d.total)?d.total:0);el('vnBalance').textContent=(d.mode==='reseller'?'Laba kotor / saldo aplikasi: ':'Saldo aplikasi: ')+money(Number.isSafeInteger(d.balance)?d.balance:0);code.disabled=status.value!=='PAID'||privateOn();if(code.disabled)clear();el('vnCopy').textContent=code.disabled?'Salin Nota':'Salin Nota + Voucher';el('vnSave').disabled=!!savedId;fields.forEach(id=>el(id).disabled=!!savedId);el('vnPresets').querySelectorAll('button').forEach(b=>b.disabled=!!savedId);}
+function reset(){savedId=null;fields.forEach(id=>el(id).disabled=false);form.reset();clear();update();msg('Transaksi baru.');}
+window.loadVoucherSale=it=>{if(privateOn())return;const d=it.voucherSale;savedId=it.id;el('vnMode').value=d.mode;el('vnName').value=d.name;el('vnQty').value=d.q;el('vnPrice').value=d.p;el('vnCost').value=d.cost;status.value=it.paid?'PAID':'UNPAID';clear();update();el('voucherNote').open=true;el('voucherNote').scrollIntoView({block:'start'});msg('Transaksi tersimpan. Masukkan ulang kode jika diperlukan.');};
+function current(){if(savedId){const it=historyItems.find(x=>x.id===savedId);if(!it){msg('Transaksi sudah dihapus. Buat transaksi baru.');return null;}status.value=it.paid?'PAID':'UNPAID';update();return it.voucherSale;}return data();}
+form.addEventListener('input',update);el('vnNew').onclick=reset;el('vnClear').onclick=()=>{clear();msg('Kode dibersihkan.');};
+el('vnSave').onclick=()=>{if(privateOn()||savedId)return;const d=data();if(!valid(d))return msg('Periksa jenis, jumlah, harga dan modal.');const paid=status.value==='PAID';const commit=method=>{if(savedId||privateOn())return;const now=Date.now(),id=newTransactionId();const it={id,expr:'Voucher: '+d.name+' × '+d.q+' • '+(d.mode==='reseller'?'Laba':'Penjualan')+' (Tagihan '+money(d.total)+')',rawValue:d.balance,result:format(d.balance),paid,buyer:'',itemNames:{},ts:now,dateKey:getDateKey(now),payMethod:method,paidAt:paid?now:null,voucherSale:d};historyItems.unshift(it);if(!saveHistory()){historyItems=historyItems.filter(x=>x.id!==id);return msg('Gagal menyimpan. Periksa cadangan riwayat.');}savedId=id;const remembered=remember(d);paintPresets();update();renderHistory();msg(remembered?'Penjualan tersimpan. Harga voucher diingat otomatis.':'Penjualan tersimpan, tetapi preset gagal disimpan di browser.');};if(paid)pickPaymentMethodQuick(commit);else commit('');};
+form.onsubmit=e=>{e.preventDefault();if(privateOn())return;const d=current();if(!d||!valid(d))return msg('Periksa jenis, jumlah, harga dan modal.');const paid=status.value==='PAID';const codes=paid?code.value.trim():'';const text='「 '+getNotaTitle()+' • VOUCHER 」\n\nProduk : '+d.name+'\nJumlah : '+d.q+' pcs\nHarga / pcs : '+money(d.p)+'\nTotal : '+money(d.total)+'\nStatus : '+status.value+(paid?' (Lunas)':' (Belum Dibayar)')+(codes.length?'\n\nKode Voucher :\n'+codes:'')+'\n\nTerima kasih sudah order ♡';copyText(text,ok=>{if(ok){clear();msg('Nota berhasil disalin.');}else msg('Gagal menyalin. Coba lagi.');});};
+window.addEventListener('pagehide',clear);window.addEventListener('pageshow',clear);el('voucherNote').addEventListener('toggle',()=>{if(!el('voucherNote').open)clear();});new MutationObserver(()=>{if(privateOn())clear();update();}).observe(document.body,{attributes:true,attributeFilter:['class']});paintPresets();update();})();</script><script type="module">
+import {initializeApp} from 'https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js';
+import {getAuth,GoogleAuthProvider,signInWithPopup,onAuthStateChanged,signOut} from 'https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js';
+import {getFirestore,doc,getDocFromServer,runTransaction,serverTimestamp,deleteDoc,collection,getDocsFromServer,writeBatch} from 'https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js';
+const app=initializeApp({apiKey:'AIzaSyAoBYXKEd3aT66Rpt2wxBKByrVQDl4DvcQ',authDomain:'gilda-voice-calculator.firebaseapp.com',projectId:'gilda-voice-calculator',storageBucket:'gilda-voice-calculator.firebasestorage.app',messagingSenderId:'392026714899',appId:'1:392026714899:web:e2a1948b8efb04421660e6'});
+const auth=getAuth(app),db=getFirestore(app),el=id=>document.getElementById(id),say=s=>el('cloudStatus').textContent=s;
+const keys=['gilda_voice_calc_history_v3','gildaVoucherPresets_v1','gilda_invoice_sequences_v1','gilda_voice_calc_app_theme_v2','gilda_voice_calc_nota_name_v1','gilda_voice_calc_nota_style_v1','gilda_voice_calc_nota_orientation_v1','gilda_voice_calc_nota_logo_v1','gilda_voice_calc_nota_wm_enabled_v1','gilda_voice_calc_unpaid_pay_v1','gilda_voice_calc_unpaid_qris_v1','gilda_voice_calc_item_presets_v1','gilda_voice_calc_item_hidden_v1','gilda_voice_calc_keypad_touch_v2','gilda_voice_calc_kp_marimba_on_v1','gilda_lunas_sound_enabled','gilda_invoice_stamp_style','gildaUnpaidTheme50','gildaVoiceMode','studioDesignV2_paid','studioDesignV2_unpaid'];
+const hist=keys[0],read=()=>Object.fromEntries(keys.map(k=>[k,localStorage.getItem(k)])),same=(a,b)=>keys.every(k=>(a?.[k]??null)===(b?.[k]??null));
+let user=null,base=null,busy=false,ready=false,epoch=0;
+const paused=()=>user&&localStorage.getItem('gilda_cloud_pause_'+user.uid)==='1';
+const intro=el('cloudIntro'),privacy=el('cloudPrivacy');
+function seen(){localStorage.setItem('gilda_cloud_intro_seen','1');}
+function notice(){el('cloudNotice').hidden=!!user||Date.now()<Number(localStorage.getItem('gilda_cloud_notice_until')||0);}
+el('cloudDismiss').onclick=()=>{localStorage.setItem('gilda_cloud_notice_until',String(Date.now()+7*86400000));notice();};
+el('cloudIntroJson').onclick=()=>{seen();intro.close();const panel=el('dailyExport').closest('details');panel.open=true;el('dailyExport').scrollIntoView({block:'center'});el('dailyExport').focus({preventScroll:true});};
+el('cloudLater').onclick=()=>{seen();intro.close();};intro.addEventListener('cancel',seen);
+for(const id of ['cloudPrivacyOpen','cloudPolicy'])el(id).onclick=()=>privacy.showModal();
+el('cloudPrivacyClose').onclick=()=>privacy.close();
+for(const id of ['cloudIntroLogin','cloudNoticeLogin'])el(id).onclick=()=>{seen();if(intro.open)intro.close();el('cloudLogin').closest('details').open=true;el('cloudLogin').click();};
+el('cloudDelete').onclick=async()=>{if(!user||busy||!confirm('Hapus cadangan cloud? Data lokal tetap ada dan backup otomatis akan dijeda.'))return;busy=true;try{const batch=writeBatch(db);batch.delete(ref(user));const archives=await getDocsFromServer(collection(db,"users",user.uid,"dailyBackups"));archives.forEach(d=>batch.delete(d.ref));await batch.commit();localStorage.setItem('gilda_cloud_pause_'+user.uid,'1');base=null;ready=false;say('Backup cloud dihapus dan dijeda. Klik Backup sekarang untuk mengaktifkan kembali.');}catch(e){say('Gagal menghapus: '+e.message);}finally{busy=false;}};
+
+const ref=u=>doc(db,'users',u.uid,'backups','current');
+function buttons(){el('cloudLogin').hidden=!!user;for(const id of ['cloudLogout','cloudSave','cloudRestore','cloudDelete','dailyRestore'])el(id).hidden=!user;}
+function stamp(d){return d?.updatedAt?.toDate?.().toLocaleString('id-ID')||'belum ada';}
+async function sync(){if(!user||busy||paused()||!navigator.onLine)return;const u=user,e=epoch;busy=true;try{const data=read();if(data[hist]!==null)parseHistory(data[hist]);if(typeof dualBusy!=='undefined'&&dualBusy)return;const result=await runTransaction(db,async t=>{const r=ref(u),s=await t.get(r),remote=s.exists()?s.data():null;if(remote&&!same(remote.values,base)){if(same(remote.values,data))return {remote};return {conflict:true,remote};}if(!remote&&base!==null)return {conflict:true,remote};if(remote&&same(remote.values,data))return {remote};if(!remote&&keys.every(k=>data[k]===null))return {remote};if(new TextEncoder().encode(JSON.stringify(data)).length>850000)throw Error('Data terlalu besar untuk satu backup cloud. Ekspor JSON.');t.set(r,{values:data,updatedAt:serverTimestamp()});return {written:true};});if(e!==epoch)return;if(result.conflict){ready=false;say('Cloud berbeda dari perangkat ini. Backup otomatis ditahan. Pulihkan cloud setelah ekspor data lokal.');return;}base=result.written?data:result.remote?.values??null;ready=true;say('Backup cloud: '+(result.written?new Date().toLocaleString('id-ID'):stamp(result.remote)));await dailyCloud(u,data,e);}catch(err){if(e===epoch)say('Backup tertunda: '+(err.code||err.message));}finally{busy=false;}}
+async function restore(archiveRef=null){if(!user||busy)return;const u=user,e=epoch;busy=true;try{const s=await getDocFromServer(archiveRef||ref(u));if(e!==epoch)return;if(!s.exists())return say('Belum ada backup cloud.');const values=s.data().values;if(!values||typeof values!=='object')throw Error('Format backup tidak valid');const old=read();const a=parseHistory(old[hist]||'[]'),b=parseHistory(values[hist]||'[]');if(!confirm('Cloud: '+b.length+' transaksi. Lokal: '+a.length+' transaksi. Gabungkan transaksi yang berbeda ID? Jika ID sama, versi lokal dipertahankan. Pengaturan lokal yang sudah ada juga dipertahankan.'))return;const merged={...values};for(const k of keys)if(old[k]!==null)merged[k]=old[k];const ids=new Set(a.map(x=>x.id).filter(Boolean));merged[hist]=JSON.stringify([...a,...b.filter(x=>x.id?!ids.has(x.id):!a.some(y=>JSON.stringify(y)===JSON.stringify(x)))]);const p='gilda_cloud_before_restore_v1';localStorage.setItem(p,JSON.stringify(old));if(old[hist])snapshotHistory(old[hist]);try{for(const k of keys)if(typeof merged[k]==='string')localStorage.setItem(k,merged[k]);}catch(err){for(const k of keys){try{old[k]===null?localStorage.removeItem(k):localStorage.setItem(k,old[k]);}catch{}}throw err;}base=archiveRef?null:values;ready=true;busy=false;if(!archiveRef)await sync();location.reload();}catch(err){say('Pemulihan gagal: '+err.message);}finally{busy=false;}}
+el('cloudLogin').onclick=async()=>{try{await signInWithPopup(auth,new GoogleAuthProvider());}catch(e){say('Login gagal: '+e.code+' — coba Chrome langsung.');}};
+el('cloudLogout').onclick=async()=>{if(busy)return;if(confirm('Keluar dari cloud? Data lokal tetap ada. Jangan gunakan akun lain pada perangkat ini tanpa memisahkan data lokal.'))await signOut(auth);};
+el('cloudSave').onclick=()=>{if(user&&paused()){if(!confirm('Aktifkan kembali backup otomatis?'))return;localStorage.removeItem('gilda_cloud_pause_'+user.uid);}sync();};el('cloudRestore').onclick=()=>restore();
+onAuthStateChanged(auth,async u=>{epoch++;user=u;base=null;ready=false;buttons();notice();if(!u){if(!localStorage.getItem('gilda_cloud_intro_seen')&&!intro.open){seen();intro.showModal();}return say('Mode lokal • belum login');}seen();if(intro.open)intro.close();if(paused())return say('Backup dijeda. Klik Backup sekarang untuk mengaktifkan kembali.');say('Login: '+u.email+' • memeriksa cloud');await sync();});
+
+const wib=()=>{const d=new Date(Date.now()+7*3600000);return {day:d.toISOString().slice(0,10),minute:d.getUTCHours()*60+d.getUTCMinutes()};};
+const dayAgo=(day,n)=>new Date(Date.parse(day+'T00:00:00Z')-n*86400000).toISOString().slice(0,10);
+const dailyRef=(u,day)=>doc(db,'users',u.uid,'dailyBackups',day);
+const firstDayKey='gilda_daily_first_day';if(!localStorage.getItem(firstDayKey))localStorage.setItem(firstDayKey,wib().day);
+const due=(last,now,minute=1260)=>now.minute>=minute|| (last?last<dayAgo(now.day,1):localStorage.getItem(firstDayKey)<now.day);
+async function dailyCloud(u,data,e){
+ const now=wib(),key='gilda_daily_done_'+u.uid,last=localStorage.getItem(key);
+ if(last===now.day||!due(last,now)||!base||!same(base,data)||paused()||e!==epoch)return;
+ try{await runTransaction(db,async t=>{const r=dailyRef(u,now.day),a=await t.get(r),c=await t.get(ref(u));if(!c.exists()||!same(c.data().values,data))throw Error('Cloud berubah');if(!a.exists())t.set(r,{values:data,updatedAt:serverTimestamp()});});
+ if(e!==epoch)return;localStorage.setItem(key,now.day);el('dailyStatus').textContent='Arsip harian cloud: '+now.day+' (WIB)';
+ const all=await getDocsFromServer(collection(db,'users',u.uid,'dailyBackups'));const batch=writeBatch(db);let count=0;all.forEach(d=>{if(d.id<dayAgo(now.day,6)){batch.delete(d.ref);count++;}});if(count)await batch.commit();
+ }catch(err){el('dailyStatus').textContent='Arsip harian tertunda: '+err.message;}
+}
+const exportToggle=el('dailyExport');exportToggle.checked=localStorage.getItem('gilda_daily_export_consent_v2')==='1';
+const exportTime=el('dailyExportTime'), timeKey='gilda_daily_export_time';
+const validTime=v=>/^([01]\d|2[0-3]):[0-5]\d$/.test(v||'');
+const savedTime=localStorage.getItem(timeKey);exportTime.value=validTime(savedTime)?savedTime:'21:00';
+const exportMinute=()=>{const [h,m]=exportTime.value.split(':').map(Number);return h*60+m;};
+function scheduleHint(){exportTime.disabled=!exportToggle.checked;el('dailyScheduleHint').textContent=exportToggle.checked?'Ekspor maksimal sekali sehari pukul '+exportTime.value.replace(':','.')+' WIB saat aplikasi aktif. Arsip cloud terpisah tetap dijadwalkan pukul 21.00 WIB.':'Auto ekspor nonaktif. Backup cloud tidak terpengaruh.';}
+exportToggle.onchange=()=>{localStorage.setItem('gilda_daily_export_consent_v2',exportToggle.checked?'1':'0');scheduleHint();dailyLocal();};
+exportTime.onchange=()=>{if(!validTime(exportTime.value)){exportTime.value=localStorage.getItem(timeKey)||'21:00';return;}localStorage.setItem(timeKey,exportTime.value);scheduleHint();dailyLocal();};scheduleHint();
+function dailyLocal(){try{if(!exportToggle.checked||document.hidden)return;const now=wib(),key='gilda_daily_export_attempt',last=localStorage.getItem(key);if(last===now.day||!due(last,now,exportMinute()))return;if(typeof dualBusy!=='undefined'&&dualBusy)return;exportBackupJson(true);localStorage.setItem(key,now.day);el('dailyExportStatus').textContent='Ekspor diminta '+now.day+' WIB. Periksa folder Download.';}catch(err){el('dailyExportStatus').textContent='Ekspor gagal: '+err.message;}}
+el('dailyRestore').onclick=async()=>{if(!user||busy)return;const u=user,e=epoch;try{const all=await getDocsFromServer(collection(db,'users',u.uid,'dailyBackups'));if(e!==epoch)return;const box=el('dailyList');box.replaceChildren();const docs=all.docs.filter(d=>d.id>=dayAgo(wib().day,6)).sort((a,b)=>b.id.localeCompare(a.id));if(!docs.length)box.textContent='Belum ada arsip harian.';for(const d of docs){const b=document.createElement('button');b.type='button';b.className='mini-btn';b.textContent='Gabungkan '+d.id;b.onclick=()=>restore(d.ref);box.append(b);}}catch(err){say('Gagal membuka arsip: '+err.message);}};
+setInterval(dailyLocal,15000);document.addEventListener('visibilitychange',dailyLocal);dailyLocal();
+
+setInterval(()=>{if(ready||!base)sync();},15000);window.addEventListener('online',sync);
+
 </script></body>
 </html>
