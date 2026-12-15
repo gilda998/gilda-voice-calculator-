@@ -1,6 +1,4 @@
-
 {
-  "version": "v12.18",
-  "notes": "FITUR BARU! Tombol Shortcut Voucher melayang untuk langsung membuka formulir Input Penjualan Voucher tanpa perlu scroll. Harga jual dan modal terakhir terisi otomatis. Simpan transaksi dan salin nota menjadi lebih praktis dalam satu klik. Fitur Backup Cloud dan JSON tetap tersedia."
+  "version": "v12.19",
+  "notes": "Perbaikan petunjuk input nama voucher, harga jual dan modal."
 }
-
