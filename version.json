@@ -1,4 +1,4 @@
 {
-  "version": "v12.1",
-  "note": "Last Update! Peningkatan keamanan data dan pengingat Backup JSON setelah Tutup Buku."
+  "version": "v12.15",
+  "notes": "BARU! Panduan privasi dan cadangan dalam satu pemberitahuan. Backup Cloud melalui Google bersifat opsional. JSON adalah file cadangan data kalkulator di HP untuk pemulihan. Auto ekspor JSON bawaan OFF, dapat diaktifkan sendiri (ON/OFF) dan jadwal WIB dapat diatur. Unduhan memerlukan aplikasi aktif dan izin browser."
 }
