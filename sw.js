@@ -1,5 +1,5 @@
 
-const CACHE='gilda-pro-offline-57';
+const CACHE='gilda-pro-offline-58';
 
 self.addEventListener('install',e=>{
   e.waitUntil(caches.open(CACHE).then(c=>
