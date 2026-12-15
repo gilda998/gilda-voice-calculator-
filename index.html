@@ -1569,9 +1569,9 @@ body:not(.app-light) main{
 <form id="vnForm" autocomplete="off">
 <label>Mode pencatatan<select id="vnMode"><option value="reseller">Reseller — laba masuk saldo</option><option value="seller">Seller — harga jual masuk saldo</option></select></label>
 <div><small>Pilih voucher cepat • harga terakhir otomatis</small><div id="vnPresets" style="display:flex;flex-wrap:wrap;gap:6px;margin-top:6px"></div></div>
-<label>Jenis voucher<input id="vnName" required maxlength="100" placeholder="Voucher Ayodance 50K"></label>
-<div class="vn-grid"><label>Jumlah (pcs)<input id="vnQty" type="number" min="1" step="1" value="1" required></label><label>Harga jual / pcs<input id="vnPrice" type="number" min="0" step="1" required placeholder="48000"></label></div>
-<label id="vnCostWrap">Modal / pcs<input id="vnCost" type="number" min="0" step="1" placeholder="102000"></label>
+<label>Jenis voucher<input id="vnName" required maxlength="100" placeholder="Masukkan nama voucher"></label>
+<div class="vn-grid"><label>Jumlah (pcs)<input id="vnQty" type="number" min="1" step="1" value="1" required></label><label>Harga jual / pcs<input id="vnPrice" type="number" min="0" step="1" required placeholder=""></label></div>
+<label id="vnCostWrap">Modal / pcs<input id="vnCost" type="number" min="0" step="1" placeholder="Masukkan nominal modal"></label>
 <label>Status<select id="vnStatus"><option>PAID</option><option>UNPAID</option></select></label>
 <label>Kode voucher (opsional)<textarea id="vnCode" autocomplete="off" autocorrect="off" spellcheck="false" rows="3" placeholder="Masukkan kode voucher di sini...&#10;Tempel kode dan PIN / password sesuai format asli. Pisahkan voucher dengan baris kosong."></textarea></label>
 <small>🛡 Kode voucher hanya digunakan untuk penyalinan nota, tidak disimpan.</small>
@@ -5667,7 +5667,7 @@ input.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventD
 </script>
   <script>
 (function(){
-  const CURRENT_VER = 'v12.18'; // Samakan dengan version.json saat upload index.html baru
+  const CURRENT_VER = 'v12.19'; // Samakan dengan version.json saat upload index.html baru
 
   function showUpdateBanner(ver, notes) {
     if (document.getElementById('gildaAutoUpdateBar')) return;
