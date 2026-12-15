@@ -1541,12 +1541,13 @@ body:not(.app-light) main{
     <button type="button" class="hfilter-tab" data-hfilter="unpaid" onclick="setHistoryFilter('unpaid')">Belum Lunas <span id="hCountUnpaid" class="hfilter-count">0</span></button>
     <button type="button" class="hfilter-tab" data-hfilter="paid" onclick="setHistoryFilter('paid')">Lunas <span id="hCountPaid" class="hfilter-count">0</span></button>
     <button type="button" class="hfilter-tab" data-hfilter="today" onclick="setHistoryFilter('today')">Hari Ini <span id="hCountToday" class="hfilter-count">0</span></button>
+<button type="button" class="hfilter-tab" data-hfilter="unknown" onclick="setHistoryFilter('unknown')">Tanggal tidak diketahui</button>
   </div>
 </div>
 
 <div id="historyList" class="history-list"></div>
-<details class="pro-panel pro-calendar"><summary>📅 Kalender Transaksi</summary><div class="pro-calendar-controls"><input type="date" id="proDate" aria-label="Tanggal transaksi" onchange="renderHistory()"><button type="button" onclick="$('proDate').value='';renderHistory()">Semua tanggal</button></div></details>
-<details class="history-stats-wrap seller-panel"><summary>📒 Tutup Buku</summary><div style="display:grid;gap:8px;margin-top:10px"><label>Periode <select id="closingPeriod"><option value="day">Harian</option><option value="month">Bulanan</option></select></label><label>Tanggal acuan <input type="date" id="closingDate"></label><button type="button" onclick="closeBooks()">Buat ringkasan</button><button type="button" onclick="downloadClosing()">Unduh ringkasan TXT</button><pre id="closingOutput" style="white-space:pre-wrap;overflow-wrap:anywhere"></pre></div></details>
+<details class="pro-panel pro-calendar" style="font-size:12px"><summary>🛡 Pemulihan Riwayat</summary><p>Periksa data lama dan 3 cadangan lokal terakhir. Tidak menghapus transaksi aktif.</p><button type="button" class="mini-btn" onclick="scanHistoryRecovery()">Cari riwayat & cadangan</button><button type="button" class="mini-btn" onclick="refreshRecoveryActive()">Muat riwayat aktif</button><button type="button" class="mini-btn" onclick="document.getElementById('recoveryImport').click()">Impor JSON pemulihan</button><input id="recoveryImport" type="file" accept=".json,application/json" hidden onchange="importRecoveryFile(this)"><label style="display:block;margin-top:8px">Filter tanggal pemulihan <input type="date" id="recoveryDateFilter" onchange="$('recoveryUnknownOnly').checked=false;scanHistoryRecovery()"> <label><input type="checkbox" id="recoveryUnknownOnly" onchange="if(this.checked)$('recoveryDateFilter').value='';$('recoveryUnknownOnly').checked=false;scanHistoryRecovery()"> Tanggal tidak diketahui</label></label><button type="button" class="mini-btn" onclick="$('recoveryDateFilter').value='';$('recoveryUnknownOnly').checked=false;scanHistoryRecovery()">Semua tanggal</button><div id="historyRecoveryList" style="overflow-wrap:anywhere;font-size:12px"></div></details><details class="pro-panel pro-calendar"><summary>📅 Kalender Transaksi</summary><div class="pro-calendar-controls"><input type="date" id="proDate" aria-label="Tanggal transaksi" onchange="setHistoryFilter('all')"><button type="button" onclick="$('proDate').value='';setHistoryFilter('all')">Semua tanggal</button></div></details>
+<details class="history-stats-wrap seller-panel"><summary>📒 Tutup Buku</summary><div style="display:grid;gap:8px;margin-top:10px"><label>Periode <select id="closingPeriod" onchange="closingText='';$('closingOutput').textContent='Klik Buat ringkasan.'"><option value="day">Harian</option><option value="month">Bulanan</option></select></label><label>Tanggal acuan <input type="date" id="closingDate" onchange="closingText='';$('closingOutput').textContent='Klik Buat ringkasan.'"></label><button type="button" onclick="closeBooks()">Buat ringkasan</button><button type="button" onclick="downloadClosing()">Unduh ringkasan TXT</button><pre id="closingOutput" style="white-space:pre-wrap;overflow-wrap:anywhere"></pre></div></details>
 </section>
 
 <section class="support-box" aria-label="Dukungan Saweria">
@@ -1815,7 +1816,7 @@ function invoiceNumber(it){
   if(invoiceLedger===undefined){
     try{invoiceLedger=JSON.parse(localStorage.getItem(INVOICE_COUNTER_KEY)||'{}')||{};}catch(e){invoiceLedger={};}
   }
-  const date=(it.dateKey||getDateKey(it.ts||Date.now())).replace(/-/g,'');
+  const date=it.dateKey==='unknown'?'UNKNOWN':(it.dateKey||getDateKey(it.ts||Date.now())).replace(/-/g,'');
   const day=invoiceLedger[date]||(invoiceLedger[date]={next:1,ids:{}});
   const id=String(it.id);
   const saved=String(it.invoiceNo||'').match(/^INV-(\d{8})-(\d{4,})$/);
@@ -3496,6 +3497,7 @@ function kpBack(){
 }
 
 function getDateKey(ts){
+  if(typeof ts==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(ts))return ts;
   const d=new Date(ts);
   const y=d.getFullYear();
   const m=String(d.getMonth()+1).padStart(2,'0');
@@ -3509,6 +3511,7 @@ function getMonthKey(ts){
   return `${y}-${m}`;
 }
 function formatDateHeading(dateKey){
+  if(dateKey==='unknown')return 'Tanggal tidak diketahui';
   const todayKey=getDateKey(Date.now());
   const yesterdayKey=getDateKey(Date.now()-86400000);
   const [y,m,d]=dateKey.split('-').map(Number);
@@ -3531,24 +3534,96 @@ function getItemNumericValue(it){
   return Number.isFinite(n)?n:0;
 }
 
-function loadHistory(){
-  try{
-    const raw=JSON.parse(localStorage.getItem(STORAGE_KEY)||'[]');
-    historyItems=Array.isArray(raw)?raw.map(it=>({
-      ...it,
-      paid:!!it.paid,
-      buyer:typeof it.buyer==='string'?it.buyer:'',
-      itemNames:(it.itemNames&&typeof it.itemNames==='object')?it.itemNames:{},
-      dateKey:it.dateKey||getDateKey(it.ts||Date.now())
-    })):[];
-  }catch(e){historyItems=[];}
-  ensureTransactionIds(historyItems);
-  if(historyItems.length)saveHistory();
-  loadSavedItemPresets();
-  if(historyItems.length)syncLastResultButton(getItemDisplayValue(historyItems[0]));
-  renderHistory();
+const HISTORY_BACKUP_KEY='gilda_history_safety_v1';
+const HISTORY_VERIFIED_KEY='gilda_history_verified_v1';
+function verifiedHistoryCopy(raw){
+ try{parseHistory(raw);localStorage.setItem(HISTORY_VERIFIED_KEY,raw);return localStorage.getItem(HISTORY_VERIFIED_KEY)===raw;}catch(e){return false;}
 }
-function saveHistory(){assignInvoiceNumbers();try{localStorage.setItem(STORAGE_KEY,JSON.stringify(historyItems));return true;}catch(e){alert('Riwayat gagal disimpan. Penyimpanan mungkin penuh atau diblokir. Segera ekspor backup agar data tidak hilang.');return false;}}
+function historyStartupCheck(){
+ try{const raw=localStorage.getItem(STORAGE_KEY), copy=localStorage.getItem(HISTORY_VERIFIED_KEY);
+ const n=raw?parseHistory(raw).length:0, c=copy?parseHistory(copy).length:0;
+ if(n!==c&&c>0)recoveryNotice('Riwayat aktif: '+n+'; salinan terverifikasi: '+c+'. Buka Pemulihan Riwayat. Data tidak ditimpa otomatis.');
+ }catch(e){recoveryNotice('Pemeriksaan penyimpanan gagal: '+e.message);}
+}
+
+let historyStoredRaw=null, historyReadFailed=false, allowEmptyHistory=false, historyCopyOK=true;
+function extractHistory(raw){const v=JSON.parse(raw);const a=Array.isArray(v)?v:v?.historyItems??v?.history??v?.transactions??v?.items;if(!Array.isArray(a))throw Error('Format bukan daftar transaksi');return a;}
+function parseHistory(raw){const a=extractHistory(raw);if(!a.every(it=>it&&typeof it==='object'&&typeof it.expr==='string'))throw Error('Format riwayat tidak valid');return a;}
+function validHistoryDate(v){return typeof v==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(v)&&getDateKey(new Date(v+'T12:00:00'))===v;}
+function metadataDate(v){
+ if(validHistoryDate(v))return v;
+ if(typeof v==='string'){const m=v.match(/^(\d{2})[\/-](\d{2})[\/-](\d{4})$/);if(m){const d=m[3]+'-'+m[2]+'-'+m[1];return validHistoryDate(d)?d:null;}}
+ if(typeof v==='string'&&/^\d{10,13}$/.test(v))v=Number(v);
+ if(typeof v==='number'){if(v>=946684800&&v<10000000000)v*=1000;if(v<946684800000||v>Date.now()+86400000)return null;}
+ else if(typeof v!=='string'||!/^\d{4}-\d{2}-\d{2}T/.test(v))return null;
+ const d=new Date(v);return Number.isFinite(d.getTime())?getDateKey(d):null;
+}
+function recoveryDate(it,legacy=false){
+ if(it.recoveryManualDate&&validHistoryDate(it.dateKey))return it.dateKey;
+ if(!legacy&&!it.recoveryUnknownDate&&validHistoryDate(it.dateKey))return it.dateKey;
+ for(const v of [it.ts,it.timestamp,it.createdAt,it.created_at,it.transactionDate,it.originalDate,it.date]){const d=metadataDate(v);if(d)return d;}
+ const m=String(it.id||'').match(/^(\d{13})(?:-|$)/);if(m){const d=metadataDate(Number(m[1]));if(d)return d;}
+ return 'unknown';
+}
+function editHistoryDates(items){
+ const targets=items.filter(x=>historyItems.includes(x));if(!targets.length)return;
+ const dlg=document.createElement('dialog');dlg.style.cssText='max-width:90vw;width:340px;padding:16px;border:1px solid currentColor;border-radius:14px;background:var(--app-panel,#242424);color:var(--app-text,#fff)';
+ const title=document.createElement('h3');title.textContent='Edit tanggal ('+targets.length+' transaksi)';
+ const note=document.createElement('p');note.textContent='Gunakan tanggal yang benar-benar diketahui. Nominal dan status pembayaran tidak berubah. Nomor invoice dapat mengikuti tanggal baru.';
+ const date=document.createElement('input');date.type='date';date.value=targets.length===1&&validHistoryDate(targets[0].dateKey)?targets[0].dateKey:'';date.style.width='100%';
+ const cancel=document.createElement('button');cancel.textContent='Batal';cancel.className='mini-btn';cancel.onclick=()=>dlg.close();
+ const apply=document.createElement('button');apply.textContent='Simpan tanggal';apply.className='mini-btn';apply.onclick=()=>{if(!validHistoryDate(date.value)){recoveryNotice('Pilih tanggal valid.');return;}if(!confirm('Ubah tanggal '+targets.length+' transaksi menjadi '+date.value+'?'))return;
+ const previous=historyItems.map(x=>({...x}));for(const x of targets){if(!Object.prototype.hasOwnProperty.call(x,'originalDateKey'))x.originalDateKey=x.dateKey;x.dateKey=date.value;x.recoveryManualDate=true;x.recoveryUnknownDate=false;}
+ if(!saveHistory()){historyItems=previous;renderHistory();return;}dlg.close();historyDateSelected.clear();historyDateSelectionMode=false; if($('proDate'))$('proDate').value='';setHistoryFilter('all');recoveryNotice('Tanggal '+targets.length+' transaksi tersimpan.');};
+ dlg.append(title,note,date,cancel,apply);document.body.append(dlg);dlg.addEventListener('close',()=>dlg.remove(),{once:true});dlg.showModal();
+}
+function normalizeHistory(a,legacy=false){return a.map(it=>({...it,paid:!!it.paid,buyer:typeof it.buyer==='string'?it.buyer:'',itemNames:it.itemNames&&typeof it.itemNames==='object'?it.itemNames:{},dateKey:recoveryDate(it,legacy)}));}
+function historySnapshots(){const raw=localStorage.getItem(HISTORY_BACKUP_KEY);return raw?JSON.parse(raw):[];}
+function snapshotHistory(raw){if(!raw||!parseHistory(raw).length)return;let list=historySnapshots();if(list[0]?.raw===raw)return;list.unshift({ts:Date.now(),raw});localStorage.setItem(HISTORY_BACKUP_KEY,JSON.stringify(list.slice(0,3)));}
+function loadHistory(){
+ try{
+  const raw=localStorage.getItem(STORAGE_KEY);
+  const items=normalizeHistory(parseHistory(raw||'[]'));
+  ensureTransactionIds(items);historyItems=items;historyStoredRaw=raw;historyReadFailed=false;
+ }catch(e){historyReadFailed=true;recoveryNotice('Riwayat gagal dibaca: '+e.message+'. Data asli tidak diubah.');return;}
+ if($('proDate'))$('proDate').value='';if($('historySearchInput'))$('historySearchInput').value='';historySearchQuery='';
+ try{setHistoryFilter('all');}catch(e){recoveryNotice('Riwayat terbaca ('+historyItems.length+'), tetapi tampilan gagal: '+e.message);console.error(e);}
+ try{loadSavedItemPresets();}catch(e){console.error(e);}
+ try{if(historyItems.length)syncLastResultButton(getItemDisplayValue(historyItems[0]));}catch(e){console.error(e);}
+ historyStartupCheck();
+}
+function resumeHistory(){
+ try{const raw=localStorage.getItem(STORAGE_KEY);if(raw!==historyStoredRaw||historyReadFailed)loadHistory();}catch(e){recoveryNotice('Pemeriksaan riwayat gagal: '+e.message);}
+}
+function recoveryNotice(msg){let n=document.getElementById('recoveryNotice');if(!n){n=document.createElement('div');n.id='recoveryNotice';n.setAttribute('role','status');n.style.cssText='position:fixed;bottom:70px;left:12px;right:12px;z-index:99999;padding:12px;border:1px solid currentColor;border-radius:12px;background:var(--app-panel,#242424);color:var(--app-text,#fff);white-space:pre-wrap';document.body.append(n);}n.textContent=msg;n.hidden=false;clearTimeout(recoveryNotice.timer);recoveryNotice.timer=setTimeout(()=>n.hidden=true,8500);}
+function refreshRecoveryActive(){try{const raw=localStorage.getItem(STORAGE_KEY);historyItems=normalizeHistory(parseHistory(raw||'[]'));historyStoredRaw=raw;historyReadFailed=false;ensureTransactionIds(historyItems);$('proDate').value='';$('historySearchInput').value='';historySearchQuery='';setHistoryFilter('all');recoveryNotice(historyItems.length+' transaksi aktif dimuat tanpa menulis data.');scanHistoryRecovery();}catch(e){recoveryNotice('Gagal membaca riwayat aktif: '+e.message);}}
+function safeRecoveryMerge(extra){
+ const old=localStorage.getItem(STORAGE_KEY);const latest=normalizeHistory(parseHistory(old||'[]'));const merged=latest.map(x=>({...x}));let added=0;
+ for(const x of extra){if(merged.some(y=>(x.id&&y.id===x.id)||(x.recoverySource&&y.recoverySource===x.recoverySource)))continue;merged.push({...x});added++;}
+ if(!added){historyItems=latest;historyStoredRaw=old;historyReadFailed=false;ensureTransactionIds(historyItems);return 0;}
+ snapshotHistory(old);ensureTransactionIds(merged);const next=JSON.stringify(merged);if(localStorage.getItem(STORAGE_KEY)!==old)throw Error('Penyimpanan berubah saat pemulihan. Coba lagi.');localStorage.setItem(STORAGE_KEY,next);if(localStorage.getItem(STORAGE_KEY)!==next)throw Error('Verifikasi penyimpanan gagal');historyItems=normalizeHistory(parseHistory(localStorage.getItem(STORAGE_KEY)));historyStoredRaw=next;historyReadFailed=false;historyCopyOK=verifiedHistoryCopy(next);return added;
+}
+function saveHistory(){
+ try{if(historyReadFailed)throw Error('Data lama tidak dapat dibaca');const old=localStorage.getItem(STORAGE_KEY);if(old!==historyStoredRaw)throw Error('Riwayat berubah di tab lain. Muat ulang setelah ekspor backup.');if(!historyItems.length&&old&&parseHistory(old).length&&!allowEmptyHistory)throw Error('Data kosong diblokir');assignInvoiceNumbers();const next=JSON.stringify(historyItems);if(old!==next){snapshotHistory(old);localStorage.setItem(STORAGE_KEY,next);if(localStorage.getItem(STORAGE_KEY)!==next)throw Error("Verifikasi penyimpanan gagal");historyStoredRaw=next;historyCopyOK=verifiedHistoryCopy(next);if(!historyCopyOK)recoveryNotice('Riwayat tersimpan, tetapi salinan tambahan gagal. Ekspor JSON.');}return true;}catch(e){recoveryNotice('Riwayat gagal disimpan: '+e.message+'. Salin cadangan sebelum keluar.');return false;}finally{allowEmptyHistory=false;}
+}
+let recoveryImported=[];
+async function importRecoveryFile(el){try{const file=el.files[0];if(!file)return;const raw=await file.text();extractHistory(raw);recoveryImported.push({label:'Impor '+file.name,raw,legacy:true});scanHistoryRecovery();}catch(e){alert('Impor gagal: '+e.message);}finally{el.value='';}}
+function scanHistoryRecovery(){
+ const out=$('historyRecoveryList');out.replaceChildren();const filter=$('recoveryUnknownOnly').checked?'unknown':$('recoveryDateFilter').value;const found=[...recoveryImported], diagnostics=[];
+ try{for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);const raw=localStorage.getItem(k);try{const a=extractHistory(raw);const n=a.filter(x=>x&&typeof x.expr==='string').length;if(n||/history|riwayat/i.test(k)){diagnostics.push(k+': '+a.length+' data mentah, '+n+' transaksi terbaca');if(n)found.push({label:k,raw,legacy:k!==STORAGE_KEY&&k!==HISTORY_VERIFIED_KEY});}}catch(e){if(/history|riwayat/i.test(k)&&k!==HISTORY_BACKUP_KEY)diagnostics.push(k+': '+e.message);}}
+ try{for(const b of historySnapshots())found.push({label:'Cadangan '+new Date(b.ts).toLocaleString('id-ID'),raw:b.raw,legacy:false});}catch(e){diagnostics.push('Cadangan: '+e.message);}}catch(e){diagnostics.push('Penyimpanan: '+e.message);}
+ const diag=document.createElement('div');diag.textContent='Lokasi: '+location.origin+' • Riwayat aktif di layar: '+historyItems.length+' • '+diagnostics.join(' | ');out.append(diag);
+ if(!found.length){out.append(document.createTextNode('Tidak ditemukan transaksi. Coba impor JSON cadangan.'));return;}
+ const sig=x=>JSON.stringify([x.expr,String(x.result),!!x.paid,x.buyer||'']);
+ for(const b of found){let originals;try{originals=extractHistory(b.raw).filter(x=>x&&typeof x.expr==='string');}catch(e){out.append(document.createTextNode(b.label+": "+e.message));continue;}const a=normalizeHistory(originals,b.legacy);const row=document.createElement('details');row.style.margin='8px 0';const title=document.createElement('summary');title.textContent=b.label+' • '+a.length+' transaksi'+(b.label===STORAGE_KEY?' • penyimpanan aktif':'');row.append(title);
+ const dl=document.createElement('button');dl.type='button';dl.className='mini-btn';dl.textContent='Salin JSON mentah';dl.onclick=()=>copyText(b.raw,ok=>recoveryNotice(ok?'JSON mentah tersalin. Simpan di file terpisah.':'Gagal menyalin. Buka pratinjau dan salin manual.'));row.append(dl);const preview=document.createElement('details');const ps=document.createElement('summary');ps.textContent='Pratinjau data mentah';const ta=document.createElement('textarea');ta.readOnly=true;ta.rows=5;ta.style.width='100%';ta.value=b.raw;preview.append(ps,ta);row.append(preview);
+ const selections=[];const seen=new Set(historyItems.map(sig));
+ const tools=document.createElement('div');tools.style.cssText='display:flex;flex-wrap:wrap;gap:6px;margin:8px 0;align-items:center';const count=document.createElement('span');count.setAttribute('aria-live','polite');const updateCount=()=>{count.textContent=selections.filter(v=>v.check.checked).length+' / '+selections.length+' dipilih';};for(const [label,value] of [['Pilih semua',true],['Batalkan semua',false]]){const b=document.createElement('button');b.type='button';b.className='mini-btn';b.textContent=label;b.onclick=()=>{selections.forEach(v=>v.check.checked=value);updateCount();};tools.append(b);}tools.append(count);row.append(tools);
+ a.forEach((x,i)=>{if(filter&&x.dateKey!==filter)return;const line=document.createElement('div');line.style.cssText='padding:8px 0;border-bottom:1px solid var(--app-border-soft)';const check=document.createElement('input');check.type='checkbox';const key=b.label+'|'+i+'|'+JSON.stringify(originals[i]);const exact=historyItems.some(y=>(x.id&&y.id===x.id)||y.recoverySource===key);const duplicate=seen.has(sig(x));seen.add(sig(x));check.checked=!exact&&!duplicate&&b.label!==STORAGE_KEY;check.disabled=false;check.onchange=updateCount;const label=document.createElement('span');label.textContent=' '+x.expr+' = '+x.result+' • '+formatDateHeading(x.dateKey)+(exact?' • Sudah ada':duplicate?' • Potensi duplikat':'');line.append(check,label);
+ try{const expected=format(evaluate(x.expr).value);if(expected!==String(x.result)){const warn=document.createElement('div');warn.textContent='Periksa hasil: rumus saat ini menghasilkan '+expected+' (pembulatan lama mungkin berbeda).';line.append(warn);}}catch(e){const warn=document.createElement('div');warn.textContent='Hasil tidak dapat diverifikasi.';line.append(warn);}
+ const date=document.createElement('input');date.type='date';date.value=x.dateKey==='unknown'?'':x.dateKey;date.setAttribute('aria-label','Tanggal transaksi manual');line.append(date);selections.push({x,check,date,key});row.append(line);});updateCount();if(!selections.length){const empty=document.createElement('p');empty.textContent='Tidak ada transaksi sesuai filter. Klik Semua tanggal.';row.append(empty);}
+ const btn=document.createElement('button');btn.type='button';btn.className='mini-btn';btn.textContent='Pulihkan transaksi terpilih';btn.onclick=()=>{const extra=[];let selected=0;for(const {x,check,date,key} of selections){if(!check.checked)continue;selected++;extra.push({...x,id:x.id||newTransactionId(),dateKey:date.value||'unknown',recoveryManualDate:!!x.recoveryManualDate||date.value!==(x.dateKey==='unknown'?'':x.dateKey),recoveryUnknownDate:!date.value,recoverySource:key});}if(!extra.length){recoveryNotice('Tidak ada transaksi baru yang dipilih.');return;}if(!confirm('Pulihkan '+extra.length+' transaksi terpilih?'))return;let added;try{added=safeRecoveryMerge(extra);}catch(e){recoveryNotice('Pemulihan gagal: '+e.message);return;}if($('proDate'))$('proDate').value='';if($('historySearchInput'))$('historySearchInput').value='';historySearchQuery='';setHistoryFilter('all');recoveryNotice(added+' transaksi baru disimpan; '+(selected-added)+' sudah ada/dilewati. Total riwayat: '+historyItems.length+(historyCopyOK?' • Salinan lokal terverifikasi.':' • Salinan tambahan gagal; ekspor JSON.'));scanHistoryRecovery();};row.append(btn);out.append(row);}
+}
 function addHistory(expr,rawVal,result){
   const clean=expr.trim();if(!clean||result==='Error')return;
   const now=Date.now(),dateKey=getDateKey(now);
@@ -3594,7 +3669,7 @@ function deleteHistoryItem(targetItem){
   if(targetItem.paid){showNotice("Transaksi PAID terkunci. Ubah ke UNPAID dahulu.");return;}
   const idx=historyItems.indexOf(targetItem);
   if(idx===-1)return;
-  historyItems.splice(idx,1);
+  allowEmptyHistory=true;historyItems.splice(idx,1);
   saveHistory();
   renderHistory();
   showNotice('1 riwayat dihapus.',1800);
@@ -3604,7 +3679,7 @@ function deleteHistoryByDate(dateKey){
   if(!count)return;
   if(historyItems.some(it=>it.paid&&(it.dateKey||getDateKey(it.ts||Date.now()))===dateKey)){showNotice("Ada transaksi PAID terkunci pada tanggal ini.");return;}
   if(!confirm(`Hapus ${count} riwayat pada ${formatDateHeading(dateKey)}?`))return;
-  historyItems=historyItems.filter(it=>(it.dateKey||getDateKey(it.ts||Date.now()))!==dateKey);
+  allowEmptyHistory=true;historyItems=historyItems.filter(it=>(it.dateKey||getDateKey(it.ts||Date.now()))!==dateKey);
   saveHistory();
   renderHistory();
   showNotice(`${count} riwayat tanggal tersebut dihapus.`,2200);
@@ -3613,7 +3688,7 @@ function clearHistoryItems(){
   if(!historyItems.length)return;
   if(historyItems.some(it=>it.paid)){showNotice('Ada transaksi PAID terkunci.');return;}
   if(!confirm('Hapus semua riwayat transaksi?'))return;
-  historyItems=[];saveHistory();renderHistory();
+  allowEmptyHistory=true;historyItems=[];saveHistory();renderHistory();
   showNotice('Semua riwayat dihapus.',2000);
 }
 
@@ -3713,6 +3788,7 @@ function clearHistorySearch(){
 
 function setHistoryFilter(mode){
   historyFilterMode=mode||'all';
+  if((historyFilterMode==='today'||historyFilterMode==='unknown')&&$('proDate'))$('proDate').value='';
   document.querySelectorAll('.hfilter-tab').forEach(btn=>{
     btn.classList.toggle('active',btn.dataset.hfilter===historyFilterMode);
   });
@@ -3728,6 +3804,7 @@ function getFilteredHistoryItems(){
     if(historyFilterMode==='unpaid'&&it.paid)return false;
     if(historyFilterMode==='paid'&&!it.paid)return false;
     if(historyFilterMode==='today'&&dKey!==todayKey)return false;
+    if(historyFilterMode==='unknown'&&dKey!=='unknown')return false;
     if(q){
       const buyer=(it.buyer||'').toLowerCase();
       const expr=(it.expr||'').toLowerCase();
@@ -3776,6 +3853,8 @@ function downloadTodayFile(ext){const r=reportScope();if(!r.items.length){showNo
  if(!globalThis.XLSX){showNotice('Modul Excel belum tersedia. Hubungkan internet dan muat ulang, atau gunakan CSV.',4000);return;}
  try{const wb=XLSX.utils.book_new();for(const [name,data,widths] of [['Ringkasan',summary,[29,72]],['Transaksi',rows,[25,14,13,24,35,45,14,19,24,32]]]){const ws=XLSX.utils.aoa_to_sheet(data);ws['!cols']=widths.map(wch=>({wch}));if(name==='Transaksi')ws['!autofilter']={ref:ws['!ref']};for(const addr of Object.keys(ws)){if(addr.startsWith('!'))continue;const c=ws[addr],pos=XLSX.utils.decode_cell(addr);const head=pos.r===0;const total=name==='Ringkasan'&&pos.r===7; c.s={font:{name:'Calibri',sz:11,bold:head||total,color:{rgb:head||total?'FFFFFF':(c.v==='PAID'?'166534':c.v==='UNPAID'?'B91C1C':'243447')}},fill:{fgColor:{rgb:head||total?'234E63':pos.r%2?'EFF5F7':'FFFFFF'}},alignment:{vertical:'center',wrapText:true}};if(c.t==='n'&&((name==='Transaksi'&&pos.c===9)||(name==='Ringkasan'&&pos.c===1&&pos.r>=5&&pos.r<=7))){c.z='"Rp "#,##0.######';c.s.numFmt=c.z;}}XLSX.utils.book_append_sheet(wb,ws,name);}XLSX.writeFile(wb,filename+'.xlsx');showNotice('Laporan Excel diunduh.');}catch(e){showNotice('Ekspor Excel gagal. Coba CSV atau muat ulang.',4000);}
 }
+let historyDateSelectionMode=false;
+let historyDateSelected=new Set();
 function renderHistory(){
   const todayKey=getDateKey(Date.now());
   const unpaidCount=historyItems.filter(it=>!it.paid).length;
@@ -3805,17 +3884,29 @@ function renderHistory(){
     groupMap[dKey].items.push(it);
   });
   historyList.innerHTML='';
+  const bar=document.createElement('div');bar.style.cssText='display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:8px 0';
+  const action=(label,fn)=>{const b=document.createElement('button');b.type='button';b.className='mini-btn';b.textContent=label;b.onclick=fn;bar.append(b);return b;};
+  action(historyDateSelectionMode?'Keluar mode pilih':'Edit tanggal massal',()=>{historyDateSelectionMode=!historyDateSelectionMode;historyDateSelected.clear();renderHistory();});
+  const visible=new Set(filtered);for(const x of historyDateSelected)if(!visible.has(x))historyDateSelected.delete(x);
+  const count=document.createElement('span');count.setAttribute('aria-live','polite');let editButton;
+  const updateSelection=()=>{count.textContent=historyDateSelected.size+' / '+filtered.length+' dipilih';if(editButton)editButton.disabled=!historyDateSelected.size;};
+  if(historyDateSelectionMode){
+    action('Pilih semua',()=>{historyDateSelected=new Set(filtered);renderHistory();});
+    action('Batalkan semua',()=>{historyDateSelected.clear();renderHistory();});
+    editButton=action('Atur tanggal terpilih',()=>editHistoryDates(filtered.filter(x=>historyDateSelected.has(x))));bar.append(count);updateSelection();
+  }
+  historyList.append(bar);
   groups.forEach(g=>{
     const wrap=document.createElement('div');wrap.className='history-day-group';
     const head=document.createElement('div');head.className='history-day-head';
     const title=document.createElement('span');title.textContent=`📅 ${formatDateHeading(g.dateKey)} (${g.items.length})`;
     const headBtns=document.createElement('div');headBtns.className='history-day-btns';
     const copyDayBtn=document.createElement('button');copyDayBtn.type='button';copyDayBtn.className='history-day-copy';
-    copyDayBtn.textContent='Salin Hari Ini';copyDayBtn.onclick=()=>copyDayRecap(g.dateKey);
+    copyDayBtn.textContent='Salin Rekap';copyDayBtn.onclick=()=>copyDayRecap(g.dateKey);
     const delDayBtn=document.createElement('button');delDayBtn.type='button';delDayBtn.className='history-del-btn';
     delDayBtn.textContent='Hapus Tgl';delDayBtn.title='Hapus semua transaksi pada tanggal ini';
     delDayBtn.onclick=()=>deleteHistoryByDate(g.dateKey);
-    headBtns.append(copyDayBtn,delDayBtn);
+    headBtns.append(copyDayBtn,delDayBtn);if(g.dateKey==='unknown'){const edit=document.createElement('button');edit.type='button';edit.className='history-day-copy';edit.textContent='Atur tanggal grup';edit.onclick=()=>editHistoryDates(g.items);headBtns.append(edit);}
     head.append(title,headBtns);
     wrap.appendChild(head);
 
@@ -3847,6 +3938,7 @@ function renderHistory(){
         meta.appendChild(tm);
       }
       txt.appendChild(meta);
+      const editDate=document.createElement('button');editDate.type='button';editDate.className='mini-btn';editDate.textContent='Edit tanggal';editDate.onclick=()=>editHistoryDates([it]);txt.append(editDate);
 
       const btns=document.createElement('div');btns.className='history-item-btns';
 
@@ -3882,6 +3974,7 @@ function renderHistory(){
       bDel.onclick=()=>deleteHistoryItem(it);
 
       btns.append(bPaid,bUnpaid,bUse,bCopy,bDel);
+      if(historyDateSelectionMode){const check=document.createElement('input');check.type='checkbox';check.checked=historyDateSelected.has(it);check.setAttribute('aria-label','Pilih transaksi '+it.expr);check.style.cssText='width:20px;height:20px;flex:0 0 20px;align-self:center;accent-color:var(--app-accent,#b99545)';check.onchange=()=>{if(check.checked)historyDateSelected.add(it);else historyDateSelected.delete(it);updateSelection();};row.append(check);}
       row.append(txt,btns);wrap.appendChild(row);
     });
     historyList.appendChild(wrap);
@@ -5483,24 +5576,18 @@ async function shareUnpaidCardImage(){
 
 const badge=$('jsBadge');
 badge.textContent='JS Aktif';badge.classList.add('ok');
-loadSavedAppTheme();
-loadNotaOrientation();
-loadKeypadTouchStyle();
-loadKeypadMarimbaState();
-setupKeypadTouchEffects();
-updateRoundButton();
-loadNotaName();
-loadNotaStyle();
-loadNotaLogo();
-loadSavedPayInfo();
-loadSavedQrisImage();
+// Isolasi inisialisasi: kegagalan tema atau fitur lain tidak menghalangi riwayat.
+for(const init of [loadSavedAppTheme,loadNotaOrientation,loadKeypadTouchStyle,loadKeypadMarimbaState,setupKeypadTouchEffects,updateRoundButton,loadNotaName,loadNotaStyle,loadNotaLogo,loadSavedPayInfo,loadSavedQrisImage]){try{init();}catch(e){console.error('Inisialisasi',init.name,e);}}
 loadHistory();
-renderTopSupporters();
+window.addEventListener('pageshow',resumeHistory);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)resumeHistory();});
+window.addEventListener('storage',e=>{if(e.key===STORAGE_KEY)resumeHistory();});
+try{renderTopSupporters();}catch(e){console.error(e);}
 input.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();doCalc();}});
 </script>
   <script>
 (function(){
-  const CURRENT_VER = 'v11.0'; // Samakan dengan version.json saat upload index.html baru
+  const CURRENT_VER = 'v11.9'; // Samakan dengan version.json saat upload index.html baru
 
   function showUpdateBanner(ver, notes) {
     if (document.getElementById('gildaAutoUpdateBar')) return;
