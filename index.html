@@ -5667,7 +5667,7 @@ input.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventD
 </script>
   <script>
 (function(){
-  const CURRENT_VER = 'v12.16'; // Samakan dengan version.json saat upload index.html baru
+  const CURRENT_VER = 'v12.18'; // Samakan dengan version.json saat upload index.html baru
 
   function showUpdateBanner(ver, notes) {
     if (document.getElementById('gildaAutoUpdateBar')) return;
@@ -5862,7 +5862,7 @@ body{padding-bottom:calc(68px + env(safe-area-inset-bottom,0px))}
 #floatingFocusDock #floatingFocusSide{width:44px;font-size:16px}
 #floatingFocusDock button:focus-visible{outline:2px solid var(--accent-bright);outline-offset:2px}
 </style>
-<div id="floatingFocusDock"><button type="button" id="floatingFocusSide" title="Pindahkan tombol fokus ke kiri atau kanan" aria-label="Pindahkan tombol fokus ke kiri atau kanan">↔</button><button type="button" id="floatingFocus" aria-label="Aktifkan Mode Fokus" aria-pressed="false" title="Mode Fokus"><span aria-hidden="true">◎</span><small>OFF</small></button></div>
+<div id="floatingFocusDock"><button type="button" id="vnShortcut" title="Penjualan Voucher" aria-label="Buka penjualan voucher">🎟<small>Voucher</small></button><button type="button" id="floatingFocusSide" title="Pindahkan tombol fokus ke kiri atau kanan" aria-label="Pindahkan tombol fokus ke kiri atau kanan">↔</button><button type="button" id="floatingFocus" aria-label="Aktifkan Mode Fokus" aria-pressed="false" title="Mode Fokus"><span aria-hidden="true">◎</span><small>OFF</small></button></div>
 <script>
 (function(){const dock=document.getElementById('floatingFocusDock'),btn=document.getElementById('floatingFocus'),side=document.getElementById('floatingFocusSide');
 function sync(){const on=document.body.classList.contains('pro-focus');btn.setAttribute('aria-pressed',String(on));btn.setAttribute('aria-label',on?'Nonaktifkan Mode Fokus':'Aktifkan Mode Fokus');btn.querySelector('small').textContent=on?'ON':'OFF';}
@@ -5895,28 +5895,44 @@ const el=id=>document.getElementById(id),form=el('vnForm'),code=el('vnCode'),sta
 let savedId=null;const fields=['vnMode','vnName','vnQty','vnPrice','vnCost','vnStatus'];
 const privateOn=()=>document.body.classList.contains('gilda-private')||document.body.classList.contains('screen-private');
 const clear=()=>{code.value='';};
+const panel=el('voucherNote'), shortcut=el('vnShortcut');
+const overlay=document.createElement('div');overlay.id='vnQuickOverlay';overlay.hidden=true;
+overlay.innerHTML='<section id="vnQuickCard" role="dialog" aria-label="Penjualan Voucher"><header><strong>🎟️ Penjualan Voucher</strong><button type="button" id="vnQuickClose" aria-label="Tutup">✕</button></header><div id="vnQuickBody"></div></section>';
+document.body.append(overlay);
+const combined=document.createElement('button');combined.type='button';combined.id='vnCombined';combined.textContent='Simpan & Salin Nota';combined.hidden=true;el('vnSave').before(combined);
+function closeQuick(){if(overlay.hidden)return;clear();panel.append(form);combined.hidden=true;overlay.hidden=true;shortcut.focus({preventScroll:true});}
+shortcut.onclick=()=>{if(privateOn())return showNotice('Nonaktifkan privasi terlebih dahulu.');if(savedId)reset();el('vnQuickBody').append(form);combined.hidden=false;overlay.hidden=false;el('vnQuickBody').scrollTop=0;el('vnQuickClose').focus({preventScroll:true});};
+el('vnQuickClose').onclick=closeQuick;
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!overlay.hidden&&!el('quickPayMethodOverlay'))closeQuick();});
+
 const presetKey='gildaVoucherPresets_v1';
-const defaults=['10K','20K','50K','100K','200K','500K','1 JUTA'].map(n=>'Voucher '+n);
-const keyOf=n=>n.trim().toLocaleLowerCase('id-ID').replace(/\s+/g,' ');
+const oldDefaults=['10K','20K','50K','100K','200K','500K','1 JUTA'];
+const defaults=['10.000','20.000','50.000','100.000','200.000','500.000','1.000.000'].map(n=>'Voucher Megaxus '+n);
+const normalizeName=n=>n.trim().toLocaleLowerCase('id-ID').replace(/\s+/g,' ');
+const aliases=new Map(oldDefaults.map((n,i)=>[normalizeName('Voucher '+n),defaults[i]]));
+const canonicalName=n=>aliases.get(normalizeName(n))||n;
+const keyOf=n=>normalizeName(canonicalName(n));
 let presets=[];
 try{const a=JSON.parse(localStorage.getItem(presetKey)||'[]');if(Array.isArray(a))presets=a.filter(x=>x&&typeof x.name==='string'&&['seller','reseller'].includes(x.mode)&&Number.isSafeInteger(x.p)&&x.p>=0&&Number.isSafeInteger(x.cost)&&x.cost>=0);}catch(e){}
 function lookup(name,mode){return presets.find(x=>keyOf(x.name)===keyOf(name)&&x.mode===mode);}
 function remember(d){presets=[{name:d.name,mode:d.mode,p:d.p,cost:d.cost},...presets.filter(x=>keyOf(x.name)!==keyOf(d.name)||x.mode!==d.mode)];try{localStorage.setItem(presetKey,JSON.stringify(presets));return true;}catch(e){return false;}}
-function fillPreset(name){if(savedId||privateOn())return;const mode=el('vnMode').value,p=lookup(name,mode);el('vnName').value=name;el('vnPrice').value=p?String(p.p):'';el('vnCost').value=p&&mode==='reseller'?String(p.cost):'';update();msg(p?'Harga terakhir terisi otomatis. Bisa diedit.':'Isi harga pertama kali, lalu simpan penjualan.');}
-function paintPresets(){const box=el('vnPresets');box.replaceChildren();const names=new Map();for(const n of [...defaults,...presets.map(x=>x.name)])names.set(keyOf(n),n);for(const n of names.values()){const b=document.createElement('button');b.type='button';b.className='mini-btn gold';b.textContent=n.replace(/^Voucher /i,'');b.title=n;b.disabled=!!savedId;b.onclick=()=>fillPreset(n);box.append(b);}}
+function fillPreset(name){if(savedId||privateOn())return;const mode=el('vnMode').value,p=lookup(name,mode);el('vnName').value=canonicalName(name);el('vnPrice').value=p?String(p.p):'';el('vnCost').value=p&&mode==='reseller'?String(p.cost):'';update();msg(p?'Harga terakhir terisi otomatis. Bisa diedit.':'Isi harga pertama kali, lalu simpan penjualan.');}
+function paintPresets(){const box=el('vnPresets');box.replaceChildren();const names=new Map();for(const n of [...defaults,...presets.map(x=>x.name)])names.set(keyOf(n),canonicalName(n));for(const n of names.values()){const b=document.createElement('button');b.type='button';b.className='mini-btn gold';b.textContent=n.replace(/^Voucher (?:Megaxus )?/i,'');b.title=n;b.disabled=!!savedId;b.onclick=()=>fillPreset(n);box.append(b);}}
 el('vnName').addEventListener('change',()=>{const n=el('vnName').value.trim();if(lookup(n,el('vnMode').value))fillPreset(n);});
 el('vnMode').addEventListener('change',()=>{const n=el('vnName').value.trim();if(n)fillPreset(n);});
 
 function data(){const mode=el('vnMode').value,name=el('vnName').value.trim(),q=Number(el('vnQty').value),p=Number(el('vnPrice').value),cost=mode==='reseller'?Number(el('vnCost').value):0;const total=q*p,balance=mode==='reseller'?total-q*cost:total;return {mode,name,q,p,cost,total,balance};}
 function valid(d){return d.name&&el('vnPrice').value!==''&&(d.mode!=='reseller'||el('vnCost').value!=='')&&[d.q,d.p,d.cost,d.total,d.balance].every(Number.isSafeInteger)&&d.q>0&&d.p>=0&&d.cost>=0;}
-function update(){const d=data();el('vnCostWrap').hidden=d.mode!=='reseller';el('vnCostWrap').style.display=d.mode==='reseller'?'block':'none';el('vnTotal').textContent=money(Number.isSafeInteger(d.total)?d.total:0);el('vnBalance').textContent=(d.mode==='reseller'?'Laba kotor / saldo aplikasi: ':'Saldo aplikasi: ')+money(Number.isSafeInteger(d.balance)?d.balance:0);code.disabled=status.value!=='PAID'||privateOn();if(code.disabled)clear();el('vnCopy').textContent=code.disabled?'Salin Nota':'Salin Nota + Voucher';el('vnSave').disabled=!!savedId;fields.forEach(id=>el(id).disabled=!!savedId);el('vnPresets').querySelectorAll('button').forEach(b=>b.disabled=!!savedId);}
+function update(){const d=data();el('vnCostWrap').hidden=d.mode!=='reseller';el('vnCostWrap').style.display=d.mode==='reseller'?'block':'none';el('vnTotal').textContent=money(Number.isSafeInteger(d.total)?d.total:0);el('vnBalance').textContent=(d.mode==='reseller'?'Laba kotor / saldo aplikasi: ':'Saldo aplikasi: ')+money(Number.isSafeInteger(d.balance)?d.balance:0);code.disabled=status.value!=='PAID'||privateOn();if(code.disabled)clear();el('vnCopy').textContent=code.disabled?'Salin Nota':'Salin Nota + Voucher';el('vnSave').disabled=!!savedId;combined.disabled=!!savedId;fields.forEach(id=>el(id).disabled=!!savedId);el('vnPresets').querySelectorAll('button').forEach(b=>b.disabled=!!savedId);}
 function reset(){savedId=null;fields.forEach(id=>el(id).disabled=false);form.reset();clear();update();msg('Transaksi baru.');}
 window.loadVoucherSale=it=>{if(privateOn())return;const d=it.voucherSale;savedId=it.id;el('vnMode').value=d.mode;el('vnName').value=d.name;el('vnQty').value=d.q;el('vnPrice').value=d.p;el('vnCost').value=d.cost;status.value=it.paid?'PAID':'UNPAID';clear();update();el('voucherNote').open=true;el('voucherNote').scrollIntoView({block:'start'});msg('Transaksi tersimpan. Masukkan ulang kode jika diperlukan.');};
 function current(){if(savedId){const it=historyItems.find(x=>x.id===savedId);if(!it){msg('Transaksi sudah dihapus. Buat transaksi baru.');return null;}status.value=it.paid?'PAID':'UNPAID';update();return it.voucherSale;}return data();}
 form.addEventListener('input',update);el('vnNew').onclick=reset;el('vnClear').onclick=()=>{clear();msg('Kode dibersihkan.');};
-el('vnSave').onclick=()=>{if(privateOn()||savedId)return;const d=data();if(!valid(d))return msg('Periksa jenis, jumlah, harga dan modal.');const paid=status.value==='PAID';const commit=method=>{if(savedId||privateOn())return;const now=Date.now(),id=newTransactionId();const it={id,expr:'Voucher: '+d.name+' × '+d.q+' • '+(d.mode==='reseller'?'Laba':'Penjualan')+' (Tagihan '+money(d.total)+')',rawValue:d.balance,result:format(d.balance),paid,buyer:'',itemNames:{},ts:now,dateKey:getDateKey(now),payMethod:method,paidAt:paid?now:null,voucherSale:d};historyItems.unshift(it);if(!saveHistory()){historyItems=historyItems.filter(x=>x.id!==id);return msg('Gagal menyimpan. Periksa cadangan riwayat.');}savedId=id;const remembered=remember(d);paintPresets();update();renderHistory();msg(remembered?'Penjualan tersimpan. Harga voucher diingat otomatis.':'Penjualan tersimpan, tetapi preset gagal disimpan di browser.');};if(paid)pickPaymentMethodQuick(commit);else commit('');};
-form.onsubmit=e=>{e.preventDefault();if(privateOn())return;const d=current();if(!d||!valid(d))return msg('Periksa jenis, jumlah, harga dan modal.');const paid=status.value==='PAID';const codes=paid?code.value.trim():'';const text='「 '+getNotaTitle()+' • VOUCHER 」\n\nProduk : '+d.name+'\nJumlah : '+d.q+' pcs\nHarga / pcs : '+money(d.p)+'\nTotal : '+money(d.total)+'\nStatus : '+status.value+(paid?' (Lunas)':' (Belum Dibayar)')+(codes.length?'\n\nKode Voucher :\n'+codes:'')+'\n\nTerima kasih sudah order ♡';copyText(text,ok=>{if(ok){clear();msg('Nota berhasil disalin.');}else msg('Gagal menyalin. Coba lagi.');});};
-window.addEventListener('pagehide',clear);window.addEventListener('pageshow',clear);el('voucherNote').addEventListener('toggle',()=>{if(!el('voucherNote').open)clear();});new MutationObserver(()=>{if(privateOn())clear();update();}).observe(document.body,{attributes:true,attributeFilter:['class']});paintPresets();update();})();</script><script type="module">
+function saveVoucher(afterSave){if(privateOn()||savedId)return;const d=data();if(!valid(d))return msg('Periksa jenis, jumlah, harga dan modal.');const paid=status.value==='PAID';const commit=method=>{if(savedId||privateOn())return;const now=Date.now(),id=newTransactionId();const it={id,expr:'Voucher: '+d.name+' × '+d.q+' • '+(d.mode==='reseller'?'Laba':'Penjualan')+' (Tagihan '+money(d.total)+')',rawValue:d.balance,result:format(d.balance),paid,buyer:'',itemNames:{},ts:now,dateKey:getDateKey(now),payMethod:method,paidAt:paid?now:null,voucherSale:d};historyItems.unshift(it);if(!saveHistory()){historyItems=historyItems.filter(x=>x.id!==id);return msg('Gagal menyimpan. Periksa cadangan riwayat.');}savedId=id;const remembered=remember(d);paintPresets();update();renderHistory();msg(remembered?'Penjualan tersimpan. Harga voucher diingat otomatis.':'Penjualan tersimpan, tetapi preset gagal disimpan di browser.');if(afterSave)afterSave();};if(paid)pickPaymentMethodQuick(commit);else commit('');}
+el('vnSave').onclick=()=>saveVoucher();combined.onclick=()=>saveVoucher(()=>copyVoucher(true));
+function copyVoucher(closeAfter){if(privateOn())return;const d=current();if(!d||!valid(d))return msg('Periksa jenis, jumlah, harga dan modal.');const paid=status.value==='PAID';const codes=paid?code.value.trim():'';const text='「 '+getNotaTitle()+' • VOUCHER 」\n\nProduk : '+d.name+'\nJumlah : '+d.q+' pcs\nHarga / pcs : '+money(d.p)+'\nTotal : '+money(d.total)+'\nStatus : '+status.value+(paid?' (Lunas)':' (Belum Dibayar)')+(codes.length?'\n\nKode Voucher :\n'+codes:'')+'\n\nTerima kasih sudah order ♡';copyText(text,ok=>{if(ok){clear();msg('Nota berhasil disalin.');if(closeAfter){closeQuick();showNotice('Penjualan tersimpan dan nota disalin.');}}else msg('Gagal menyalin. Coba lagi.');});}
+form.onsubmit=e=>{e.preventDefault();copyVoucher(false);};
+window.addEventListener('pagehide',clear);window.addEventListener('pageshow',clear);el('voucherNote').addEventListener('toggle',()=>{if(overlay.hidden&&!el('voucherNote').open)clear();});new MutationObserver(()=>{if(privateOn()){clear();closeQuick();}update();}).observe(document.body,{attributes:true,attributeFilter:['class']});paintPresets();update();})();</script><script type="module">
 import {initializeApp} from 'https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js';
 import {getAuth,GoogleAuthProvider,signInWithPopup,onAuthStateChanged,signOut} from 'https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js';
 import {getFirestore,doc,getDocFromServer,runTransaction,serverTimestamp,deleteDoc,collection,getDocsFromServer,writeBatch} from 'https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js';
@@ -5981,5 +5997,11 @@ setInterval(dailyLocal,15000);document.addEventListener('visibilitychange',daily
 
 setInterval(()=>{if(ready||!base)sync();},15000);window.addEventListener('online',sync);
 
-</script></body>
+</script><style>
+#floatingFocusDock #vnShortcut{width:58px;font-size:16px}#vnShortcut small{font-size:9px;font-weight:800}
+#vnQuickOverlay[hidden],#vnCombined[hidden]{display:none!important}
+#vnQuickOverlay{position:fixed;inset:0;z-index:9990;background:#0008;display:flex;align-items:center;justify-content:center;padding:10px;box-sizing:border-box}
+#vnQuickCard{width:min(100%,480px);max-height:90dvh;display:flex;flex-direction:column;background:var(--app-section-bg);color:var(--app-text);border:1px solid var(--app-border-soft);border-radius:16px;padding:12px;box-sizing:border-box}
+#vnQuickCard header{display:flex;align-items:center;justify-content:space-between;gap:8px;color:var(--accent-bright)}#vnQuickClose{width:auto;margin:0;padding:8px 14px}#vnQuickBody{overflow:auto;overscroll-behavior:contain;min-height:0}#vnQuickBody #vnForm{gap:8px;margin-top:8px}#vnQuickBody #vnForm input,#vnQuickBody #vnForm select,#vnQuickBody #vnForm textarea{padding:8px}#vnQuickBody #vnCode{min-height:65px}#vnQuickBody #vnCombined{background:var(--accent-color);color:var(--accent-contrast);font-weight:bold}
+</style></body>
 </html>
