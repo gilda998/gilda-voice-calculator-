@@ -1,4 +1,6 @@
+
 {
-  "version": "v12.16",
-  "notes": "Perbaikan status arsip harian Cloud sesuai login, sinkronisasi dan arsip tersimpan. Auto ekspor JSON tetap opsional dan bawaan OFF."
+  "version": "v12.18",
+  "notes": "FITUR BARU! Tombol Shortcut Voucher melayang untuk langsung membuka formulir Input Penjualan Voucher tanpa perlu scroll. Harga jual dan modal terakhir terisi otomatis. Simpan transaksi dan salin nota menjadi lebih praktis dalam satu klik. Fitur Backup Cloud dan JSON tetap tersedia."
 }
+
