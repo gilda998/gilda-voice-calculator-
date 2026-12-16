@@ -3405,8 +3405,8 @@ function copyText(text,onDone){
 }
 function fallbackCopy(text,onDone){
   const t=document.createElement('textarea');
-  t.value=text;t.style.position='fixed';t.style.opacity='0';
-  document.body.appendChild(t);t.focus();t.select();
+  t.value=text;t.readOnly=true;t.style.cssText='position:fixed;top:0;left:0;width:1px;height:1px;opacity:0;pointer-events:none';
+  document.body.appendChild(t);t.focus({preventScroll:true});t.select();
   let ok=false;try{ok=document.execCommand('copy');}catch(e){}
   document.body.removeChild(t);onDone?.(ok);
 }
@@ -3432,11 +3432,15 @@ function insertLastResult(){
   showNotice('Hasil terakhir disisipkan: '+lastResultValue,1800);
 }
 
+let resultScrollTimer=null, focusScrollTimer=null;
+function cancelCalcScroll(){clearTimeout(resultScrollTimer);clearTimeout(focusScrollTimer);}
 function scrollSmoothToResult(){
   const resEl=$('result');
   if(!resEl)return;
-  setTimeout(()=>{
-    resEl.scrollIntoView({behavior:'smooth',block:'start'});
+  clearTimeout(resultScrollTimer);
+  resultScrollTimer=setTimeout(()=>{
+    if(document.getElementById('vnQuickOverlay')?.hidden===false)return;
+    resEl.scrollIntoView({behavior:document.body.classList.contains('pro-focus')?'instant':'smooth',block:'start'});
   },60);
 }
 
@@ -4187,7 +4191,7 @@ function setVoiceBtnListening(){
 function finishVoiceCalculation(){
   doCalc();
   if(lastRawValue!==null && document.body.classList.contains('pro-focus')){
-    syncFocusShare();setTimeout(()=>{const actions=document.getElementById('focusShareActions');if(actions&&!actions.hidden)actions.scrollIntoView({behavior:'smooth',block:'nearest'});},350);
+    syncFocusShare();clearTimeout(focusScrollTimer);focusScrollTimer=setTimeout(()=>{const actions=document.getElementById('focusShareActions');if(actions&&!actions.hidden&&document.getElementById('vnQuickOverlay')?.hidden!==false)actions.scrollIntoView({behavior:'instant',block:'nearest'});},350);
   }
 }
 function showVoiceRepair(message,preview,repaired,continuing){
@@ -5667,7 +5671,7 @@ input.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventD
 </script>
   <script>
 (function(){
-  const CURRENT_VER = 'v12.20'; // Samakan dengan version.json saat upload index.html baru
+  const CURRENT_VER = 'v12.21'; // Samakan dengan version.json saat upload index.html baru
 
   function showUpdateBanner(ver, notes) {
     if (document.getElementById('gildaAutoUpdateBar')) return;
@@ -5901,7 +5905,8 @@ overlay.innerHTML='<section id="vnQuickCard" role="dialog" aria-label="Penjualan
 document.body.append(overlay);
 const combined=document.createElement('button');combined.type='button';combined.id='vnCombined';combined.textContent='Simpan & Salin Nota';combined.hidden=true;el('vnSave').before(combined);
 function closeQuick(){if(overlay.hidden)return;clear();panel.append(form);combined.hidden=true;overlay.hidden=true;shortcut.focus({preventScroll:true});}
-shortcut.onclick=()=>{if(privateOn())return showNotice('Nonaktifkan privasi terlebih dahulu.');if(savedId)reset();el('vnQuickBody').append(form);combined.hidden=false;overlay.hidden=false;el('vnQuickBody').scrollTop=0;el('vnQuickClose').focus({preventScroll:true});};
+shortcut.addEventListener('pointerdown',cancelCalcScroll);
+shortcut.onclick=()=>{cancelCalcScroll();if(privateOn())return showNotice('Nonaktifkan privasi terlebih dahulu.');if(savedId)reset();el('vnQuickBody').append(form);combined.hidden=false;overlay.hidden=false;el('vnQuickBody').scrollTop=0;el('vnQuickClose').focus({preventScroll:true});};
 el('vnQuickClose').onclick=closeQuick;
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!overlay.hidden&&!el('quickPayMethodOverlay'))closeQuick();});
 
