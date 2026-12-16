@@ -1,4 +1,4 @@
 {
-  "version": "v12.20",
-  "notes": "Peningkatan keamanan Cloud dengan integrasi Firebase App Check dan reCAPTCHA Enterprise. Seluruh fitur kalkulator tetap dipertahankan."
+  "version": "v12.21",
+  "notes": "Perbaikan shortcut Voucher agar dapat langsung dibuka setelah perhitungan dalam Mode Fokus ON tanpa perlu refresh."
 }
